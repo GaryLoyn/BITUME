@@ -59,7 +59,7 @@ Répliques en anglais : dans `PERSO14` (`jeu/jeu.js`), testées dans les deux la
 - `feature/realisateur` → `fix/ralenti-mobile` (PR nº 1, brouillon) → `fix/realisateur-finitions` (PR nº 2, brouillon). Ouverture : `jeu/?realisateur=1` ou Ctrl+Alt+R.
 - Une prise = une vraie manche du Labo : mêmes règles, aucune récompense, aucune écriture de sauvegarde ni Supabase.
 - Ralenti ×1 / ×0,5 / ×0,25 (animations : PR nº 1 ; départs des sons : PR nº 2), K.-O. forcé, K.-O. direct, répétition (Échap pour arrêter), cadre 9:16 réel avec bandes noires, interface masquée (PR nº 2).
-- **Attention :** la correction des sons au ralenti modifie `sfx14` dans `jeu/jeu.js`. À ×1 et ×2 le résultat est identique pour le joueur, mais le fichier du jeu diffère de `develop` sur ces trois lignes.
+- **Attention :** la correction des sons au ralenti modifie `sfx14` dans `jeu/jeu.js`. Les délais de déclenchement des bruitages suivent la vitesse sélectionnée. À ×2, ils sont divisés par deux. La durée et la tonalité individuelles des bruitages restent inchangées. Le fichier du jeu diffère de `develop` sur ces trois lignes.
 - **Fragilités connues** (détail dans [TESTS.md](TESTS.md)) : « Rejouer » repère une prise par le nom affiché de l'adversaire (`S.opName`) ; le masquage du panneau sur le résultat dépend du sélecteur CSS `:has()`.
 
 ## Mesures
