@@ -7,6 +7,10 @@
    mêmes règles, mêmes animations, aucune récompense, aucune écriture
    (ni sauvegarde locale, ni Supabase). Les stats des cartes ne changent pas.
    Ouverture : ?realisateur=1 ou Ctrl+Alt+R.
+
+   V14a.2-fix : ralenti ×0,25 complet.
+   --rsp (root slow-motion factor) est posée sur <html> pendant une prise et
+   restaurée à 1 dans le finally, même après une interruption.
    ===================================================================== */
 (() => {
 'use strict';
@@ -89,21 +93,27 @@ function paint() {
   $('#r14koBtn').onclick = () => shoot(B.koScene14);
 }
 
-/* Une prise : le ralenti ne vaut que pendant la scène ; la vitesse du joueur est rendue ensuite et jamais enregistrée. */
+/* V14a.2-fix : publie le facteur de ralenti que le CSS lit via var(--rsp,1). */
+function applySpeed() {
+  document.documentElement.style.setProperty('--rsp', S.speed);
+}
+
+/* Une prise : la vitesse du joueur ne sert que pendant la scène.
+   S.speed ET --rsp sont rendues dans le finally, même après une interruption. */
 async function shoot(scene) {
   if (R.busy) return;
   R.busy = true; document.body.classList.add('r14-busy');
   const speed = S.speed;
   try {
     do {
-      S.speed = R.speed;
+      S.speed = R.speed; applySpeed();
       await scene({ atk: R.atk, def: R.def, hp: R.hp, volts: R.volts, myV: R.myV, opV: R.opV, myRage: R.myRage, opRage: R.opRage, forceKO: R.forceKO });
       if (R.auto) await new Promise(r => setTimeout(r, 1200));
     } while (R.auto);
   } catch (e) {
     console.error('[Réalisateur] scène interrompue', e);
   } finally {
-    S.speed = speed; R.busy = false; document.body.classList.remove('r14-busy'); paint();
+    S.speed = speed; applySpeed(); R.busy = false; document.body.classList.remove('r14-busy'); paint();
   }
 }
 
@@ -113,6 +123,7 @@ function init() {
   const el = document.createElement('div'); el.id = 'r14'; document.body.append(el);
   R.open = new URLSearchParams(location.search).get('realisateur') === '1';
   paint();
+  applySpeed();
   addEventListener('keydown', e => {
     if (e.ctrlKey && e.altKey && e.code === 'KeyR') { R.open = !R.open; paint(); }
     if (e.code === 'Escape') { R.auto = false; if (R.open && !R.busy) { R.open = false; paint(); } } // Échap arrête aussi la répétition

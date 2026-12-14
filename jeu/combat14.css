@@ -175,3 +175,21 @@
 .phx14>b:nth-child(5){left:-36%;top:28%;height:14%;width:40%;animation-delay:calc(var(--s14,.8s)*.36)}
 @keyframes lick14{0%{opacity:0;transform:scaleX(.1) scaleY(.6)}30%{opacity:1;transform:scaleX(1) scaleY(1.15)}55%{transform:scaleX(1.05) scaleY(.85)}100%{opacity:0;transform:scaleX(1.2) scaleY(.5) translateY(-20%)}}
 #clash .float{top:8%}
+
+/* ===== V14a.2-fix — ralenti x0,25 : durées CSS synchronisées sur --rsp =====
+   --rsp est posée par realisateur14.js pendant une prise, restaurée à 1 dans son finally.
+   Ne visent que des durées RÉELLEMENT littérales dans le CSS (bub14, hit14, kob14,
+   flash14, quake14, down14). Les durées déjà calculées par le moteur via --d14
+   (K.-O.) ou --s14 (signatures) ne sont PAS retouchées : aucun double ralenti. */
+.bub14{animation-duration:calc(1.3s / var(--rsp,1))}
+#clash .cz.hit14>.card{animation-duration:calc(.4s / var(--rsp,1))}
+.ko14>b{animation-duration:calc(.5s / var(--rsp,1))}
+.flash14{animation-duration:calc(.38s / var(--rsp,1))}
+#clash.freeze14 .arena{animation-duration:calc(.3s / var(--rsp,1))}
+.pv14.down14{animation-duration:calc(.6s / var(--rsp,1))}
+.hyek14>b{animation-duration:calc(.45s / var(--rsp,1))}
+
+/* ===== V14a.2-fix — cadrage vertical 9:16 du Réalisateur (K.-O. + écran de résultat) =====
+   Limité au préfixe body.r14-9x16 : les autres écrans #ov du jeu restent intacts. */
+body.r14-9x16 .ko14{left:50%;transform:translateX(-50%);width:min(56.25vh,100vw)}
+body.r14-9x16 #ov .panel{width:min(56.25vh,100vw);max-height:100vh;overflow:auto;margin:auto}
