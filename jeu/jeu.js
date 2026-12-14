@@ -1590,7 +1590,7 @@ async function impact(card,w,damage){
   g.clearRect(0,0,width,height)
   const q=t**3,a=x+(u-x)*q,b=y+(v-y)*q
   g.save();g.globalAlpha=1-p
-  if(legend){
+  if(legend&&!own){ // V14b : pas de voile sombre sur leurs effets
    g.fillStyle='#06031988';g.fillRect(0,0,width,height)
   }
   if(legend&&!own){
