@@ -72,7 +72,7 @@
 @keyframes daldust{0%,34%{opacity:0;scale:.3 .5}46%{opacity:1;scale:1}100%{opacity:0;scale:1.6 .8}}
 .dal14>.crack{left:min(var(--wx),var(--lx));width:calc(max(var(--wx),var(--lx)) - min(var(--wx),var(--lx)));top:calc(min(var(--wy),var(--ly)) - var(--ch) * .38);height:calc(var(--ch) * .32);overflow:visible;scale:var(--dir) 1;fill:none;stroke:#ffd27a;stroke-linejoin:round;
  filter:drop-shadow(0 0 2px #fff4c8) drop-shadow(0 0 10px #ff7a10);stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:dalcr var(--s14,.8s) linear both}
-.dal14>.crack path{stroke-width:3.2}
+.dal14>.crack path{stroke-width:1.3;stroke:#fff1c2}.dal14>.crack path.o{stroke-width:4.2;stroke:#2a1406}
 @keyframes dalcr{0%,34%{opacity:0;stroke-dashoffset:1}36%{opacity:1;stroke-dashoffset:.85}56%{stroke-dashoffset:.7}100%{opacity:1;stroke-dashoffset:0}}
 
 /* --- BASILIC · REGARD DE JADE : serpent d'énergie sinueux, regard lumineux, frappe soudaine --- */

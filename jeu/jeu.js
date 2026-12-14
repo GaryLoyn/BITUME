@@ -1517,7 +1517,7 @@ const INNER14={ // V14b : éléments de chaque signature d'attaque (les pilotes 
  psc:()=>'<b class="flask"></b>'+'<b class="d"></b>'.repeat(4)+'<b class="stain"></b>',
  riv:()=>'<b class="g"></b>'.repeat(3)+'<b class="w"></b><b class="w r"></b><b class="sp"></b>',
  fel:()=>'<b class="glitch"></b><b class="line"></b>',
- dal:()=>'<b class="dust"></b><svg class="crack" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 16 L10 4 L17 17 L25 5 L33 16 L41 3 L50 17 L58 4 L66 16 L74 3 L82 17 L90 5 L98 12 M41 3 L44 0 M66 16 L69 20 M25 5 L22 1"/></svg>',
+ dal:()=>'<b class="dust"></b><svg class="crack" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path class="o" pathLength="1" d="M2 11 L7 9 L9 13 L15 10 L19 12 L22 7 L27 10 L31 8 L34 14 L40 11 L44 12 L47 6 L53 9 L57 8 L60 13 L66 10 L70 11 L73 6 L79 9 L83 8 L86 14 L92 10 L98 11 M22 7 L20 2 M34 14 L33 19 M47 6 L50 1 M60 13 L63 18 M73 6 L71 2 M86 14 L89 19"/><path pathLength="1" d="M2 11 L7 9 L9 13 L15 10 L19 12 L22 7 L27 10 L31 8 L34 14 L40 11 L44 12 L47 6 L53 9 L57 8 L60 13 L66 10 L70 11 L73 6 L79 9 L83 8 L86 14 L92 10 L98 11 M22 7 L20 2 M34 14 L33 19 M47 6 L50 1 M60 13 L63 18 M73 6 L71 2 M86 14 L89 19"/></svg>',
  bas:()=>'<svg class="snake" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 15 C10 2 18 2 26 15 S42 28 50 15 S66 2 74 15 S90 28 98 15"/></svg><b class="eyes"></b>'
 }
 const KOX14={ // V14b : décor propre à chaque K.-O.
