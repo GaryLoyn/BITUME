@@ -1,0 +1,177 @@
+/* V14a — combats : bulles manga, signatures ROX/RÂJAH/KAÏROS, impact proportionnel au Flux, tension, K.-O. passable.
+   Règle des 3 secondes : qui attaque, ce qui se passe, le résultat. Aucun effet ne recouvre Puissance, Dégâts, Attaque ou PV. */
+
+/* tension : le décor s'assombrit et rougit sur les bords au fil du duel */
+/* V14a.2 : un seul calque fixe dont seule l'opacité change (plus de filtre sur tout le décor) */
+.sky::before{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,#0000 40%,#2a000466 75%,#c8101a 135%);opacity:calc(var(--t14,0)*.8);transition:opacity 1s}
+
+/* bulle : une seule à la fois, au-dessus de la carte */
+#clash .cz{position:relative}
+#clash .arena{position:relative}
+.bub14{position:absolute;top:-14px;left:50%;z-index:6;translate:-50% -100%;white-space:nowrap;pointer-events:none;
+ padding:5px 12px 4px;border:3px solid #000;border-radius:14px;background:#fff;color:#111;
+ font:clamp(15px,2.2vw,24px)/1.05 Bangers,sans-serif;letter-spacing:1px;box-shadow:4px 4px 0 #000;
+ animation:bub14 1.3s ease-out both}
+.bub14::after{content:'';position:absolute;left:46%;bottom:-11px;width:14px;height:11px;background:#000;clip-path:polygon(0 0,100% 0,30% 100%)}
+@keyframes bub14{0%{scale:.4;opacity:0}12%{scale:1.08;opacity:1}20%{scale:1}82%{opacity:1}100%{opacity:0}}
+
+/* impact : la carte touchée tremble selon le Flux misé par le vainqueur (--k14 de 0,25 à 1) */
+#clash .cz.hit14>.card{animation:hit14 .4s ease-out}
+@keyframes hit14{20%{translate:calc(var(--k14,.5)*-12px) 0;rotate:calc(var(--k14,.5)*-3deg)}45%{translate:calc(var(--k14,.5)*9px) 0}70%{translate:calc(var(--k14,.5)*-4px) 0}}
+
+/* signatures en combat (0,8 s ; pic à ~70 %, quand tombe l'impact) */
+.sig14{position:absolute;pointer-events:none;z-index:5;opacity:0;will-change:transform,opacity;animation-fill-mode:both;animation-timing-function:cubic-bezier(.2,.7,.3,1)}
+.sig14>*{position:absolute;pointer-events:none}
+/* ROX : phénix détaillé (plumes de feu) précédé d'une traînée de flammes */
+.phx14{top:0;width:50%;aspect-ratio:1.2;background:url(phenix14.svg) center/contain no-repeat;filter:drop-shadow(0 0 12px #ff6a00);animation-name:phx14}
+.phx14.from0{left:-4%}.phx14.from1{right:-4%;scale:-1 1;--d:-1}
+@keyframes phx14{0%{opacity:0;transform:scale(.5)}22%{opacity:1;transform:scale(1.06)}30%{transform:scale(1);translate:0 0}72%{opacity:1;translate:calc(var(--d,1)*100%) -10px}100%{opacity:0;translate:calc(var(--d,1)*120%) -24px;transform:scale(1.25)}}
+.phx14>b{top:52%;width:20%;aspect-ratio:1;border-radius:50% 50% 50% 0;rotate:45deg;opacity:0;
+ background:radial-gradient(circle at 40% 40%,#fff6c8,#ff9a1f 40%,#ff3d00 68%,transparent 70%);animation:flame14 calc(var(--s14,.8s)*.6) ease-out both}
+.phx14>b:nth-child(1){left:24%;animation-delay:calc(var(--s14,.8s)*.3)}
+.phx14>b:nth-child(2){left:8%;width:17%;animation-delay:calc(var(--s14,.8s)*.36)}
+.phx14>b:nth-child(3){left:-6%;width:14%;animation-delay:calc(var(--s14,.8s)*.42)}
+.phx14>b:nth-child(4){left:-18%;width:11%;animation-delay:calc(var(--s14,.8s)*.48)}
+.phx14>b:nth-child(5){left:-28%;width:8%;animation-delay:calc(var(--s14,.8s)*.54)}
+@keyframes flame14{0%{opacity:0;transform:scale(.3)}35%{opacity:.95}100%{opacity:0;transform:scale(1.5) translate(-10%,-30%)}}
+/* RÂJAH : trois griffures successives sur l'illustration adverse (jamais sur les chiffres) */
+.claw14{top:4%;width:30%;height:44%;opacity:1;animation:none}
+.claw14.from0{right:7%}.claw14.from1{left:7%}
+.claw14>b{top:-6%;width:7%;height:112%;border-radius:50%;rotate:26deg;transform-origin:top;opacity:0;
+ background:linear-gradient(#fff0,#fff 28%,#ffc040 58%,#ff3d0000);box-shadow:0 0 12px #ff7a00;animation:slash14 calc(var(--s14,.8s)*.42) ease-out both}
+.claw14>b:nth-child(1){left:16%;animation-delay:calc(var(--s14,.8s)*.38)}
+.claw14>b:nth-child(2){left:44%;animation-delay:calc(var(--s14,.8s)*.48)}
+.claw14>b:nth-child(3){left:72%;animation-delay:calc(var(--s14,.8s)*.58)}
+@keyframes slash14{0%{opacity:1;transform:scaleY(0)}30%{transform:scaleY(1)}65%{opacity:1}100%{opacity:0;transform:scaleY(1)}}
+/* KAÏROS : éclipse et cadran qui recule — le temps s'arrête (l'adversaire perd ses couleurs) */
+.ecl14{left:50%;top:38%;width:min(34vw,210px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+ background:radial-gradient(circle,#05030a 0 37%,#fff6c8 39%,#ffcf50 42%,#ff6a0099 52%,transparent 68%);animation-name:ecl14}
+@keyframes ecl14{0%{opacity:0;scale:.3}55%{opacity:calc(.6 + var(--k14)*.4);scale:1}82%{opacity:calc(.6 + var(--k14)*.4)}100%{opacity:0;scale:1.25}}
+.ecl14>b{inset:-30%;border-radius:50%;background:repeating-conic-gradient(#ffd27a 0 1.6deg,transparent 1.6deg 15deg);
+ mask:radial-gradient(circle,transparent 61%,#000 62% 69%,transparent 70%);animation:dial14 var(--s14,.8s) ease-out both}
+@keyframes dial14{0%{rotate:60deg;opacity:0}30%{opacity:1}75%{rotate:-8deg;opacity:1}100%{rotate:-20deg;opacity:0}}
+#clash.ts0 #cz1>.card,#clash.ts1 #cz0>.card{filter:grayscale(1) brightness(.7);transition:filter .12s}
+/* HYE : FLASH PARISIEN — reflet (0–0,10 s), charge (0,10–0,25), 3 rémanences (0,25–0,65), impact néon (0,65–0,80) */
+.hye14{inset:0;opacity:1;animation:none;--wx:21%;--lx:79%}
+.hye14.from1{--wx:79%;--lx:21%}
+.hye14>.gl{left:var(--wx);top:24%;width:34px;aspect-ratio:1;translate:-50% -50%;background:#eaffff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:drop-shadow(0 0 6px #5ff3ff);animation:gl14 calc(var(--s14,.8s)*.16) ease-out both}
+@keyframes gl14{0%{opacity:0;scale:.2;rotate:0deg}50%{opacity:1;scale:1.2}100%{opacity:0;scale:.6;rotate:90deg}}
+.hye14>.ring{left:var(--wx);top:40%;width:min(26vw,220px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:3px dashed #7df9ff;box-shadow:0 0 18px #22d3ff,inset 0 0 18px #22d3ff;opacity:0;animation:ring14 calc(var(--s14,.8s)*.22) ease-in both;animation-delay:calc(var(--s14,.8s)*.12)}
+@keyframes ring14{0%{opacity:0;scale:1.6;rotate:0deg}70%{opacity:1}100%{opacity:0;scale:.4;rotate:-120deg}}
+.hye14>i{left:var(--wx);top:40%;width:min(18vw,150px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background-size:cover;background-position:center 20%;
+ mask-image:radial-gradient(circle,#000 50%,transparent 72%);filter:hue-rotate(170deg) saturate(2) brightness(1.3);opacity:0;animation:ai14 calc(var(--s14,.8s)*.42) cubic-bezier(.6,0,.4,1) both}
+.hye14>i:nth-of-type(1){animation-delay:calc(var(--s14,.8s)*.30);--o:.7}
+.hye14>i:nth-of-type(2){animation-delay:calc(var(--s14,.8s)*.34);--o:.45}
+.hye14>i:nth-of-type(3){animation-delay:calc(var(--s14,.8s)*.38);--o:.25}
+@keyframes ai14{0%{opacity:0;left:var(--wx)}15%{opacity:var(--o)}85%{opacity:var(--o)}100%{opacity:0;left:var(--lx)}}
+.hye14>.zap{left:var(--lx);top:40%;width:min(30vw,240px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;opacity:0;
+ background:radial-gradient(circle,#fff 0 8%,#7df9ff 14%,#1aa6ff66 34%,transparent 60%),repeating-conic-gradient(#7df9ffcc 0 2deg,transparent 2deg 24deg);
+ mask-image:radial-gradient(circle,#000 40%,transparent 70%);animation:zap14 calc(var(--s14,.8s)*.3) ease-out both;animation-delay:calc(var(--s14,.8s)*.7)}
+@keyframes zap14{0%{opacity:0;scale:.3}25%{opacity:calc(.6 + var(--k14,.5)*.4);scale:1}100%{opacity:0;scale:1.3;rotate:30deg}}
+
+/* K.-O. : plein écran, passable d'un clic ou d'une touche */
+.ko14{position:fixed;inset:0;z-index:60;display:grid;place-items:center;align-content:center;gap:10px;cursor:pointer;overflow:hidden;
+ background:radial-gradient(ellipse,#0008,#000d);animation:ko14 var(--d14,2.4s) ease-out both}
+.ko14>b{font:clamp(64px,14vw,150px)/.9 Bangers,sans-serif;color:#fff;-webkit-text-stroke:3px #000;paint-order:stroke fill;text-shadow:0 0 30px #ff4d00;animation:kob14 .5s cubic-bezier(.2,1.6,.4,1) both}
+.ko14>.bub14{position:static;translate:none;animation:bub14 var(--d14,2.4s) ease-out both;font-size:clamp(20px,3.4vw,34px)}
+.ko14>.bub14::after{display:none}
+.ko14>small{position:absolute;bottom:18px;opacity:.7;font-size:13px}
+.ko14>b,.ko14>.bub14{position:relative;z-index:2;left:auto;top:auto} /* le texte reste lisible devant la signature */
+.ko14>.sig14{z-index:1}
+.ko14>.sig14{--k14:1;animation-duration:var(--d14,2.4s)}
+.phxk14>.phx14{left:-40%;top:12%;width:min(60vw,520px);--d:2.6}
+.clawk14>.claw14{left:8%;top:8%;width:84%;height:84%}
+.eclk14{background:radial-gradient(ellipse,#000a,#000f)}
+.eclk14>.ecl14{top:42%;width:min(70vw,460px)}
+@keyframes ko14{0%{opacity:0}8%{opacity:1}88%{opacity:1}100%{opacity:0}}
+@keyframes kob14{from{scale:2.4;opacity:0}}
+
+/* Effets réduits / mouvement réduit : bulles statiques, pas d'effet */
+.calm13 .bub14{animation:none}
+.calm13 .sig14{display:none}
+.calm13 #clash .cz.hit14>.card,.calm13 #clash .cz.win>.card,.calm13 #clash .cz.lose>.card{animation:none}
+.calm13 .float{animation:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.bub14{animation:none}.sig14{display:none}#clash .cz.hit14>.card{animation:none}}
+@media (max-width:620px){.bub14{font-size:14px;padding:3px 8px 2px;top:-6px}}
+
+/* ===== V14a.2 — K.-O. : coup figé + flash, puis scène personnalisée ===== */
+.flash14{position:fixed;inset:0;z-index:70;pointer-events:none;background:#fff;animation:flash14 .38s ease-out both}
+@keyframes flash14{0%{opacity:0}12%{opacity:.95}100%{opacity:0}}
+#clash.freeze14 .cz.win>.card{scale:1.12;transition:scale .12s}
+#clash.freeze14 .arena{animation:quake14 .3s steps(6)}
+@keyframes quake14{25%{translate:-7px 4px}50%{translate:6px -5px}75%{translate:-4px -3px}}
+.ko14>.por14{position:absolute;z-index:0;top:50%;width:min(46vh,62vw);aspect-ratio:1;border-radius:50%;left:50%;translate:-50% -50%;background-size:cover;background-position:center 20%;
+ mask-image:radial-gradient(circle,#000 45%,transparent 70%);opacity:.85;animation:por14 var(--d14,2.4s) cubic-bezier(.2,.8,.3,1) both}
+@keyframes por14{0%{opacity:0;scale:1.3}15%{opacity:.85;scale:1}85%{opacity:.85}100%{opacity:0;scale:.96}}
+.ko14>em{position:relative;z-index:2;font:clamp(16px,2.6vw,26px)/1 Bangers,sans-serif;letter-spacing:3px;color:#ffd27a;font-style:normal;text-shadow:0 2px 0 #000;animation:bub14 var(--d14,2.4s) ease-out both}
+/* ROX : fond braise, le phénix traverse */
+.phxk14{background:radial-gradient(ellipse at 50% 60%,#4a1400cc,#000e)}
+/* RÂJAH : écran rouge et griffes géantes, secousse */
+.clawk14{background:radial-gradient(ellipse,#3a0000cc,#000e);animation:ko14 var(--d14,2.4s) ease-out both,quake14 .35s steps(6) .1s}
+/* KAÏROS : éclipse — l'écran s'éteint puis la couronne solaire s'allume */
+.eclk14{background:#000;animation:ko14 var(--d14,3.2s) ease-out both}
+.eclk14>.por14{filter:sepia(.4) saturate(1.4);mix-blend-mode:screen}
+@media (prefers-reduced-motion:reduce){.flash14{display:none}}
+
+/* ===== V14a.1 — K.-O. de HYE (2,4 s) : silence + reflet, rémanences, Paris s'éteint, tour Eiffel électrique, K.-O. ===== */
+.hyek14{background:radial-gradient(ellipse,#001428cc,#000e)}
+.hyek14::before{content:'';position:absolute;inset:0;z-index:1;background:#000;opacity:0;animation:dark14 var(--d14,2.4s) linear both}
+@keyframes dark14{0%,33%{opacity:0}40%{opacity:1}64%{opacity:1}75%,100%{opacity:.45}}
+.hyek14>.por14{animation:porh14 var(--d14,2.4s) ease-out both}
+.hyek14>.por14::after{content:'';position:absolute;left:58%;top:30%;width:16%;aspect-ratio:1;background:#eaffff;clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:drop-shadow(0 0 8px #5ff3ff);opacity:0;animation:glk14 var(--d14,2.4s) linear both}
+@keyframes porh14{0%{opacity:0}6%,30%{opacity:.8}36%,66%{opacity:0;translate:-50% -46%}74%,100%{opacity:.9;translate:-50% -50%}}
+@keyframes glk14{0%{opacity:0;scale:.2}6%{opacity:1;scale:1.2}12%{opacity:0;scale:.5}70%{opacity:0;scale:.3}76%{opacity:1;scale:1.1}84%,100%{opacity:0}}
+.hyek14>.ai14{position:absolute;z-index:1;top:42%;width:min(34vh,48vw);aspect-ratio:1;border-radius:50%;translate:-50% -50%;background-size:cover;background-position:center 20%;
+ mask-image:radial-gradient(circle,#000 50%,transparent 72%);filter:hue-rotate(170deg) saturate(2) brightness(1.3);opacity:0;animation:aik14 calc(var(--d14,2.4s)*.22) cubic-bezier(.6,0,.4,1) both}
+.hyek14>.ai14:nth-of-type(2){animation-delay:calc(var(--d14,2.4s)*.125)}
+.hyek14>.ai14:nth-of-type(3){animation-delay:calc(var(--d14,2.4s)*.15);top:52%}
+.hyek14>.ai14:nth-of-type(4){animation-delay:calc(var(--d14,2.4s)*.175);top:34%}
+@keyframes aik14{0%{left:-20%;opacity:0}20%{opacity:.7}80%{opacity:.5}100%{left:120%;opacity:0}}
+.eiffel14{position:absolute;z-index:1;top:50%;left:50%;height:min(78vh,620px);translate:-50% -50%;overflow:visible;fill:none;stroke:#7df9ff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+ filter:drop-shadow(0 0 4px #22d3ff);stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:eiffel14 var(--d14,2.4s) linear both}
+@keyframes eiffel14{0%,49%{opacity:0;stroke-dashoffset:1}50%{opacity:1}66%{stroke-dashoffset:0;opacity:1}70%{opacity:.4}73%{opacity:1}100%{stroke-dashoffset:0;opacity:.55}}
+.hyek14>b,.hyek14>.bub14,.hyek14>em{z-index:3}
+.hyek14>b{animation:kob14 .45s cubic-bezier(.2,1.6,.4,1) calc(var(--d14,2.4s)*.66) both;text-shadow:0 0 30px #22d3ff}
+.hyek14>.bub14,.hyek14>em{animation:pop14 calc(var(--d14,2.4s)*.34) ease-out calc(var(--d14,2.4s)*.68) both}
+@keyframes pop14{0%{opacity:0;scale:.5}20%{opacity:1;scale:1.05}30%,100%{opacity:1;scale:1}}
+.ko14>.sig14{--s14:var(--d14,2.4s)}
+
+/* ===== V14a.2 — PV / Flux / dégâts toujours lisibles : au-dessus de tous les effets ===== */
+#clash .zi{position:relative;z-index:6}
+#clash .float{z-index:8;text-shadow:0 0 12px #000,0 3px 0 #000}
+.pv14{display:flex;align-items:center;gap:6px;margin:0 0 6px;padding:4px 8px;border-radius:8px;background:#0b0610e6;box-shadow:0 0 0 1px #ffffff2a;font-size:13px;white-space:nowrap}
+.pv14 b{font:16px/1 Bangers,sans-serif;letter-spacing:1px;color:#fff}
+.pv14 b span{color:#ff5a5a;font-size:19px}
+.pv14 i{flex:1;min-width:30px;height:7px;border-radius:4px;background:linear-gradient(90deg,#ff3b3b calc(var(--v)*100%),#ffffff22 0)}
+.pv14 small{color:#e6ff4f;font-weight:700}
+.pv14.down14{animation:down14 .6s ease-out}
+@keyframes down14{30%{background:#7a0000e6;scale:1.06}}
+.calm13 .pv14.down14{animation:none}
+@media (max-width:620px){.pv14{justify-content:center;flex-wrap:wrap;gap:3px 6px;padding:3px 6px;font-size:12px}.pv14 i{flex-basis:100%;order:3}}
+
+/* ===== V14a.2 — HYE : tour Eiffel en treillis, rémanences plus nettes, geste des lunettes suggéré ===== */
+.eiffel14{stroke-width:.75;stroke:#d8feff;filter:none}
+.eiffel14 .glow{stroke:#22d3ff66;stroke-width:3.2}
+/* rémanences : plus opaques, cerclées de néon, avec traînée de vitesse */
+.hye14>i,.hyek14>.ai14{filter:hue-rotate(170deg) saturate(2.2) brightness(1.45);box-shadow:0 0 0 2px #7df9ff,0 0 22px #22d3ff}
+.hye14>i:nth-of-type(1){--o:.95}.hye14>i:nth-of-type(2){--o:.7;animation-delay:calc(var(--s14,.8s)*.36)}.hye14>i:nth-of-type(3){--o:.45;animation-delay:calc(var(--s14,.8s)*.42)}
+.hye14>i::after,.hyek14>.ai14::after{content:'';position:absolute;top:35%;right:90%;width:120%;height:30%;border-radius:50%;background:linear-gradient(90deg,transparent,#7df9ff88);filter:blur(3px)}
+.hye14.from1>i::after{right:auto;left:90%;background:linear-gradient(270deg,transparent,#7df9ff88)}
+@keyframes aik14{0%{left:-20%;opacity:0}15%{opacity:.9}80%{opacity:.7}100%{left:120%;opacity:0}}
+/* lunettes : la tête se redresse d'un coup sec et un reflet balaie la monture */
+@keyframes porh14{0%{opacity:0}6%,30%{opacity:.8}36%,66%{opacity:0;translate:-50% -46%}72%{opacity:.9;translate:-50% -50%;rotate:-5deg}78%{rotate:2deg}82%,100%{opacity:.9;translate:-50% -50%;rotate:0deg}}
+.hyek14>.por14::before{content:'';position:absolute;left:-30%;top:26%;width:40%;height:14%;rotate:-8deg;background:linear-gradient(90deg,transparent,#fffbe0cc,#7df9ffaa,transparent);opacity:0;animation:sweep14 var(--d14,2.4s) linear both}
+@keyframes sweep14{0%,74%{left:-30%;opacity:0}76%{opacity:1}86%{left:90%;opacity:1}88%,100%{left:90%;opacity:0}}
+.hye14>i,.hyek14>.ai14{mask-image:none} /* le cercle néon et la traînée restent visibles */
+
+/* ===== V14a.2 — ROX : traînée de flammes organique (langues de feu) à la place des boules ===== */
+.phx14{width:54%;aspect-ratio:1.24;filter:drop-shadow(0 0 10px #ff6a00)}
+.phx14>b{top:44%;height:30%;width:70%;aspect-ratio:auto;border-radius:0;rotate:0deg;left:-52%;transform-origin:100% 50%;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 60'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='1' y1='0' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23fff6d0'/%3E%3Cstop offset='.25' stop-color='%23ffc23d'/%3E%3Cstop offset='.6' stop-color='%23ff4d00'/%3E%3Cstop offset='1' stop-color='%237a0e00' stop-opacity='0'/%3E%3C/linearGradient%3E%3Cfilter id='t' x='-10%25' y='-40%25' width='120%25' height='180%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.05 .14' numOctaves='3' seed='3'/%3E%3CfeDisplacementMap in='SourceGraphic' scale='14' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3C/defs%3E%3Cpath filter='url%28%23t%29' fill='url%28%23g%29' d='M200 30 C170 8 120 4 70 16 C90 20 100 24 104 28 C70 26 36 32 0 30 C36 36 70 38 100 34 C92 40 80 46 60 50 C110 56 166 50 200 30 Z'/%3E%3C/svg%3E") center/100% 100% no-repeat;animation:lick14 calc(var(--s14,.8s)*.7) ease-out both}
+.phx14>b:nth-child(1){left:-46%;top:40%;animation-delay:calc(var(--s14,.8s)*.26)}
+.phx14>b:nth-child(2){left:-60%;top:50%;height:22%;width:62%;animation-delay:calc(var(--s14,.8s)*.32);scale:1 -1}
+.phx14>b:nth-child(3){left:-74%;top:42%;height:18%;width:56%;animation-delay:calc(var(--s14,.8s)*.38)}
+.phx14>b:nth-child(4){left:-30%;top:60%;height:16%;width:44%;animation-delay:calc(var(--s14,.8s)*.3);scale:1 -1}
+.phx14>b:nth-child(5){left:-36%;top:28%;height:14%;width:40%;animation-delay:calc(var(--s14,.8s)*.36)}
+@keyframes lick14{0%{opacity:0;transform:scaleX(.1) scaleY(.6)}30%{opacity:1;transform:scaleX(1) scaleY(1.15)}55%{transform:scaleX(1.05) scaleY(.85)}100%{opacity:0;transform:scaleX(1.2) scaleY(.5) translateY(-20%)}}
+#clash .float{top:8%}

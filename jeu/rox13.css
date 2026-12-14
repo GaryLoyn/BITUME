@@ -1,0 +1,163 @@
+/* V13a — carte premium (prototype Rox). Collection = complet, Combat (.hand) = compact, Inspection (.insp13) = vitrine */
+.card.v13{--v1:#ff6a00;--v2:#ffd27a;--f1:#211a16;--f2:#070505;--f3:#1a120d;--hi:#3d2c25;--pc:#ffd27a;--pg:#ff6a00;--tx:#1a0f0a;
+ border:0;padding:6px;border-radius:12px;isolation:isolate;
+ background:var(--rim13,linear-gradient(transparent,transparent)),
+  linear-gradient(128deg,transparent 14%,color-mix(in srgb,var(--v1) 67%,transparent) 15%,var(--v2) 15.5%,color-mix(in srgb,var(--v1) 67%,transparent) 16%,transparent 17.5%),
+  linear-gradient(52deg,transparent 30%,color-mix(in srgb,var(--v1) 60%,transparent) 31%,var(--v2) 31.4%,color-mix(in srgb,var(--v1) 60%,transparent) 31.8%,transparent 33%),
+  linear-gradient(105deg,transparent 47%,color-mix(in srgb,var(--v1) 60%,transparent) 48%,var(--v2) 48.3%,color-mix(in srgb,var(--v1) 60%,transparent) 48.7%,transparent 50%),
+  linear-gradient(35deg,transparent 66%,color-mix(in srgb,var(--v1) 60%,transparent) 67%,var(--v2) 67.4%,color-mix(in srgb,var(--v1) 60%,transparent) 67.8%,transparent 69%),
+  linear-gradient(140deg,transparent 82%,color-mix(in srgb,var(--v1) 67%,transparent) 83%,var(--v2) 83.4%,color-mix(in srgb,var(--v1) 67%,transparent) 83.8%,transparent 85%),
+  var(--tex13,repeating-linear-gradient(115deg,#ffffff06 0 2px,transparent 2px 7px)),
+  radial-gradient(circle at 15% 8%,var(--hi),transparent 45%),
+  linear-gradient(150deg,var(--f1),var(--f2) 55%,var(--f3));
+ box-shadow:var(--ring13,0 0 0 1px #000),0 0 18px color-mix(in srgb,var(--v1) 33%,transparent),0 12px 26px #000c;
+ transform:perspective(800px) rotateX(var(--ry,0deg)) rotateY(var(--rx,0deg));transition:transform .2s ease-out,box-shadow .3s}
+.card.v13:before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;background:inherit;filter:blur(3px) saturate(1.6);opacity:.35;animation:vein13 3.6s ease-in-out infinite}
+@keyframes vein13{50%{opacity:.85}}
+.card.v13 .pic{border-radius:7px;overflow:hidden;box-shadow:0 0 0 1px color-mix(in srgb,var(--v1) 70%,#fff),0 0 9px color-mix(in srgb,var(--v1) 73%,transparent)}
+.card.v13 .pic::after{height:58%;background:linear-gradient(transparent,#0b0604cc 55%,#000)}
+/* nom + étoiles */
+.card.v13 .nm{bottom:5px;text-align:center;font-size:clamp(17px,2.8vw,30px);letter-spacing:2px;color:#fff;text-shadow:0 0 8px var(--v1),2px 2px 0 #000,-1px -1px 0 #000}
+.card.v13 .stars{background:linear-gradient(var(--f1),#000);border-color:color-mix(in srgb,var(--v1) 60%,#fff);color:#ffd54a;font-size:15px;text-shadow:0 0 6px #ffb300;box-shadow:0 0 10px #ff9a1f66}
+/* badge de clan : allumé / tamisé (remplace la phrase barrée) */
+.card.v13 .cl{background:linear-gradient(color-mix(in srgb,var(--c) 55%,#fff),var(--c));box-shadow:0 0 10px var(--c);transition:filter .3s,box-shadow .3s}
+.card.v13 .cl.off13{filter:grayscale(.9) brightness(.55);box-shadow:none}
+.card.v13 .bo.off{display:none}
+/* écussons Puissance (bouclier) / Dégâts (éclat) sur l'illustration */
+.card.v13 .nums{position:absolute;top:0;left:4%;right:4%;margin-top:58%;z-index:2;display:flex;justify-content:space-between;border:0;pointer-events:none}
+.card.v13 .nums b{flex:none;width:24%;aspect-ratio:1/1.1;border:0;display:grid;place-items:center;font:clamp(18px,3vw,32px)/1 Bangers,sans-serif;color:#fff;-webkit-text-stroke:1.5px #000;paint-order:stroke fill;text-shadow:0 2px 0 #000;filter:drop-shadow(0 3px 2px #000)}
+.card.v13 .nums b+b{border:0}
+.card.v13 .nums .ip,.card.v13 .nums .id{display:none}
+.card.v13 .nums b:first-child{clip-path:polygon(50% 0,100% 14%,100% 58%,50% 100%,0 58%,0 14%);background:radial-gradient(circle at 50% 30%,#9ff3ff,#1aa6d9 45%,#063a5c)}
+.card.v13 .nums b:last-child{clip-path:polygon(50% 0,63% 22%,92% 12%,80% 42%,100% 60%,72% 70%,70% 100%,50% 80%,30% 100%,28% 70%,0 60%,20% 42%,8% 12%,37% 22%);background:radial-gradient(circle at 50% 45%,#ffd0a8,#e5302a 45%,#5a0808)}
+/* texte de pouvoir : bandeau translucide */
+.card.v13 .tx{margin-top:5px;background:linear-gradient(color-mix(in srgb,var(--tx) 80%,transparent),#08060a);border:0;box-shadow:0 0 0 1px color-mix(in srgb,var(--v1) 40%,transparent);border-radius:7px}
+.card.v13 .xpbar{border-radius:3px}
+/* phénix (10–15 %, selon l'angle), braises, reflet */
+.card.v13 .ph13,.card.v13 .em13,.card.v13 .gl13{position:absolute;inset:0;pointer-events:none}
+.card.v13 .ph13{z-index:0;background:url(phenix13.svg) 50% 12%/88% no-repeat;mix-blend-mode:screen;opacity:calc(.05 + var(--ph,0)*.1);transition:opacity .3s}
+.card.v13 .em13{z-index:1;overflow:hidden}
+.card.v13 .em13 b{position:absolute;bottom:-6px;width:3px;height:3px;border-radius:50%;background:var(--pc);box-shadow:0 0 6px 2px var(--pg);opacity:0;animation:ember13 7s linear infinite}
+.card.v13 .em13 b:nth-child(1){left:12%;animation-delay:-1s}
+.card.v13 .em13 b:nth-child(2){left:27%;animation-duration:9s;animation-delay:-4s}
+.card.v13 .em13 b:nth-child(3){left:41%;animation-duration:6s;animation-delay:-2.5s}
+.card.v13 .em13 b:nth-child(4){left:58%;animation-duration:8s;animation-delay:-6s}
+.card.v13 .em13 b:nth-child(5){left:70%;animation-delay:-3.2s}
+.card.v13 .em13 b:nth-child(6){left:83%;animation-duration:10s;animation-delay:-7s}
+.card.v13 .em13 b:nth-child(7){left:92%;animation-duration:6.5s;animation-delay:-5s}
+@keyframes ember13{0%{transform:translate(0,0);opacity:0}15%{opacity:.9}60%{opacity:.5}100%{transform:translate(8px,-230px);opacity:0}}
+.card.v13 .gl13{z-index:3;background:linear-gradient(115deg,transparent 35%,#fff3 45%,#ffc07a44 50%,#fff2 55%,transparent 65%) var(--mx,-60%) 0/300% 100% no-repeat;mix-blend-mode:overlay;animation:glare13 9s ease-in-out infinite}
+.card.v13:hover .gl13{animation:none;background-position:var(--mx,50%) 0}
+@keyframes glare13{0%,70%{background-position:-60% 0}100%{background-position:160% 0}}
+/* Combat : compact et lisible */
+.hand .card.v13{padding:3px}
+.hand .card.v13 .ph13,.hand .card.v13 .em13,.hand .card.v13 .gl13,.hand .card.v13:before{display:none}
+.hand .card.v13 .nums{position:static;margin:0;justify-content:space-around;padding:0 8%}
+.hand .card.v13 .nums b{width:auto;height:1.15em;font-size:clamp(18px,2.6vw,26px);line-height:1.15}
+#clash .cz>.card.v13 .nums b{width:22%}
+/* Sélection en combat : entrée de 0,4 s */
+.pick>.card.v13,.cz>.card.v13{animation:enter13 .4s ease-out}
+.pick>.card.v13 .ph13{animation:phx13 .9s ease-out}
+.pick>.card.v13 .em13 b{animation-duration:3s}
+@keyframes enter13{0%{transform:scale(.92)}45%{transform:scale(1.06) rotate(-1deg)}65%{transform:scale(1.03) rotate(1deg)}100%{transform:none}}
+@keyframes phx13{0%{opacity:0}35%{opacity:.4}100%{opacity:.08}}
+/* Inspection : vitrine */
+.insp13>.card.v13{width:min(320px,80vw);margin:0 auto}
+.insp13 .story13{margin:12px auto 4px;max-width:46ch;font-style:italic;color:#ffd9b8;text-align:center;line-height:1.45}
+/* Effets réduits (bouton ou réglage système) */
+.calm13 .card.v13,.calm13 .card.v13 *,.calm13 .card.v13:before{animation:none!important;transition:none!important}
+.calm13 .card.v13{transform:none}.calm13 .card.v13 .em13,.calm13 .card.v13 .gl13{display:none}
+@media(prefers-reduced-motion:reduce){.card.v13,.card.v13 *,.card.v13:before{animation:none!important}.card.v13 .em13{display:none}}
+
+/* ===== V13b — hiérarchie des raretés (lisible même sans animation) ===== */
+/* Légendaire : or volcanique, coins biseautés, reflet holographique, griffures enflammées */
+.card.v13.leg13{border-radius:4px;background:transparent;box-shadow:0 0 0 1px #000,0 0 22px #ffb13d66,0 12px 26px #000c}
+.card.v13.leg13:before{z-index:-1;inset:0;border-radius:0;filter:none;opacity:1;animation:none;
+ clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 16px,100% calc(100% - 16px),calc(100% - 16px) 100%,16px 100%,0 calc(100% - 16px),0 16px);
+ background:
+  linear-gradient(118deg,transparent 22%,#7a1d00aa 23%,var(--v1) 23.4%,#7a1d00aa 23.8%,transparent 25%),
+  linear-gradient(48deg,transparent 64%,#7a1d00aa 65%,var(--v1) 65.4%,#7a1d00aa 65.8%,transparent 67%),
+  linear-gradient(135deg,#fff1b8,#d99a2b 22%,#6b3a0a 45%,#e8b04a 62%,#7a4510 80%,#ffe38a)}
+.card.v13.leg13 .pic{clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 11px,100% 100%,0 100%,0 11px);border-radius:0;box-shadow:none}
+.card.v13.leg13 .tx{border-radius:0 0 10px 10px;box-shadow:0 0 0 1px #ffd27a88}
+.card.v13.leg13 .stars{border-color:#ffe38a;box-shadow:0 0 12px #ffcf50aa}
+.card.v13.leg13 .cl{background:linear-gradient(#fff1b8,#e0a83a)}
+.card.v13.leg13 .gl13{background:linear-gradient(115deg,transparent 30%,#fc496855 40%,#ffdf6988 47%,#76efd066 54%,#49afff55 60%,transparent 70%) var(--mx,-60%) 0/300% 100% no-repeat;mix-blend-mode:color-dodge}
+.card.v13 .cw13{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+ background:linear-gradient(62deg,transparent 30%,#ffb34dcc 30.6%,#fff 31%,#ff6a00cc 31.4%,transparent 32%),
+  linear-gradient(62deg,transparent 40%,#ffb34dcc 40.6%,#fff 41%,#ff6a00cc 41.4%,transparent 42%),
+  linear-gradient(62deg,transparent 50%,#ffb34dcc 50.6%,#fff 51%,#ff6a00cc 51.4%,transparent 52%);
+ filter:drop-shadow(0 0 4px #ff6a00);clip-path:inset(0 100% 0 0);animation:claw13 6s ease-out infinite}
+@keyframes claw13{0%,78%{opacity:0;clip-path:inset(0 100% 0 0)}82%{opacity:1}88%{clip-path:inset(0 0 0 0);opacity:1}100%{opacity:0;clip-path:inset(0 0 0 0)}}
+
+/* Mythique : couronne solaire qui dépasse, cadre prismatique, anneau de feu, éclats d'obsidienne */
+.card.v13.my13{overflow:visible;margin-top:16px;border-radius:14px;box-shadow:0 0 0 1px #000,0 0 26px #ffb13d88,0 0 60px #ff4d0044,0 12px 26px #000c}
+.card.v13.my13:after{inset:-3px;padding:3px;background:conic-gradient(from var(--a115,0deg),#ffd54a,#ff4d00,#ff2e88,#8f6bff,#33d6ff,#8dff6b,#ffd54a)!important;animation:frame115 4s linear infinite}
+.card.v13.my13 .stars{font-size:clamp(11px,1.7vw,17px);letter-spacing:0;color:#ffe9a0;background:linear-gradient(#3a2208,#000);border-color:#ffd54a;text-shadow:0 1px 0 #a86a00,0 2px 0 #6b3a00,0 0 8px #ffcf50}
+.card.v13.my13 .cl{background:linear-gradient(#fff6c8,#ffb13d 50%,#ff5a1a)}
+.card.v13 .crown13{position:absolute;top:-17px;left:50%;width:44%;height:28px;translate:-50% 0;z-index:4;pointer-events:none;filter:drop-shadow(0 0 6px #ffb300) drop-shadow(0 2px 1px #000)}
+.card.v13 .crown13:before{content:'';position:absolute;inset:0;background:linear-gradient(#fffbe0,#ffd54a 35%,#e07b00 75%,#7a3a00);clip-path:polygon(0 100%,4% 38%,20% 70%,32% 12%,44% 62%,50% 0,56% 62%,68% 12%,80% 70%,96% 38%,100% 100%)}
+.card.v13 .crown13:after{content:'';position:absolute;left:44%;top:46%;width:12%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#fff,#ff4d00);box-shadow:0 0 8px #ff6a00}
+.card.v13 .ring13{position:absolute;inset:6% 8% 30%;z-index:0;pointer-events:none;border-radius:50%;opacity:.85;mix-blend-mode:hard-light;filter:drop-shadow(0 0 4px #ff6a00);
+ background:conic-gradient(var(--v1),var(--v2),transparent 30%,var(--pg),#fff 55%,transparent 70%,var(--v1));
+ -webkit-mask:radial-gradient(closest-side,transparent 80%,#000 84%,#000 93%,transparent 97%);mask:radial-gradient(closest-side,transparent 80%,#000 84%,#000 93%,transparent 97%);animation:spin13 10s linear infinite}
+@keyframes spin13{to{rotate:360deg}}
+.card.v13 .sh13{position:absolute;inset:0;z-index:2;pointer-events:none}
+.card.v13 .sh13 b{position:absolute;width:7%;aspect-ratio:.7;background:linear-gradient(140deg,#3b3436,#0b0809 60%);clip-path:polygon(50% 0,100% 40%,70% 100%,10% 80%,0 30%);filter:drop-shadow(0 0 3px var(--v1));animation:float13 4s ease-in-out infinite alternate}
+.card.v13 .sh13 b:nth-child(1){left:6%;top:30%}
+.card.v13 .sh13 b:nth-child(2){left:86%;top:24%;animation-delay:-1.2s;width:5%}
+.card.v13 .sh13 b:nth-child(3){left:12%;top:58%;animation-delay:-2.4s;width:4.5%}
+.card.v13 .sh13 b:nth-child(4){left:80%;top:52%;animation-delay:-.6s}
+.card.v13 .sh13 b:nth-child(5){left:46%;top:8%;animation-delay:-3s;width:4%}
+@keyframes float13{to{transform:translateY(-7px) rotate(14deg)}}
+.card.v13.my13 .gl13{background:linear-gradient(115deg,transparent 28%,#ff2e8855 38%,#ffd54a88 45%,#33d6ff66 52%,#8f6bff55 58%,transparent 70%) var(--mx,-60%) 0/300% 100% no-repeat;mix-blend-mode:color-dodge}
+/* SOLAR ERUPTION : à la sélection et à l'affrontement */
+.pick>.card.v13.my13 .ring13,.cz>.card.v13.my13 .ring13{animation:erupt13 1s ease-out,spin13 10s linear 1s infinite}
+.pick>.card.v13.my13 .crown13,.cz>.card.v13.my13 .crown13{animation:flare13 1s ease-out}
+@keyframes erupt13{0%{opacity:0;scale:.2}30%{opacity:1;scale:1.25;filter:brightness(2)}100%{opacity:.85;scale:1}}
+@keyframes flare13{30%{filter:drop-shadow(0 0 18px #fff) drop-shadow(0 0 30px #ff6a00);scale:1.15}}
+/* Combat : couronne réduite, couches lourdes coupées */
+.hand .card.v13.my13{margin-top:9px}
+.hand .card.v13 .crown13{top:-10px;height:16px}
+.hand .card.v13 .ring13,.hand .card.v13 .sh13,.hand .card.v13 .cw13{display:none}
+.hand .card.v13.leg13:before{display:block}
+/* Effets réduits */
+.calm13 .card.v13:after,.calm13 .card.v13 .crown13{animation:none!important}
+.calm13 .card.v13 .cw13{display:none}
+@media(prefers-reduced-motion:reduce){.card.v13:after{animation:none!important}.card.v13 .cw13{display:none}}
+
+/* ===== V13c — identité des 8 clans (couleurs du cadre, texture, particules) ===== */
+.card.v13.k13-volt{--v1:#00b7ff;--v2:#d8fbff;--f1:#0f1a24;--f2:#04070b;--f3:#0b1620;--hi:#1d3446;--pc:#e6fdff;--pg:#22d3ff;--tx:#08141c}
+.card.v13.k13-minuit{--v1:#c2409f;--v2:#ffd1f4;--f1:#1a1030;--f2:#06040d;--f3:#150c26;--hi:#2e1d4d;--pc:#ffe3fa;--pg:#e879f9;--tx:#140b22}
+.card.v13.k13-acide{--v1:#7cd400;--v2:#efffb8;--f1:#141c0c;--f2:#050703;--f3:#10170a;--hi:#26361a;--pc:#e9ff9e;--pg:#a3e635;--tx:#0d1407}
+.card.v13.k13-chrome{--v1:#94a3b8;--v2:#ffffff;--f1:#9aa4b2;--f2:#3b434e;--f3:#c7ced8;--hi:#e8edf3;--pc:#ffffff;--pg:#cbd5e1;--tx:#151a21;
+ --tex13:repeating-linear-gradient(90deg,#ffffff14 0 1px,transparent 1px 3px)}
+.card.v13.k13-spectre{--v1:#6d5dfc;--v2:#e0dcff;--f1:#14142a;--f2:#05050c;--f3:#101024;--hi:#24244a;--pc:#c7c2ff;--pg:#818cf8;--tx:#0d0d1f}
+.card.v13.k13-beton{--v1:#e0b400;--v2:#fff6b0;--f1:#4a4744;--f2:#1c1b1a;--f3:#3a3836;--hi:#6b6764;--pc:#d6d3d1;--pg:#78716c;--tx:#171615;
+ --tex13:radial-gradient(circle at 20% 30%,#0003 1px,transparent 2px) 0 0/9px 9px}
+.card.v13.k13-venin{--v1:#059669;--v2:#b7ffe0;--f1:#0b1d17;--f2:#030806;--f3:#0a1813;--hi:#17362b;--pc:#a7f3d0;--pg:#10b981;--tx:#07140f}
+/* particules : forme selon le clan (braises par défaut) */
+.k13-volt .em13 b{width:2px;height:7px;border-radius:1px;animation-duration:4s}
+.k13-minuit .em13 b{width:2px;height:2px;animation-duration:11s}
+.k13-acide .em13 b{width:5px;height:5px;background:transparent;border:1px solid var(--pc)}
+.k13-chrome .em13 b{display:none}
+.k13-chrome .gl13{background:linear-gradient(115deg,transparent 35%,#fff6 47%,#fff9 50%,#fff6 53%,transparent 65%) var(--mx,-60%) 0/300% 100% no-repeat;mix-blend-mode:soft-light}
+.k13-spectre .em13 b{width:14px;height:14px;filter:blur(5px);background:var(--pg);box-shadow:none;animation-duration:12s}
+.k13-beton .em13 b{width:3px;height:3px;border-radius:0;box-shadow:none;animation-duration:9s}
+.k13-venin .em13 b{width:10px;height:10px;filter:blur(4px);background:#10b98199;box-shadow:none;animation-duration:10s}
+
+/* ===== V13c — silhouettes Rare et Épique (Commune = arrondi simple) ===== */
+/* Rare : liseré bleu et 4 rivets d'angle */
+.card.v13.rar13{--ring13:0 0 0 2px #5bcaff;
+ --rim13:radial-gradient(circle at 7px 7px,#e0f4ff 2px,#5bcaff 3px,transparent 4px),radial-gradient(circle at calc(100% - 7px) 7px,#e0f4ff 2px,#5bcaff 3px,transparent 4px),radial-gradient(circle at 7px calc(100% - 7px),#e0f4ff 2px,#5bcaff 3px,transparent 4px),radial-gradient(circle at calc(100% - 7px) calc(100% - 7px),#e0f4ff 2px,#5bcaff 3px,transparent 4px)}
+/* Épique : liseré violet et languette au sommet */
+.card.v13.epi13{--ring13:0 0 0 2px #ca88ff;overflow:visible;margin-top:7px}
+.card.v13.epi13:after{content:'';position:absolute;top:-7px;left:34%;right:34%;height:8px;z-index:4;pointer-events:none;background:linear-gradient(#f3e1ff,#ca88ff 60%,#7c3aed);clip-path:polygon(12% 0,88% 0,100% 100%,0 100%);filter:drop-shadow(0 0 4px #ca88ff)}
+.hand .card.v13.epi13{margin-top:5px}
+
+/* ===== V13c — Laboratoire ===== */
+.lab13{display:grid;grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:6px;margin-top:10px}
+.lab13 button{display:grid;justify-items:center;gap:2px;padding:4px;min-height:0}
+.lab13 .face6{width:100%}
+.lab13 small{font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.lab13 button.on13{outline:3px solid #ff8a2a;outline-offset:-3px;background:#ff8a2a33}

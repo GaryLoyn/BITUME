@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 210">
+ <!-- Phénix de ROX (V14a.2) : ailes organiques en plumes incandescentes, bords qui brûlent (turbulence), cœur blanc-or -->
+ <defs>
+  <linearGradient id="plume" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5a0800" stop-opacity="0"/><stop offset=".25" stop-color="#c41e00"/><stop offset=".6" stop-color="#ff7a10"/><stop offset=".9" stop-color="#ffd76a"/><stop offset="1" stop-color="#fff6d8"/></linearGradient>
+  <linearGradient id="plumeR" x1="1" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5a0800" stop-opacity="0"/><stop offset=".25" stop-color="#c41e00"/><stop offset=".6" stop-color="#ff7a10"/><stop offset=".9" stop-color="#ffd76a"/><stop offset="1" stop-color="#fff6d8"/></linearGradient>
+  <linearGradient id="queue" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7a0e00" stop-opacity="0"/><stop offset=".4" stop-color="#ff3d00"/><stop offset=".8" stop-color="#ffb02e"/><stop offset="1" stop-color="#fff2b0"/></linearGradient>
+  <radialGradient id="coeur" cx=".5" cy=".4" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset=".35" stop-color="#fff0a8"/><stop offset=".75" stop-color="#ffab2e"/><stop offset="1" stop-color="#ff5a00"/></radialGradient>
+  <filter id="brule" x="-20%" y="-20%" width="140%" height="140%">
+   <feTurbulence type="fractalNoise" baseFrequency="0.035 0.09" numOctaves="3" seed="7" result="n"/>
+   <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>
+   <feGaussianBlur in="d" stdDeviation="0.6"/>
+  </filter>
+  <filter id="halo" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="6"/></filter>
+ </defs>
+ <ellipse cx="130" cy="100" rx="105" ry="62" fill="#ff6a00" opacity=".28" filter="url(#halo)"/>
+ <g filter="url(#brule)">
+  <path d="M122 128 C112 150 98 168 70 206 C100 186 116 170 126 150 C124 174 120 192 116 208 C134 188 138 166 136 146 C146 166 160 182 190 204 C170 178 154 158 140 128 Z" fill="url(#queue)"/>
+  <path d="M118 92 C96 66 64 44 8 40 C40 52 62 64 78 80 C56 70 34 70 6 78 C34 82 56 88 72 98 C52 96 32 102 12 114 C38 110 60 110 84 112 C70 116 56 124 44 134 C66 126 88 120 112 112 Z" fill="url(#plume)"/>
+  <path d="M114 86 C100 56 80 30 46 8 C62 34 74 52 82 72 C74 54 64 40 50 30 C70 52 88 74 104 94 Z" fill="url(#plume)" opacity=".85"/>
+  <path d="M142 92 C164 66 196 44 252 40 C220 52 198 64 182 80 C204 70 226 70 254 78 C226 82 204 88 188 98 C208 96 228 102 248 114 C222 110 200 110 176 112 C190 116 204 124 216 134 C194 126 172 120 148 112 Z" fill="url(#plumeR)"/>
+  <path d="M146 86 C160 56 180 30 214 8 C198 34 186 52 178 72 C186 54 196 40 210 30 C190 52 172 74 156 94 Z" fill="url(#plumeR)" opacity=".85"/>
+ </g>
+ <g fill="none" stroke="#fff3c4" stroke-width="1.2" stroke-linecap="round" opacity=".75">
+  <path d="M114 96 C90 76 60 60 22 50"/><path d="M112 102 C88 90 58 84 22 86"/><path d="M110 108 C88 104 62 108 30 118"/><path d="M110 90 C96 66 78 44 56 24"/>
+  <path d="M146 96 C170 76 200 60 238 50"/><path d="M148 102 C172 90 202 84 238 86"/><path d="M150 108 C172 104 198 108 230 118"/><path d="M150 90 C164 66 182 44 204 24"/>
+ </g>
+ <path d="M130 56 C146 70 150 98 140 134 C136 146 124 146 120 134 C110 98 114 70 130 56 Z" fill="url(#coeur)"/>
+ <path d="M130 36 C139 36 145 45 143 54 C141 61 135 63 130 63 C123 63 117 58 117 51 C117 43 122 36 130 36 Z" fill="url(#coeur)"/>
+ <path d="M127 38 C118 26 122 14 130 6 C127 18 134 24 132 38 Z M133 38 C138 26 148 20 156 20 C146 28 142 34 137 42 Z M124 40 C114 34 108 24 108 14 C116 24 122 28 128 36 Z" fill="#ffd25a" filter="url(#brule)"/>
+ <path d="M141 49 L156 54 L141 57 Z" fill="#fff2b0"/>
+ <circle cx="134" cy="47" r="2.2" fill="#5a0a00"/>
+</svg>
