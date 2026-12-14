@@ -178,10 +178,11 @@
 
 /* ===== V14a.2-fix — ralenti x0,25 : durées CSS synchronisées sur --rsp =====
    --rsp est posée par realisateur14.js pendant une prise, restaurée à 1 dans son finally.
-   Les durées déjà en --s14 / --d14 ne sont PAS retouchées : aucun double ralenti. */
+   Ne visent que des durées RÉELLEMENT littérales dans le CSS (bub14, hit14, kob14,
+   flash14, quake14, down14). Les durées déjà calculées par le moteur via --d14
+   (K.-O.) ou --s14 (signatures) ne sont PAS retouchées : aucun double ralenti. */
 .bub14{animation-duration:calc(1.3s / var(--rsp,1))}
 #clash .cz.hit14>.card{animation-duration:calc(.4s / var(--rsp,1))}
-.ko14{animation-duration:calc(var(--d14,2.4s) / var(--rsp,1))}
 .ko14>b{animation-duration:calc(.5s / var(--rsp,1))}
 .flash14{animation-duration:calc(.38s / var(--rsp,1))}
 #clash.freeze14 .arena{animation-duration:calc(.3s / var(--rsp,1))}
