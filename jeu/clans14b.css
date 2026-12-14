@@ -70,7 +70,7 @@
 @keyframes dalcard{0%{translate:0 0;scale:1}25%{translate:0 14px;scale:1.06 .9}35%{translate:0 -26px;scale:.96 1.06}46%{translate:0 8px;scale:1.08 .9}56%{translate:0 0;scale:1}100%{translate:0 0;scale:1}}
 .dal14>.dust{left:var(--wx);top:calc(var(--wy) + var(--ch) * .5);width:calc(var(--cw) * 2);height:calc(var(--cw) * .45);translate:-50% -50%;border-radius:50%;background:radial-gradient(ellipse,#d9b58acc,#8a6a4555 50%,#0000 70%);opacity:0;animation:daldust var(--s14,.8s) ease-out both}
 @keyframes daldust{0%,34%{opacity:0;scale:.3 .5}46%{opacity:1;scale:1}100%{opacity:0;scale:1.6 .8}}
-.dal14>.crack{left:min(var(--wx),var(--lx));width:calc(max(var(--wx),var(--lx)) - min(var(--wx),var(--lx)));top:calc(max(var(--wy),var(--ly)) + var(--ch) * .3);height:calc(var(--ch) * .2);overflow:visible;scale:var(--dir) 1;fill:none;stroke:#ffd27a;stroke-linejoin:round;
+.dal14>.crack{left:min(var(--wx),var(--lx));width:calc(max(var(--wx),var(--lx)) - min(var(--wx),var(--lx)));top:calc(max(var(--wy),var(--ly)) - var(--ch) * .05);height:calc(var(--ch) * .5);overflow:visible;scale:var(--dir) 1;fill:none;stroke:#ffd27a;stroke-linejoin:round;
  filter:drop-shadow(0 0 2px #fff4c8) drop-shadow(0 0 10px #ff7a10);stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:dalcr var(--s14,.8s) linear both}
 .dal14>.crack path{stroke-width:3.2}
 @keyframes dalcr{0%,34%{opacity:0;stroke-dashoffset:1}36%{opacity:1;stroke-dashoffset:.85}56%{stroke-dashoffset:.7}100%{opacity:1;stroke-dashoffset:0}}
