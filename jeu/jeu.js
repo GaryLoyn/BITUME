@@ -1539,6 +1539,8 @@ function sig14(x,c,k){ // effet signature ≤ 0,8 s
  if(calm14())return
  const fx=document.createElement('i');fx.className=`sig14 ${p.sig}14 from${x}`;fx.style.cssText=`--k14:${k};--s14:${.8/S.speed}s;animation-duration:${.8/S.speed}s`
  fx.innerHTML=inner14(p,c)
+ if(NEW14.has(p.sig)){const ar=a.getBoundingClientRect(),q=i=>$('#cz'+i+'>.card')?.getBoundingClientRect(),A=q(x),B=q(1-x) // V14b : effets calés sur les vraies cartes (PC, mobile, 9:16)
+  if(A&&B)[['--wx',A.left-ar.left+A.width/2],['--wy',A.top-ar.top+A.height/2],['--lx',B.left-ar.left+B.width/2],['--ly',B.top-ar.top+B.height/2],['--cw',A.width],['--ch',A.height]].forEach(([k,v])=>fx.style.setProperty(k,v+'px')),fx.style.setProperty('--dir',B.left>=A.left?1:-1)}
  if(p.sig==='ecl'){const z=$('#clash');z?.classList.add('ts'+x);setTimeout(()=>z?.classList.remove('ts'+x),700/S.speed)} // KAÏROS : le temps s'arrête autour de lui
  if(NEW14.has(p.sig)){const z=$('#clash'),cl='ak-'+p.sig+x;z.style.setProperty('--s14',.8/S.speed+'s');z.classList.add(cl);setTimeout(()=>z.classList.remove(cl),800/S.speed)} // V14b : la carte de l'attaquant joue aussi
  if(p.sig==='fel')cut14(280) // Fêlure : 280 ms de silence au début de l'attaque
@@ -1574,7 +1576,7 @@ async function impact(card,w,damage){
  const width=innerWidth,height=innerHeight,ratio=Math.min(devicePixelRatio,1.5)
  canvas.width=width*ratio;canvas.height=height*ratio;g.scale(ratio,ratio)
  canvas.className='strike';canvas.setAttribute('aria-hidden','true');document.body.append(canvas)
- const wind=(legend?570:260)/S.speed,tail=760/S.speed,start=performance.now()
+ const wind=(legend?570:260)/S.speed,tail=760/S.speed,start=performance.now(),own=NEW14.has(PERSO14[card.i]?.sig) // V14b : leur signature remplace aussi les anneaux et les éclats génériques
  const points=Array.from({length:legend?66:34},()=>[Math.random()*6.283,Math.random(),Math.random()])
  function stroke(coords,c,size){
   g.beginPath();coords.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.strokeStyle=c;g.lineWidth=size;g.stroke()
@@ -1590,6 +1592,8 @@ async function impact(card,w,damage){
   g.save();g.globalAlpha=1-p
   if(legend){
    g.fillStyle='#06031988';g.fillRect(0,0,width,height)
+  }
+  if(legend&&!own){
    g.save();g.translate(x,y);g.rotate(t*2+card.i)
    for(let j=0;j<3+card.i%4;j++){
     g.rotate(Math.PI*2/(3+card.i%4));stroke([[50,-15],[105+30*t,0],[53,3]],color,4)
@@ -1615,7 +1619,7 @@ async function impact(card,w,damage){
     g.beginPath();g.arc(x+(u-x)*f+Math.sin(j)*14,y+(v-y)*f-(k===3?70*Math.sin(f*3.14):j*2),r,0,7);g.fill()
    }
   }
-  if(legend){
+  if(legend&&!own){
    g.save();g.translate(a,b);g.rotate(Math.atan2(v-y,u-x))
    const form=card.i%4
    for(let j=0;j<5;j++){
@@ -1627,7 +1631,7 @@ async function impact(card,w,damage){
    }
    g.restore()
   }
-  if(p>0){
+  if(p>0&&!own){
    ring(u,v,10+190*p,color,10*(1-p))
    g.shadowBlur=0
    for(const [angle,r,h] of points){

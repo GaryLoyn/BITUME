@@ -1,8 +1,8 @@
 /* ===== V14b — six représentants : Miro, Prof. Pschitt, Rivet, Fêlure, Dalle, Basilic =====
    Fichier séparé : les signatures des quatre pilotes (combat14.css) ne changent pas.
    Toutes les durées suivent --s14 (attaque, 0,8 s / vitesse) ou --d14 (K.-O.) ; Effets réduits : rien ne s'affiche (.calm13 .sig14). */
-.mir14,.psc14,.riv14,.fel14,.dal14,.bas14{inset:0;opacity:1;animation:none;--wx:21%;--lx:79%;--dir:1}
-.mir14.from1,.psc14.from1,.riv14.from1,.fel14.from1,.dal14.from1,.bas14.from1{--wx:79%;--lx:21%;--dir:-1}
+.mir14,.psc14,.riv14,.fel14,.dal14,.bas14{inset:0;opacity:1;animation:none;--wx:21%;--lx:79%;--wy:40%;--ly:40%;--cw:160px;--ch:200px;--dir:1}
+/* --wx/--wy (attaquant), --lx/--ly (défenseur), --cw/--ch (taille de carte) sont mesurés par sig14 au moment de l'attaque */
 .sig14 b,.sig14 i,.sig14 svg{animation-fill-mode:both}
 
 /* --- Entrée (0,7 s) --- */
@@ -21,46 +21,46 @@
 @keyframes basin{0%{translate:-8px 0}20%{translate:8px 0}40%{translate:-5px 0}60%{translate:4px 0}80%,100%{translate:0 0}}
 
 /* --- MIRO · MIRAGE : l'ombre part avant lui et enveloppe l'adversaire ; Miro reste immobile --- */
-.mir14>.sh{left:var(--wx);top:42%;width:min(20vw,170px);aspect-ratio:1;translate:-50% -50%;border-radius:40% 40% 18% 18%;background-size:cover;background-position:center 20%;
+.mir14>.sh{left:var(--wx);top:var(--wy);width:calc(var(--cw) * .95);aspect-ratio:1;translate:-50% -50%;border-radius:40% 40% 18% 18%;background-size:cover;background-position:center 20%;
  filter:brightness(0) drop-shadow(0 0 10px #b35cff);opacity:0;animation:mirsh var(--s14,.8s) cubic-bezier(.5,0,.3,1) both}
 .mir14>.sh::before{content:'';position:absolute;left:50%;top:-18%;width:46%;height:34%;translate:-50% 0;background:#000;border-radius:3px;box-shadow:0 22px 0 6px #000}
 @keyframes mirsh{0%{opacity:0;left:var(--wx)}12%{opacity:.9}30%{left:var(--wx);scale:1}62%{left:var(--lx);scale:1.25}80%{opacity:.85}100%{left:var(--lx);opacity:0;scale:1.6}}
-.mir14>.fog{left:var(--lx);top:42%;width:min(30vw,260px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+.mir14>.fog{left:var(--lx);top:var(--ly);width:calc(var(--cw) * 1.7);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
  background:radial-gradient(circle,#0b0212 0 35%,#2a0a3ecc 55%,#7a2cc055 70%,transparent 72%);opacity:0;animation:mirfog var(--s14,.8s) ease-out both}
 @keyframes mirfog{0%,55%{opacity:0;scale:.3}78%{opacity:.95;scale:1}100%{opacity:0;scale:1.15}}
 
 /* --- PROF. PSCHITT · POINT DE RUPTURE : l'expérience déborde, gouttes, corrosion qui s'étend --- */
-.psc14>.flask{left:var(--wx);top:30%;width:min(6vw,48px);aspect-ratio:.75;translate:-50% -50%;border-radius:12% 12% 45% 45%;
+.psc14>.flask{left:var(--wx);top:calc(var(--wy) - var(--ch) * .5);width:calc(var(--cw) * .32);aspect-ratio:.75;translate:-50% -50%;border-radius:12% 12% 45% 45%;
  background:linear-gradient(#0000 38%,#b8ff3c 40%,#4dff8a);box-shadow:inset 0 0 0 3px #e9ffe0,0 0 18px #9dff3c;animation:pscfl var(--s14,.8s) ease-in-out both}
 @keyframes pscfl{0%{opacity:0;rotate:0deg}10%{opacity:1}20%{rotate:-14deg}30%{rotate:12deg}40%{rotate:-10deg}48%{rotate:calc(var(--dir) * 60deg)}75%{opacity:1}100%{opacity:0;rotate:calc(var(--dir) * 60deg)}}
-.psc14>.d{left:var(--wx);top:28%;width:14px;aspect-ratio:1;border-radius:50% 50% 50% 0;background:#c6ff3c;box-shadow:0 0 10px #b8ff3c;opacity:0;animation:pscd calc(var(--s14,.8s) * .4) cubic-bezier(.3,0,.7,1) both;animation-delay:calc(var(--s14,.8s) * .42)}
-.psc14>.d:nth-child(3){animation-delay:calc(var(--s14,.8s) * .46);top:32%}.psc14>.d:nth-child(4){animation-delay:calc(var(--s14,.8s) * .5);top:26%}.psc14>.d:nth-child(5){animation-delay:calc(var(--s14,.8s) * .53);top:34%}
-@keyframes pscd{0%{opacity:1;left:var(--wx);translate:0 0}50%{translate:0 -60px}100%{opacity:1;left:var(--lx);translate:0 30px}}
-.psc14>.stain{left:var(--lx);top:44%;width:min(22vw,190px);aspect-ratio:1;translate:-50% -50%;border-radius:47% 53% 41% 59%;
+.psc14>.d{left:var(--wx);top:calc(var(--wy) - var(--ch) * .45);width:calc(var(--cw) * .1);aspect-ratio:1;border-radius:50% 50% 50% 0;background:#c6ff3c;box-shadow:0 0 10px #b8ff3c;opacity:0;animation:pscd calc(var(--s14,.8s) * .4) cubic-bezier(.3,0,.7,1) both;animation-delay:calc(var(--s14,.8s) * .42)}
+.psc14>.d:nth-child(3){animation-delay:calc(var(--s14,.8s) * .46);margin-top:10px}.psc14>.d:nth-child(4){animation-delay:calc(var(--s14,.8s) * .5);margin-top:-8px}.psc14>.d:nth-child(5){animation-delay:calc(var(--s14,.8s) * .53);margin-top:18px}
+@keyframes pscd{0%{opacity:1;left:var(--wx);translate:0 0}50%{translate:0 calc(var(--ch) * -.3)}100%{opacity:1;left:var(--lx);translate:0 calc(var(--ch) * .4)}}
+.psc14>.stain{left:var(--lx);top:var(--ly);width:calc(var(--cw) * 1.35);aspect-ratio:1;translate:-50% -50%;border-radius:47% 53% 41% 59%;
  background:radial-gradient(circle at 40% 40%,#eaff5a 0 8%,#8dff2a 22%,#2fd36a99 46%,transparent 66%),radial-gradient(circle at 70% 65%,#b8ff3c 0 6%,transparent 30%);
  mix-blend-mode:screen;opacity:0;animation:pscst var(--s14,.8s) ease-out both}
 @keyframes pscst{0%,62%{opacity:0;scale:.2;rotate:0deg}80%{opacity:.95;scale:1}100%{opacity:0;scale:1.25;rotate:25deg}}
 
 /* --- RIVET · AILES DE TITANE : pièces qui s'assemblent, verrouillage, envol, étincelles --- */
-.riv14>.g{left:var(--wx);top:30%;width:min(5vw,40px);aspect-ratio:1;border-radius:50%;
+.riv14>.g{left:var(--wx);top:calc(var(--wy) - var(--ch) * .3);width:calc(var(--cw) * .3);aspect-ratio:1;border-radius:50%;
  background:radial-gradient(circle,#2a2f38 0 26%,#0000 27%),repeating-conic-gradient(#e8eef5 0 18deg,#8b98a8 18deg 36deg);mask:radial-gradient(circle,#0000 0 20%,#000 21% 62%,#0000 64%);
  opacity:0;animation:rivg calc(var(--s14,.8s) * .55) cubic-bezier(.4,0,.2,1) both}
-.riv14>.g:nth-child(2){top:52%;animation-delay:calc(var(--s14,.8s) * .05)}.riv14>.g:nth-child(3){top:41%;animation-delay:calc(var(--s14,.8s) * .1)}
-@keyframes rivg{0%{opacity:0;translate:calc(var(--dir) * -90px) -40px;rotate:0deg}70%{opacity:1}100%{opacity:0;translate:-50% -50%;rotate:540deg}}
-.riv14>.w{left:var(--wx);top:40%;width:min(18vw,150px);height:min(9vw,75px);translate:-100% -50%;transform-origin:100% 50%;
+.riv14>.g:nth-child(2){top:calc(var(--wy) + var(--ch) * .2);animation-delay:calc(var(--s14,.8s) * .05)}.riv14>.g:nth-child(3){top:var(--wy);animation-delay:calc(var(--s14,.8s) * .1)}
+@keyframes rivg{0%{opacity:0;translate:calc(var(--dir) * var(--cw) * -.8) calc(var(--ch) * -.3);rotate:0deg}70%{opacity:1}100%{opacity:0;translate:-50% -50%;rotate:540deg}}
+.riv14>.w{left:var(--wx);top:var(--wy);width:calc(var(--cw) * 1.05);height:calc(var(--cw) * .5);translate:-100% -50%;transform-origin:100% 50%;
  background:linear-gradient(100deg,#5b6675,#e8eef5 45%,#9aa6b5 60%,#3b4350);clip-path:polygon(100% 40%,0 0,22% 45%,6% 60%,30% 80%,100% 70%);
  filter:drop-shadow(0 0 6px #9fe8ff);opacity:0;animation:rivw var(--s14,.8s) cubic-bezier(.3,0,.2,1) both}
 .riv14>.w.r{translate:0 -50%;transform-origin:0 50%;scale:-1 1}
 @keyframes rivw{0%,40%{opacity:0;rotate:-60deg}52%{opacity:1;rotate:0deg}58%{rotate:-6deg}64%{rotate:0deg;left:var(--wx)}86%{opacity:1;left:var(--lx)}100%{opacity:0;left:var(--lx)}}
-.riv14>.sp{left:var(--lx);top:42%;width:min(26vw,220px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+.riv14>.sp{left:var(--lx);top:var(--ly);width:calc(var(--cw) * 1.5);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
  background:repeating-conic-gradient(#fff6c8 0 1.5deg,#0000 1.5deg 14deg);mask:radial-gradient(circle,#0000 0 18%,#000 20% 50%,#0000 70%);opacity:0;animation:rivsp var(--s14,.8s) ease-out both}
 @keyframes rivsp{0%,80%{opacity:0;scale:.4}88%{opacity:1}100%{opacity:0;scale:1.3}}
 
 /* --- FÊLURE · MASCARADE : silence, disparition, distorsion brève (< 0,4 s), réapparition --- */
-.fel14>.glitch{left:0;right:0;top:20%;height:46%;opacity:0;mix-blend-mode:screen;
+.fel14>.glitch{left:0;right:0;top:calc(min(var(--wy),var(--ly)) - var(--ch) * .7);height:calc(var(--ch) * 1.4 + max(var(--wy),var(--ly)) - min(var(--wy),var(--ly)));opacity:0;mix-blend-mode:screen;
  background:repeating-linear-gradient(0deg,#0000 0 6px,#a8b4ff33 6px 8px,#0000 8px 15px,#ff4fd833 15px 16px);animation:felg var(--s14,.8s) steps(8) both}
 @keyframes felg{0%,44%{opacity:0;translate:0 0}50%{opacity:1;translate:-14px 0}60%{translate:10px 0}70%{translate:-6px 0}80%{opacity:1;translate:3px 0}88%,100%{opacity:0;translate:0 0}}
-.fel14>.line{left:0;right:0;top:42%;height:2px;background:#fff;box-shadow:0 0 8px #a8b4ff,0 0 2px #fff;opacity:0;animation:fell var(--s14,.8s) linear both}
+.fel14>.line{left:0;right:0;top:var(--ly);height:2px;background:#fff;box-shadow:0 0 8px #a8b4ff,0 0 2px #fff;opacity:0;animation:fell var(--s14,.8s) linear both}
 @keyframes fell{0%,80%{opacity:0;scale:0 1}84%{opacity:1;scale:1 1}100%{opacity:0;scale:1 1}}
 #clash.ak-fel0 #cz0>.card,#clash.ak-fel1 #cz1>.card{animation:felcard var(--s14,.8s) steps(12) both}
 @keyframes felcard{0%,10%{opacity:1}18%,46%{opacity:0;translate:0 0}52%{opacity:.6;translate:6px 0;filter:hue-rotate(60deg)}58%{opacity:1;translate:-4px 0;filter:none}64%,100%{opacity:1;translate:0 0}}
@@ -68,19 +68,19 @@
 /* --- DALLE · FAILLE URBAINE : élan 0–0,20 s, suspension 0,20–0,28 s, impact 0,28–0,45 s, fissure jusqu'à l'adversaire 0,45–0,80 s --- */
 #clash.ak-dal0 #cz0>.card,#clash.ak-dal1 #cz1>.card{animation:dalcard var(--s14,.8s) cubic-bezier(.3,0,.3,1) both}
 @keyframes dalcard{0%{translate:0 0;scale:1}25%{translate:0 10px;scale:1.04 .94}35%{translate:0 -16px;scale:.98 1.04}46%{translate:0 6px;scale:1.06 .92}56%{translate:0 0;scale:1}100%{translate:0 0;scale:1}}
-.dal14>.dust{left:var(--wx);top:66%;width:min(22vw,180px);height:min(5vw,40px);translate:-50% -50%;border-radius:50%;background:radial-gradient(ellipse,#d9b58acc,#8a6a4555 50%,#0000 70%);opacity:0;animation:daldust var(--s14,.8s) ease-out both}
+.dal14>.dust{left:var(--wx);top:calc(var(--wy) + var(--ch) * .5);width:calc(var(--cw) * 1.4);height:calc(var(--cw) * .28);translate:-50% -50%;border-radius:50%;background:radial-gradient(ellipse,#d9b58acc,#8a6a4555 50%,#0000 70%);opacity:0;animation:daldust var(--s14,.8s) ease-out both}
 @keyframes daldust{0%,34%{opacity:0;scale:.3 .5}46%{opacity:1;scale:1}100%{opacity:0;scale:1.6 .8}}
-.dal14>.crack{left:12%;width:76%;top:62%;height:9%;overflow:visible;scale:var(--dir) 1;fill:none;stroke:#ffd27a;stroke-width:1.2;stroke-linejoin:round;vector-effect:non-scaling-stroke;
+.dal14>.crack{left:min(var(--wx),var(--lx));width:calc(max(var(--wx),var(--lx)) - min(var(--wx),var(--lx)));top:calc(max(var(--wy),var(--ly)) + var(--ch) * .42);height:calc(var(--ch) * .18);overflow:visible;scale:var(--dir) 1;fill:none;stroke:#ffd27a;stroke-width:1.2;stroke-linejoin:round;vector-effect:non-scaling-stroke;
  filter:drop-shadow(0 0 4px #ff9a1f);stroke-dasharray:1;stroke-dashoffset:1;opacity:0;animation:dalcr var(--s14,.8s) linear both}
 .dal14>.crack path{vector-effect:non-scaling-stroke;stroke-width:3}
 @keyframes dalcr{0%,34%{opacity:0;stroke-dashoffset:1}36%{opacity:1;stroke-dashoffset:.85}56%{stroke-dashoffset:.7}100%{opacity:1;stroke-dashoffset:0}}
 
 /* --- BASILIC · REGARD DE JADE : serpent d'énergie sinueux, regard lumineux, frappe soudaine --- */
-.bas14>.snake{left:14%;width:72%;top:34%;height:14%;overflow:visible;scale:var(--dir) 1;fill:none;stroke:#3dff9a;stroke-width:3;stroke-linecap:round;
+.bas14>.snake{left:min(var(--wx),var(--lx));width:calc(max(var(--wx),var(--lx)) - min(var(--wx),var(--lx)));top:calc(var(--wy) - var(--ch) * .25);height:calc(var(--ch) * .35);overflow:visible;scale:var(--dir) 1;fill:none;stroke:#3dff9a;stroke-width:3;stroke-linecap:round;
  filter:drop-shadow(0 0 6px #10b981);stroke-dasharray:1;stroke-dashoffset:1;animation:basn var(--s14,.8s) both;opacity:1}
 .bas14>.snake path{vector-effect:non-scaling-stroke;stroke-width:5}
 @keyframes basn{0%{stroke-dashoffset:1;opacity:0}10%{opacity:1}64%{stroke-dashoffset:.42;translate:0 -6px}70%{stroke-dashoffset:.38;translate:0 6px}80%{stroke-dashoffset:0;translate:0 0}92%{opacity:1}100%{opacity:0;stroke-dashoffset:0}}
-.bas14>.eyes{left:var(--wx);top:26%;width:min(9vw,70px);height:14px;translate:-50% -50%;
+.bas14>.eyes{left:var(--wx);top:calc(var(--wy) - var(--ch) * .22);width:calc(var(--cw) * .5);height:calc(var(--cw) * .12);translate:-50% -50%;
  background:radial-gradient(circle at 25% 50%,#eafff2 0 3px,#3dff9a 4px,#0000 9px),radial-gradient(circle at 75% 50%,#eafff2 0 3px,#3dff9a 4px,#0000 9px);filter:drop-shadow(0 0 8px #3dff9a);opacity:0;animation:base var(--s14,.8s) both}
 @keyframes base{0%,66%{opacity:0;scale:.6}72%{opacity:1;scale:1.3}86%{opacity:1;scale:1}100%{opacity:0}}
 
