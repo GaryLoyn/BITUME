@@ -1,0 +1,9 @@
+# Export de production (git archive) : ce qui n'est jamais livré à Netlify.
+# Le ZIP se fabrique avec scripts/export-production.ps1, qui contrôle aussi le résultat.
+docs/                  export-ignore
+*.md                   export-ignore
+jeu/realisateur14.js   export-ignore
+scripts/               export-ignore
+.gitattributes         export-ignore
+.gitignore             export-ignore
+LORE_CONFIDENTIEL.md   export-ignore
