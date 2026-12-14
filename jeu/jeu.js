@@ -1437,18 +1437,18 @@ let NOISE14,REV14 // bruit blanc partagé (2 s) et réverbération (réponse imp
 function sfx14(kind,k=1){ // bruitages en couches : bruit filtré + oscillateurs + sous-grave + réverbération ; muet si Son coupé ou Effets réduits
  if(S.muted||S.calm)return
  try{
-  AC=AC||new AudioContext();const n=AC.currentTime,R=AC.sampleRate
+  AC=AC||new AudioContext();const n=AC.currentTime,R=AC.sampleRate,sp=Math.max(.1,S.speed||1) // ralenti : on décale les départs, jamais la hauteur ni la durée des sons
   if(!NOISE14){NOISE14=AC.createBuffer(1,R*2,R);const d=NOISE14.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
   if(!REV14){const ir=AC.createBuffer(2,R*1.8,R);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}
    REV14=AC.createConvolver();REV14.buffer=ir;const rg=AC.createGain();rg.gain.value=.5;REV14.connect(rg).connect(AC.destination)}
   const wet={moteur:.18,rugissement:.3,griffes:.15,eruption:.5,flash:.22,ko:.4}[kind]??.25
   const out=AC.createGain();out.gain.value=.55+.45*k;out.connect(AC.destination);const send=AC.createGain();send.gain.value=wet;out.connect(send).connect(REV14)
   const env=(g,vol,at,dur,atk=.04)=>{g.gain.setValueAtTime(.0001,n+at);g.gain.exponentialRampToValueAtTime(vol,n+at+atk);g.gain.exponentialRampToValueAtTime(.0001,n+at+dur)}
-  const noise=(type,f0,f1,q,vol,at,dur,atk,gate=0)=>{const src=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();src.buffer=NOISE14;src.loop=true;src.playbackRate.value=.7+Math.random()*.6
+  const noise=(type,f0,f1,q,vol,at,dur,atk,gate=0)=>{at/=sp;const src=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();src.buffer=NOISE14;src.loop=true;src.playbackRate.value=.7+Math.random()*.6
    f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,n+at);f.frequency.exponentialRampToValueAtTime(f1,n+at+dur);env(g,vol,at,dur,atk);let tail=g
    if(gate){const gg=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();l.type='square';l.frequency.value=gate;lg.gain.value=.5;gg.gain.value=.5;l.connect(lg).connect(gg.gain);l.start(n+at);l.stop(n+at+dur);g.connect(gg);tail=gg}
    src.connect(f).connect(g);tail.connect(out);src.start(n+at);src.stop(n+at+dur+.05)}
-  const tone=(type,f0,f1,vol,at,dur,atk,lfo=0,depth=0,lp=0,q=1)=>{const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,n+at);o.frequency.exponentialRampToValueAtTime(f1,n+at+dur);env(g,vol,at,dur,atk)
+  const tone=(type,f0,f1,vol,at,dur,atk,lfo=0,depth=0,lp=0,q=1)=>{at/=sp;const o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f0,n+at);o.frequency.exponentialRampToValueAtTime(f1,n+at+dur);env(g,vol,at,dur,atk)
    let node=o;if(lp){const f=AC.createBiquadFilter();f.type='lowpass';f.frequency.value=lp;f.Q.value=q;o.connect(f);node=f}
    if(lfo){const l=AC.createOscillator(),lg=AC.createGain();l.frequency.value=lfo;lg.gain.value=depth;l.connect(lg).connect(o.frequency);l.start(n+at);l.stop(n+at+dur)}
    node.connect(g).connect(out);o.start(n+at);o.stop(n+at+dur+.05)}

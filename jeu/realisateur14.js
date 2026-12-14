@@ -21,7 +21,7 @@ const R = {
   forceKO: true, auto: false, busy: false
 };
 const $ = s => document.querySelector(s);
-let B, S, CARDS, CLANS, PERSO14;
+let B, S, CARDS, CLANS, PERSO14, lastScene = null;
 const DUAL = (a, b) => (S.lang === 'fr' ? a : b);
 
 const CSS = `
@@ -44,9 +44,31 @@ body.r14-busy #r14{display:none}
 /* interface masquée : barres, mains, boutons — les PV, le Flux et les bulles restent (lisibilité) */
 body.r14-hide #opBar,body.r14-hide #myBar,body.r14-hide #mid,body.r14-hide #opHand,body.r14-hide #myHand,body.r14-hide .tools,
 body.r14-hide #clash .next,body.r14-hide #clash .zi ul,body.r14-hide #clash .zi .st,body.r14-hide #guest12{visibility:hidden!important}
-/* cadre vertical 9:16 centré */
-body.r14-9x16{background:#000}
-body.r14-9x16 #clash .arena{width:min(56.25vh,100vw);height:min(100vh,177.78vw);margin:auto;overflow:hidden}
+/* ===== Cadre 9:16 réel : même boîte centrée pour l'arène, le K.-O., le flash et le résultat ===== */
+body.r14-9x16{--fw:min(100vw,56.25vh);--fh:min(100vh,177.78vw);background:#000}
+body.r14-9x16 #clash,body.r14-9x16 #ov,body.r14-9x16 .ko14,body.r14-9x16 .flash14{inset:auto!important;left:calc(50vw - var(--fw)/2)!important;top:calc(50vh - var(--fh)/2)!important;
+ width:var(--fw)!important;height:var(--fh)!important;transform:none!important}
+body.r14-9x16 #clash .arena{width:100%;height:100%;max-height:none;margin:0;overflow:hidden}
+body.r14-9x16 #ov .panel{width:auto;max-height:none}
+/* bandes noires : un cadre transparent dont l'ombre noircit tout l'extérieur */
+body.r14-9x16::after{content:'';position:fixed;left:calc(50vw - var(--fw)/2);top:calc(50vh - var(--fh)/2);width:var(--fw);height:var(--fh);
+ box-shadow:0 0 0 200vmax #000;pointer-events:none;z-index:89}
+/* disposition mobile dans le cadre, même sur un écran large (copie des règles max-width:980/700/600px de legendes11.css et style.css) */
+body.r14-9x16 #clash{padding-inline:6px}
+body.r14-9x16 #clash .arena{grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);gap:6px;align-content:center} /* duel centré verticalement dans le cadre */
+body.r14-9x16 #clash .cz{flex-direction:column;text-align:center;gap:5px}
+body.r14-9x16 #clash .cz>.card{width:min(100%,235px)}
+body.r14-9x16 #clash .cz .tx,body.r14-9x16 .zi .pips{display:none}
+body.r14-9x16 .radar11 b{font-size:44px}
+body.r14-9x16 .zi,body.r14-9x16 .zi ul{font-size:12px}
+body.r14-9x16 #clash .cz .nm{font-size:15px}
+body.r14-9x16 #clash .zi .atk strong{font-size:46px}
+body.r14-9x16 .bub14{font-size:14px;padding:3px 8px 2px;top:-6px}
+body.r14-9x16 .pv14{justify-content:center;flex-wrap:wrap;gap:3px 6px;padding:3px 6px;font-size:12px}
+body.r14-9x16 .pv14 i{flex-basis:100%;order:3}
+body.r14-9x16 .ko14>b{font-size:min(150px,calc(var(--fw) * .24))} /* le K.-O. tient dans le cadre */
+/* panneau masqué pendant les prises et sur l'écran de résultat (Ctrl+Alt+R le fait revenir) */
+body:has(#ov.show .recap11):not(.r14-peek) #r14{display:none}
 `;
 
 function cardOptions(sel) {
@@ -102,6 +124,7 @@ function applySpeed() {
    S.speed ET --rsp sont rendues dans le finally, même après une interruption. */
 async function shoot(scene) {
   if (R.busy) return;
+  lastScene = scene; document.body.classList.remove('r14-peek');
   R.busy = true; document.body.classList.add('r14-busy');
   const speed = S.speed;
   try {
@@ -125,9 +148,16 @@ function init() {
   paint();
   applySpeed();
   addEventListener('keydown', e => {
-    if (e.ctrlKey && e.altKey && e.code === 'KeyR') { R.open = !R.open; paint(); }
+    if (e.ctrlKey && e.altKey && e.code === 'KeyR') {
+      const hidden = getComputedStyle($('#r14')).display === 'none'; // masqué sur l'écran de résultat : on le fait revenir ouvert
+      document.body.classList.add('r14-peek'); R.open = hidden ? true : !R.open; paint();
+    }
     if (e.code === 'Escape') { R.auto = false; if (R.open && !R.busy) { R.open = false; paint(); } } // Échap arrête aussi la répétition
   });
+  // « Rejouer » sur le résultat d'une prise : rejoue la prise (la main du Labo n'a qu'une carte, start() ne convient pas)
+  addEventListener('click', e => {
+    if (lastScene && !R.busy && e.target.closest?.('[data-a="again11"]') && /Réalisateur|Director/.test(S.opName || '')) { e.preventDefault(); e.stopImmediatePropagation(); shoot(lastScene); }
+  }, true);
   window.__r14 = R; // pilotage par script pour l'enregistrement
   console.info('[Réalisateur] prêt. Ctrl+Alt+R ou ?realisateur=1. Fichier de dev — ne pas publier.');
 }

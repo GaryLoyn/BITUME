@@ -193,3 +193,10 @@
    Limité au préfixe body.r14-9x16 : les autres écrans #ov du jeu restent intacts. */
 body.r14-9x16 .ko14{left:50%;transform:translateX(-50%);width:min(56.25vh,100vw)}
 body.r14-9x16 #ov .panel{width:min(56.25vh,100vw);max-height:100vh;overflow:auto;margin:auto}
+
+/* ===== Finitions Réalisateur — animations encore littérales, synchronisées sur --rsp (1 hors Réalisateur) =====
+   Durées littérales de style.css et du K.-O. de RÂJAH ; rien de ce qui dépend déjà de --d14 / --s14. */
+.cz.win>.card{animation-duration:calc(.5s / var(--rsp,1))}
+.cz.lose>.card{animation-duration:calc(.5s / var(--rsp,1));transition-duration:calc(.6s / var(--rsp,1));transition-delay:calc(.3s / var(--rsp,1))}
+.float{animation-duration:calc(1.6s / var(--rsp,1))}
+.clawk14{animation-duration:var(--d14,2.4s),calc(.35s / var(--rsp,1));animation-delay:0s,calc(.1s / var(--rsp,1))}
