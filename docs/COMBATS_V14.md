@@ -1,6 +1,18 @@
 # COMBATS V14 — animations et signatures
 
-Statuts : voir [AGENTS.md](../AGENTS.md). La spécification V14a « Paris en guerre » est ✅ Validée par le créateur (14/12/2026). Tout ce qui suit est 🛠️ Implémenté et 🧪 Testé sur `develop` (V14a.2), **non publié**.
+Statuts : voir [AGENTS.md](../AGENTS.md). La spécification V14a « Paris en guerre » est ✅ Validée par le créateur (14/12/2026). Types de tests (🤖, 📱, 📞, 👤) : voir [TESTS.md](TESTS.md).
+
+**Où se trouve quoi :**
+
+| Contenu | `develop` (V14a.2) | Branches du Réalisateur seulement |
+|---|---|---|
+| Répliques, signatures, sons en couches, K.-O., tension, bandeau PV · Flux, Effets réduits | ✅ | (repris tels quels) |
+| Vitesses du joueur ×1 et ×2 | ✅ | ✅ |
+| Mode Réalisateur (`jeu/realisateur14.js`, `scene14` / `playScene14` / `koScene14` dans `jeu.js`) | ❌ | `feature/realisateur` |
+| Ralenti ×0,5 et ×0,25 des animations CSS (`--rsp`) | ❌ | `fix/ralenti-mobile` (PR nº 1) |
+| Départs des sons calés sur la vitesse (`sfx14`), élan / secousse / chiffre des dégâts / secousse du K.-O. de RÂJAH ralentis, cadre 9:16 réel, bandes noires, panneau masqué, « Rejouer » qui rejoue la prise | ❌ | `fix/realisateur-finitions` (PR nº 2) |
+
+Rien de ceci n'est 🌐 publié : `main` sert la V12.
 
 ## Règles d'or (✅)
 
@@ -11,7 +23,9 @@ Statuts : voir [AGENTS.md](../AGENTS.md). La spécification V14a « Paris en gue
 - Règles et résultats inchangés (simulateur : même empreinte) ; objectif 60 images par seconde.
 - Test TikTok des 3 secondes : on comprend qui attaque, ce qui se passe et le résultat.
 
-## Les quatre personnages de référence
+## Sur `develop` — 🛠️ Implémenté · 🧪 Testé (🤖 Chrome, 📱 simulé) · 👤 direction artistique validée · aucun test 📞
+
+### Les quatre personnages de référence
 
 | Personnage | Entrée | Attaque | Victoire (K.-O.) | Défaite |
 |---|---|---|---|---|
@@ -29,22 +43,24 @@ Répliques en anglais : dans `PERSO14` (`jeu/jeu.js`), testées dans les deux la
 | **RÂJAH** (Braise) | TIGER ROAR : trois griffures successives sur l'illustration adverse, jamais sur les chiffres | trois raclements puis rugissement | 2,4 s : écran rouge, griffes géantes, secousse 0,35 s |
 | **KAÏROS** (Mythique Braise) | SOLAR ERUPTION : éclipse noire et dorée, cadran qui recule, l'adversaire passe en noir et blanc (le temps s'arrête) | aspiration, silence, déflagration grave | 3,2 s (Mythique) : éclipse, « Ainsi soit-il. » |
 
-## Déroulé d'une attaque (×1)
+### Déroulé d'une attaque (×1)
 
 0 s bulle → 0,15 s nom de l'attaque et trajectoire → ≈ 0,72 s signature et impact → dégâts. Avant le K.-O. : coup final figé avec flash et secousse, puis la scène du personnage avec son portrait.
 
-## Autres éléments
+### Autres éléments
 
 - **Tension dynamique** : le décor s'assombrit et rougit sur les bords selon la manche et les PV restants (tous les duels).
 - **Bandeau PV · Flux** permanent sous chaque carte pendant le combat.
 - **Sons** synthétisés en direct (Web Audio), en couches avec réverbération ; muets si le Son est coupé ou les Effets réduits. 💡 Proposé : enregistrements sous licence libre (Pixabay, Mixkit) pour un rendu plus naturel, non téléchargés à ce jour.
 - **Effets réduits** : aucune signature, aucun flash, aucune scène de K.-O. ; bulles fixes.
 
-## Mode Réalisateur (outil de développement, jamais publié)
+## Branches du Réalisateur seulement — outil de développement, jamais publié
 
-- Branches `feature/realisateur`, `fix/ralenti-mobile` (PR nº 1), `fix/realisateur-finitions` (PR nº 2). Ouverture : `jeu/?realisateur=1` ou Ctrl+Alt+R.
+- `feature/realisateur` → `fix/ralenti-mobile` (PR nº 1, brouillon) → `fix/realisateur-finitions` (PR nº 2, brouillon). Ouverture : `jeu/?realisateur=1` ou Ctrl+Alt+R.
 - Une prise = une vraie manche du Labo : mêmes règles, aucune récompense, aucune écriture de sauvegarde ni Supabase.
-- Ralenti ×1 / ×0,5 / ×0,25 (animations **et** départs des sons), K.-O. forcé, K.-O. direct, répétition (Échap pour arrêter), cadre 9:16 réel avec bandes noires, interface masquée.
+- Ralenti ×1 / ×0,5 / ×0,25 (animations : PR nº 1 ; départs des sons : PR nº 2), K.-O. forcé, K.-O. direct, répétition (Échap pour arrêter), cadre 9:16 réel avec bandes noires, interface masquée (PR nº 2).
+- **Attention :** la correction des sons au ralenti modifie `sfx14` dans `jeu/jeu.js`. À ×1 et ×2 le résultat est identique pour le joueur, mais le fichier du jeu diffère de `develop` sur ces trois lignes.
+- **Fragilités connues** (détail dans [TESTS.md](TESTS.md)) : « Rejouer » repère une prise par le nom affiché de l'adversaire (`S.opName`) ; le masquage du panneau sur le résultat dépend du sélecteur CSS `:has()`.
 
 ## Mesures
 
