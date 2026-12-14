@@ -944,7 +944,7 @@ async function clash(){
  const el=$('#clash');el.innerHTML=`<div class="arena">${blk(1)}<div class="radar11">${radar11(S.op)}<b>VS</b>${radar11(S.me)}</div>${blk(0)}<button class="next" data-a="next" hidden>${t('next')}</button></div>`;
  el.classList.add('show');render();
  if(S.me.pend.c.delta)await deltaEntrance();else if(S.me.pend.c.myth)await mythEntrance(S.me.pend.c);
- const P14=[S.me.pend.c,S.op.pend.c],who14=P14.findIndex(c=>PERSO14[c.i]);if(who14>=0)say14(who14,P14[who14],'in')
+ const P14=[S.me.pend.c,S.op.pend.c],who14=P14.findIndex(c=>PERSO14[c.i]);if(who14>=0){say14(who14,P14[who14],'in');ent14(who14,P14[who14])}
  await wait(700);
  const nums=[...el.querySelectorAll('[data-to]')],t0=performance.now(),dur=1000/S.speed;
  await new Promise(done=>{const id=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/dur);nums.forEach(n=>n.textContent=Math.round(n.dataset.to*k));if(Math.random()<.4)sfx.tick();if(k>=1){clearInterval(id);done()}},30)});
@@ -1431,7 +1431,24 @@ const PERSO14={ // répliques [fr,en], effet signature, son synthétisé (k = in
  0:{in:['Essaie de suivre.','Try to keep up.'],atk:['Trop lent !','Too slow!'],win:['J\'étais déjà arrivé.','I was already there.'],lose:['Bien joué…','Nice one…'],sig:'hye',son:k=>sfx14('flash',k)},
  4:{in:['En selle.','Saddle up.'],atk:['Plein gaz !','Full throttle!'],win:['Livraison terminée.','Delivery done.'],lose:['Même pas mal.','Didn\'t even hurt.'],sig:'phx',son:k=>sfx14('moteur',k)},
  5:{in:['Mon territoire.','My turf.'],atk:['Tremble !','Tremble!'],win:['À genoux.','Kneel.'],lose:['Grrrr…','Grrrr…'],sig:'claw',son:k=>{sfx14('griffes',k);setTimeout(()=>sfx14('rugissement',k),330/S.speed)}}, // le rugissement tombe sur les griffes
- 50:{in:['Contemple.','Behold.'],atk:['Éruption solaire.','Solar eruption.'],win:['Ainsi soit-il.','So be it.'],lose:['Intéressant.','Interesting.'],sig:'ecl',son:k=>sfx14('eruption',k)}
+ 50:{in:['Contemple.','Behold.'],atk:['Éruption solaire.','Solar eruption.'],win:['Ainsi soit-il.','So be it.'],lose:['Intéressant.','Interesting.'],sig:'ecl',son:k=>sfx14('eruption',k)},
+ // V14b — un représentant par clan restant
+ 9:{in:['Regarde bien le chapeau.','Watch the hat.'],atk:['Abracadabra.','Abracadabra.'],win:['Tu regardais au mauvais endroit.','You were looking in the wrong place.'],lose:['Simple tour de passe…','Just a sleight of hand…'],sig:'mir',son:k=>sfx14('mirage',k)},
+ 41:{in:['Expérience numéro 47 !','Experiment number 47!'],atk:['Pschitt !','Pschitt!'],win:['Ah… mauvais dosage !','Oops… wrong dosage!'],lose:['Note : moins de mousse.','Note to self: less foam.'],sig:'psc',son:k=>sfx14('chimie',k)},
+ 16:{in:['Trois rivets suffiront.','Three rivets will do.'],atk:['Décollage !','Liftoff!'],win:['J\'ai fabriqué ma propre liberté.','I built my own freedom.'],lose:['Je répare et je reviens.','I\'ll fix it and be back.'],sig:'riv',son:k=>sfx14('meca',k)},
+ 44:{in:['Chut.','Shh.'],atk:['Silence.','Silence.'],win:['Tu m\'entends encore ?','Can you still hear me?'],lose:['Friture sur la ligne…','Static on the line…'],sig:'fel',son:k=>sfx14('masque',k)},
+ 24:{in:['Casque obligatoire.','Hard hats on.'],atk:['Ça va secouer !','Brace yourself!'],win:['Paris tremble avec moi.','Paris shakes with me.'],lose:['Fissure superficielle.','Just a hairline crack.'],sig:'dal',son:k=>sfx14('faille',k)},
+ 30:{in:['Ne me regarde pas.','Don\'t look at me.'],atk:['Fige !','Freeze!'],win:['Tu aurais dû fermer les yeux.','You should have closed your eyes.'],lose:['Simple mue.','Just shedding skin.'],sig:'bas',son:k=>sfx14('serpent',k)}
+}
+const NEW14=new Set(['mir','psc','riv','fel','dal','bas']) // V14b : entrée animée et effets sur la carte de l'attaquant
+let CUT14=null // Fêlure : coupure sonore brève. On ne touche jamais au réglage Son : on suspend puis on relance le moteur audio s'il tournait.
+function cut14(ms){
+ if(CUT14||S.muted||calm14()||typeof AC==='undefined'||!AC||AC.state!=='running')return
+ const pause=AC.suspend().catch(()=>{});CUT14={pause,timer:setTimeout(uncut14,ms/S.speed)}
+}
+function uncut14(){ // appelée à la fin de la coupure, au K.-O. passé d'un clic et en fin de K.-O. : le son revient toujours
+ if(!CUT14)return
+ const {pause,timer}=CUT14;CUT14=null;clearTimeout(timer);pause.then(()=>AC.resume()).catch(()=>{})
 }
 let NOISE14,REV14 // bruit blanc partagé (2 s) et réverbération (réponse impulsionnelle 1,8 s), créés au premier son
 function sfx14(kind,k=1){ // bruitages en couches : bruit filtré + oscillateurs + sous-grave + réverbération ; muet si Son coupé ou Effets réduits
@@ -1468,6 +1485,18 @@ function sfx14(kind,k=1){ // bruitages en couches : bruit filtré + oscillateurs
    noise('bandpass',3200,4200,4,.3,0,.18,.005,55);tone('square',2100,260,.05,0,.12,.004)
    noise('bandpass',420,5200,1.3,.35,.2,.28,.18);noise('bandpass',5200,700,1.3,.3,.48,.18,.01)
    noise('highpass',2600,1200,.7,.55,.64,.1,.002);tone('sine',1700,60,.28,.64,.22,.002);tone('sine',70,40,.25,.65,.3,.005)}
+  if(kind==='mirage'){ // MIRO : cartes qui battent, souffle qui s'inverse, carillon
+   for(const at of [0,.05,.1,.15,.2])noise('bandpass',2600,1800,3,.12,at,.05,.004);noise('bandpass',300,2600,1.2,.25,.2,.45,.35);tone('sine',1320,1760,.05,.5,.6,.02,7,18);tone('sine',990,1320,.04,.56,.5,.02);tone('sine',55,40,.25,.68,.4,.01)}
+  if(kind==='chimie'){ // PROF. PSCHITT : bouillonnement, giclée, pop comique et mousse
+   for(const [at,f] of [[0,520],[.07,760],[.13,610],[.2,880],[.26,700],[.32,940]])tone('sine',f,f*1.6,.08,at,.06,.005);noise('highpass',3000,6500,.8,.3,.36,.3,.02);tone('sine',700,120,.22,.66,.14,.004);noise('bandpass',5000,2500,1,.18,.7,.5,.05,40)}
+  if(kind==='meca'){ // RIVET : cliquets, vérin, verrouillage métallique, étincelles
+   for(let i=0;i<6;i++)noise('highpass',4200,3800,2,.22,i*.055,.018,.002);noise('bandpass',1400,700,2,.22,.33,.2,.04);tone('square',523,515,.07,.53,.35,.002,0,0,2600);tone('square',784,770,.05,.53,.3,.002,0,0,3000);tone('sine',90,45,.28,.68,.3,.005);noise('highpass',6000,9000,.7,.12,.7,.25,.003,60)}
+  if(kind==='masque'){ // FÊLURE : respiration discrète, distorsion, signal qui revient
+   noise('bandpass',700,950,2.2,.16,.02,.36,.18);noise('bandpass',1800,2400,6,.22,.42,.24,.01,90);tone('sawtooth',120,90,.06,.44,.22,.01,30,40,900);tone('sine',70,35,.3,.68,.3,.005)}
+  if(kind==='faille'){ // DALLE : prise d'élan, suspension, impact lourd, fissure qui court
+   tone('sine',45,62,.14,0,.2,.06);tone('sine',85,28,.55,.28,.6,.005);noise('lowpass',1200,60,1,.5,.28,.5,.004);noise('bandpass',900,2400,2,.2,.45,.35,.02,45);noise('lowpass',400,120,.8,.22,.6,.35,.03)}
+  if(kind==='serpent'){ // BASILIC : sifflement sinueux, frappe soudaine, claquement
+   noise('highpass',5500,7000,.8,.16,0,.6,.08,9);tone('triangle',330,440,.05,.05,.5,.06,5,60);noise('highpass',2500,1200,.7,.45,.66,.06,.001);tone('sine',1400,180,.25,.66,.12,.001);tone('sine',60,38,.22,.7,.3,.005)}
   if(kind==='ko'){ // coup final : impact sourd + souffle + queue réverbérée
    tone('sine',95,30,.5,0,1,.01);noise('lowpass',1500,60,1,.5,0,.9,.01);noise('highpass',3000,6000,.7,.07,0,.25,.005)}
  }catch{}
@@ -1483,7 +1512,27 @@ function say14(x,c,key){ // une seule bulle à la fois, au-dessus de la carte : 
  z.insertAdjacentHTML('beforeend',`<span class="bub14 x${x}" style="animation-duration:${1.3/S.speed}s">${dual(...p[key])}</span>`)
  const b=z.lastElementChild;setTimeout(()=>b.remove(),1300/S.speed)
 }
-const inner14=(p,c)=>p.sig==='hye'?`<b class="gl"></b><b class="ring"></b>${('<i style="'+skin(c)+'"></i>').repeat(3)}<b class="zap"></b>`:'<b></b>'.repeat({claw:3,phx:5,ecl:1}[p.sig]||0)
+const INNER14={ // V14b : éléments de chaque signature d'attaque (les pilotes gardent leur balisage)
+ mir:c=>`<i class="sh" style="${skin(c)}"></i><b class="fog"></b>`,
+ psc:()=>'<b class="flask"></b>'+'<b class="d"></b>'.repeat(4)+'<b class="stain"></b>',
+ riv:()=>'<b class="g"></b>'.repeat(3)+'<b class="w"></b><b class="w r"></b><b class="sp"></b>',
+ fel:()=>'<b class="glitch"></b><b class="line"></b>',
+ dal:()=>'<b class="dust"></b><svg class="crack" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 10 L12 7 L18 13 L27 8 L35 12 L44 6 L52 11 L60 7 L69 13 L77 8 L86 12 L98 9 M44 6 L47 1 M69 13 L73 19 M27 8 L24 3"/></svg>',
+ bas:()=>'<svg class="snake" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 15 C10 2 18 2 26 15 S42 28 50 15 S66 2 74 15 S90 28 98 15"/></svg><b class="eyes"></b>'
+}
+const KOX14={ // V14b : décor propre à chaque K.-O.
+ mir:c=>`<i class="sh" style="${skin(c)}"></i><b class="hat"></b>`,
+ psc:()=>'<b class="fo"></b>'.repeat(12),
+ riv:()=>'<b class="w"></b><b class="w r"></b>'+[...Array(10)].map((_,i)=>`<b class="sp" style="left:${8+i*9.4}%;animation-delay:calc(var(--d14,2.4s) * ${(.2+(i*7%5)*.06).toFixed(2)})"></b>`).join(''),
+ fel:()=>'<b class="line"></b><b class="nosig"></b>',
+ dal:()=>'<svg class="crack" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M50 100 L46 80 L54 64 L44 48 L52 30 L47 12 M46 80 L24 70 L10 76 M54 64 L78 58 L92 66 M44 48 L28 38 M52 30 L70 22"/></svg>'+'<b class="chunk"></b>'.repeat(4),
+ bas:()=>'<b class="stone"></b><svg class="crack" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M50 18 L46 34 L56 48 L44 62 L52 80 M46 34 L32 40 M56 48 L70 44 M44 62 L30 72"/></svg>'
+}
+function ent14(x,c){ // V14b : courte entrée du personnage (0,7 s), sans masquer ses statistiques
+ const p=PERSO14[c.i],z=$('#cz'+x);if(!p||!NEW14.has(p.sig)||!z||calm14())return
+ z.style.setProperty('--e14',.7/S.speed+'s');z.classList.add('in14',p.sig+'in14');setTimeout(()=>z.classList.remove('in14',p.sig+'in14'),700/S.speed)
+}
+const inner14=(p,c)=>INNER14[p.sig]?INNER14[p.sig](c):p.sig==='hye'?`<b class="gl"></b><b class="ring"></b>${('<i style="'+skin(c)+'"></i>').repeat(3)}<b class="zap"></b>`:'<b></b>'.repeat({claw:3,phx:5,ecl:1}[p.sig]||0)
 function sig14(x,c,k){ // effet signature ≤ 0,8 s
  const p=PERSO14[c.i],a=$('#clash .arena');if(!p||!a)return
  if(!S.calm)p.son(k)
@@ -1491,6 +1540,8 @@ function sig14(x,c,k){ // effet signature ≤ 0,8 s
  const fx=document.createElement('i');fx.className=`sig14 ${p.sig}14 from${x}`;fx.style.cssText=`--k14:${k};--s14:${.8/S.speed}s;animation-duration:${.8/S.speed}s`
  fx.innerHTML=inner14(p,c)
  if(p.sig==='ecl'){const z=$('#clash');z?.classList.add('ts'+x);setTimeout(()=>z?.classList.remove('ts'+x),700/S.speed)} // KAÏROS : le temps s'arrête autour de lui
+ if(NEW14.has(p.sig)){const z=$('#clash'),cl='ak-'+p.sig+x;z.style.setProperty('--s14',.8/S.speed+'s');z.classList.add(cl);setTimeout(()=>z.classList.remove(cl),800/S.speed)} // V14b : la carte de l'attaquant joue aussi
+ if(p.sig==='fel')cut14(280) // Fêlure : 280 ms de silence au début de l'attaque
  a.append(fx);setTimeout(()=>fx.remove(),800/S.speed)
 }
 function tension14(){ // monte avec les manches et les PV perdus (vignette du décor)
@@ -1508,10 +1559,11 @@ async function ko14(){ // K.-O. V14a.2 : coup final figé + flash, puis scène d
  const dur=(c.myth?3200:2400)/S.speed,ov=document.createElement('div')
  ov.className=`ko14 ${p.sig}k14`;ov.style.setProperty('--d14',dur+'ms');ov.setAttribute('role','button');ov.tabIndex=0
  const afterimages=hye?'<i class="ai14" style="'+skin(c)+'"></i>'.repeat(3)+'<svg class="eiffel14" viewBox="0 -12 100 174" aria-hidden="true"><path class="glow" pathLength="1" d="M10.0 160.0 L36.0 104.0 L43.0 62.0 L47.5 22.0 L50.0 0.0 M30.0 160.0 L41.0 104.0 L46.0 62.0 L48.8 22.0 L50.0 0.0 M10.0 160.0 L32.8 146.0 M30.0 160.0 L16.5 146.0 M16.5 146.0 L35.5 132.0 M32.8 146.0 L23.0 132.0 M23.0 132.0 L38.2 118.0 M35.5 132.0 L29.5 118.0 M29.5 118.0 L41.0 104.0 M38.2 118.0 L36.0 104.0 M36.0 104.0 L42.2 93.5 M41.0 104.0 L37.8 93.5 M37.8 93.5 L43.5 83.0 M42.2 93.5 L39.5 83.0 M39.5 83.0 L44.8 72.5 M43.5 83.0 L41.2 72.5 M41.2 72.5 L46.0 62.0 M44.8 72.5 L43.0 62.0 M43.0 62.0 L46.7 52.0 M46.0 62.0 L44.1 52.0 M44.1 52.0 L47.4 42.0 M46.7 52.0 L45.2 42.0 M45.2 42.0 L48.1 32.0 M47.4 42.0 L46.4 32.0 M46.4 32.0 L48.8 22.0 M48.1 32.0 L47.5 22.0 M90.0 160.0 L64.0 104.0 L57.0 62.0 L52.5 22.0 L50.0 0.0 M70.0 160.0 L59.0 104.0 L54.0 62.0 L51.2 22.0 L50.0 0.0 M90.0 160.0 L67.2 146.0 M70.0 160.0 L83.5 146.0 M83.5 146.0 L64.5 132.0 M67.2 146.0 L77.0 132.0 M77.0 132.0 L61.8 118.0 M64.5 132.0 L70.5 118.0 M70.5 118.0 L59.0 104.0 M61.8 118.0 L64.0 104.0 M64.0 104.0 L57.8 93.5 M59.0 104.0 L62.2 93.5 M62.2 93.5 L56.5 83.0 M57.8 93.5 L60.5 83.0 M60.5 83.0 L55.2 72.5 M56.5 83.0 L58.8 72.5 M58.8 72.5 L54.0 62.0 M55.2 72.5 L57.0 62.0 M57.0 62.0 L53.3 52.0 M54.0 62.0 L55.9 52.0 M55.9 52.0 L52.6 42.0 M53.3 52.0 L54.8 42.0 M54.8 42.0 L51.9 32.0 M52.6 42.0 L53.6 32.0 M53.6 32.0 L51.2 22.0 M51.9 32.0 L52.5 22.0 M34.0 104.0 L66.0 104.0 M35.0 100.0 L65.0 100.0 M35.0 104.0 L35.0 100.0 M38.0 104.0 L38.0 100.0 M41.0 104.0 L41.0 100.0 M44.0 104.0 L44.0 100.0 M47.0 104.0 L47.0 100.0 M50.0 104.0 L50.0 100.0 M53.0 104.0 L53.0 100.0 M56.0 104.0 L56.0 100.0 M59.0 104.0 L59.0 100.0 M62.0 104.0 L62.0 100.0 M65.0 104.0 L65.0 100.0 M42.0 62.0 L58.0 62.0 M43.0 59.0 L57.0 59.0 M43.0 62.0 L43.0 59.0 M45.8 62.0 L45.8 59.0 M48.6 62.0 L48.6 59.0 M51.4 62.0 L51.4 59.0 M54.2 62.0 L54.2 59.0 M57.0 62.0 L57.0 59.0 M46.8 22.0 L53.2 22.0 M47.8 20.0 L52.2 20.0 M47.8 22.0 L47.8 20.0 M50.0 22.0 L50.0 20.0 M52.2 22.0 L52.2 20.0 M30 160 Q50 120 70 160 M44 160 Q50 140 56 160 M50.0 0.0 L50.0 -10.0"/><path pathLength="1" d="M10.0 160.0 L36.0 104.0 L43.0 62.0 L47.5 22.0 L50.0 0.0 M30.0 160.0 L41.0 104.0 L46.0 62.0 L48.8 22.0 L50.0 0.0 M10.0 160.0 L32.8 146.0 M30.0 160.0 L16.5 146.0 M16.5 146.0 L35.5 132.0 M32.8 146.0 L23.0 132.0 M23.0 132.0 L38.2 118.0 M35.5 132.0 L29.5 118.0 M29.5 118.0 L41.0 104.0 M38.2 118.0 L36.0 104.0 M36.0 104.0 L42.2 93.5 M41.0 104.0 L37.8 93.5 M37.8 93.5 L43.5 83.0 M42.2 93.5 L39.5 83.0 M39.5 83.0 L44.8 72.5 M43.5 83.0 L41.2 72.5 M41.2 72.5 L46.0 62.0 M44.8 72.5 L43.0 62.0 M43.0 62.0 L46.7 52.0 M46.0 62.0 L44.1 52.0 M44.1 52.0 L47.4 42.0 M46.7 52.0 L45.2 42.0 M45.2 42.0 L48.1 32.0 M47.4 42.0 L46.4 32.0 M46.4 32.0 L48.8 22.0 M48.1 32.0 L47.5 22.0 M90.0 160.0 L64.0 104.0 L57.0 62.0 L52.5 22.0 L50.0 0.0 M70.0 160.0 L59.0 104.0 L54.0 62.0 L51.2 22.0 L50.0 0.0 M90.0 160.0 L67.2 146.0 M70.0 160.0 L83.5 146.0 M83.5 146.0 L64.5 132.0 M67.2 146.0 L77.0 132.0 M77.0 132.0 L61.8 118.0 M64.5 132.0 L70.5 118.0 M70.5 118.0 L59.0 104.0 M61.8 118.0 L64.0 104.0 M64.0 104.0 L57.8 93.5 M59.0 104.0 L62.2 93.5 M62.2 93.5 L56.5 83.0 M57.8 93.5 L60.5 83.0 M60.5 83.0 L55.2 72.5 M56.5 83.0 L58.8 72.5 M58.8 72.5 L54.0 62.0 M55.2 72.5 L57.0 62.0 M57.0 62.0 L53.3 52.0 M54.0 62.0 L55.9 52.0 M55.9 52.0 L52.6 42.0 M53.3 52.0 L54.8 42.0 M54.8 42.0 L51.9 32.0 M52.6 42.0 L53.6 32.0 M53.6 32.0 L51.2 22.0 M51.9 32.0 L52.5 22.0 M34.0 104.0 L66.0 104.0 M35.0 100.0 L65.0 100.0 M35.0 104.0 L35.0 100.0 M38.0 104.0 L38.0 100.0 M41.0 104.0 L41.0 100.0 M44.0 104.0 L44.0 100.0 M47.0 104.0 L47.0 100.0 M50.0 104.0 L50.0 100.0 M53.0 104.0 L53.0 100.0 M56.0 104.0 L56.0 100.0 M59.0 104.0 L59.0 100.0 M62.0 104.0 L62.0 100.0 M65.0 104.0 L65.0 100.0 M42.0 62.0 L58.0 62.0 M43.0 59.0 L57.0 59.0 M43.0 62.0 L43.0 59.0 M45.8 62.0 L45.8 59.0 M48.6 62.0 L48.6 59.0 M51.4 62.0 L51.4 59.0 M54.2 62.0 L54.2 59.0 M57.0 62.0 L57.0 59.0 M46.8 22.0 L53.2 22.0 M47.8 20.0 L52.2 20.0 M47.8 22.0 L47.8 20.0 M50.0 22.0 L50.0 20.0 M52.2 22.0 L52.2 20.0 M30 160 Q50 120 70 160 M44 160 Q50 140 56 160 M50.0 0.0 L50.0 -10.0"/></svg>':''
- ov.innerHTML=`<i class="por14" style="${skin(c)}"></i>${afterimages}${hye?'':`<i class="sig14 ${p.sig}14">${inner14(p,c)}</i>`}<b>${t('ko')}</b><span class="bub14">${dual(...p.win)}</span><em>${c.n} · ${c.sig||sigText(c.i)}</em><small>${dual('Toucher pour passer','Tap to skip')}</small>`
+ ov.innerHTML=`<i class="por14" style="${skin(c)}"></i>${afterimages}${hye||KOX14[p.sig]?'':`<i class="sig14 ${p.sig}14">${inner14(p,c)}</i>`}${KOX14[p.sig]?KOX14[p.sig](c):''}<b>${t('ko')}</b><span class="bub14">${dual(...p.win)}</span><em>${c.n} · ${c.sig||sigText(c.i)}</em><small>${dual('Toucher pour passer','Tap to skip')}</small>`
  document.body.append(ov);ov.focus()
- await new Promise(r=>{const id=setTimeout(r,dur);ov.onclick=ov.onkeydown=()=>{clearTimeout(id);T.forEach(clearTimeout);r()}})
- ov.remove()
+ if(p.sig==='fel')cut14(320) // Fêlure : signal interrompu au K.-O.
+ await new Promise(r=>{const id=setTimeout(r,dur);ov.onclick=ov.onkeydown=()=>{clearTimeout(id);T.forEach(clearTimeout);uncut14();r()}})
+ uncut14();ov.remove()
 }
 async function impact(card,w,damage){
  if(typeof matchMedia==='undefined'||matchMedia('(prefers-reduced-motion: reduce)').matches||S.calm)return
