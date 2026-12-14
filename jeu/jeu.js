@@ -1606,6 +1606,25 @@ async function impact(card,w,damage){
  arena.animate?.([{transform:'translateX(0)'},{transform:'translateX('+power+'px)'},{transform:'translateX(-'+power+'px)'},{transform:'translateX(0)'}],{duration:190/S.speed})
 }
 
+// ===== DEV UNIQUEMENT — mode Réalisateur : exposé seulement si realisateur14.js est chargé =====
+// Une scène = une vraie manche du Labo (match='lab') : resolve() et clash() inchangés, finish() n'écrit rien.
+function scene14({atk,def,hp=12,volts=12,myV=0,opV=0,myRage=false,opRage=false,forceKO=false,koOnly=false}){
+ clearTimeout(S.clashTimer);stopTimer();
+ log11=[];before11={q:quests().map(q=>q[1]),pts:v10().pts,frag:m8().frag,xp:progress().xp};match='lab';finalBlow=-1;run=null;S.mode=null;labHand=[atk];labMirror=false;page='lab'
+ S.me=newPlayer([atk],9);S.op=newPlayer([def],9);S.op.hand.forEach(c=>c.cpu=true);S.opName='Labo · '+dual('Réalisateur','Director')
+ S.me.volts=S.op.volts=volts;S.me.hp=S.op.hp=forceKO?1:hp // K.-O. forcé : le perdant de la manche tombe à 0
+ const bet=(p,v,rage)=>{rage=rage&&p.volts>=rageCost();return{c:p.hand[0],v:Math.max(0,Math.min(v,p.volts-(rage?rageCost():0))),rage}}
+ S.me.pend=bet(S.me,myV,myRage);S.op.pend=bet(S.op,opV,opRage)
+ S.round=4;S.first='me';S.opFirst=false;S.ov=null;S.msg=null;S.sel=null
+ $('.sky').style.backgroundImage=`url(bg_${CLAN_KEYS[CARDS[atk].c]}.webp)`
+ if(koOnly)S.op.hp=0
+}
+async function playScene14(o){ // manche complète puis fin réelle du Labo (K.-O. si un camp tombe)
+ scene14(o);render();await clash();clearTimeout(S.clashTimer);await wait(500);S.phase='done';endRound()
+ while(S.phase!=='end'||!S.ov)await wait(100)
+}
+async function koScene14(o){scene14({...o,koOnly:true});render();await finish()} // K.-O. direct : la scène du vainqueur seule
+if(typeof dispatchEvent==='function'&&document.querySelector('script[src*="realisateur14"]')){window.BITUME={S,CARDS,CLANS,PERSO14,playScene14,koScene14,render};dispatchEvent(new Event('bitume14'))}
 S.ov={type:'menu'};render();
 }
 
