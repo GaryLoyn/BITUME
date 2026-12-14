@@ -1,0 +1,5 @@
+#guest12{position:fixed;top:10px;left:10px;z-index:41;color:#ffdd55;background:#100f1fee;border:1px solid #ffdd5566;border-radius:8px;font:600 12px/1.2 system-ui;text-decoration:none;padding:9px}
+@media(min-width:1181px){#app{padding-top:55px}.hand{max-width:min(1026px,calc((100dvh - 315px)*1.94))}}
+@media(max-width:470px){#guest12{font-size:10px;max-width:38vw;top:6px;left:5px;padding:7px}.tools{right:5px;gap:3px}.tools button{padding-inline:7px}}
+
+.welcome12{background:linear-gradient(#12132999,#0a0a18 85%),url(../paris.webp) center 38%/cover;color:#fff;max-width:min(420px,90vw);border:2px solid gold;border-radius:20px;text-align:center;padding:130px 20px 30px}.welcome12::backdrop{background:#050514db}.welcome12 h1{color:gold;font:64px Bangers;margin:0}@media(prefers-reduced-motion:no-preference){.welcome12{animation:open12 .6s ease-out}@keyframes open12{from{transform:scale(.6) rotate(-8deg);opacity:0}}}

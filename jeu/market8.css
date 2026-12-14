@@ -1,0 +1,22 @@
+/* V8 — Marché de Paris */
+.map8{position:relative;aspect-ratio:16/9;margin:10px 0 8px;border:1px solid #534061;border-radius:14px;overflow:hidden;background:radial-gradient(ellipse at 50% 54%,#2e2142,#110b19 78%)}
+.map8 svg{position:absolute;inset:0;width:100%;height:100%}
+.ring8{fill:none;stroke:#ff9a3c;stroke-width:1.1;stroke-dasharray:3 2;opacity:.6}
+.seine8{fill:none;stroke:#3aa0ff;stroke-width:3.2;stroke-linecap:round;opacity:.45}
+.menu .spot8{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;max-width:31%;min-height:0;padding:5px 9px;line-height:1.05;border:2px solid var(--c);border-radius:10px;background:#140d1ee6;color:#fff;box-shadow:0 0 14px var(--c)}
+.spot8 b{font:17px Bangers,sans-serif;letter-spacing:.5px}
+.spot8 small{font-size:11px;opacity:.8}
+.menu .spot8.done8{box-shadow:none;opacity:.8}
+.menu .spot8:disabled{opacity:.45}
+.list8 summary{cursor:pointer;margin:4px 0 8px;color:#cdbfdc}
+.cal8{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin:10px 0}
+.day8{padding:7px 4px;text-align:center;font-size:13px;border:1px solid #534061;border-radius:10px;background:#291d35}
+.day8 b{display:block;margin:3px 0;font-weight:700}
+.day8.done8{opacity:.5}
+.day8.now8{border-color:#e6ff3c;box-shadow:0 0 12px #e6ff3c66}
+.vye8{display:grid;grid-template-columns:minmax(150px,210px) 1fr;gap:18px;align-items:center}
+.trend8.up{color:#ff8a7a}.trend8.dn{color:#62e394}
+.sell8{margin:8px 0;padding:8px 12px}
+.sell8 div{flex:1}
+@media(min-width:621px){.tiles6{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.map8{aspect-ratio:4/5}.spot8 b{font-size:14px}.cal8{grid-template-columns:repeat(4,1fr)}.vye8{grid-template-columns:1fr;justify-items:center}}

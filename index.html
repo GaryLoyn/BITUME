@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BITUME — Jeu de cartes en ligne à Paris</title>
+<meta name="description" content="Découvre les 8 clans de Paris dans BITUME. Collectionne 57 cartes, dont 8 mythiques, et lance une partie en invité directement dans ton navigateur.">
+<link rel="canonical" href="https://bitume-game.netlify.app/">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="BITUME">
+<meta property="og:title" content="BITUME — Jeu de cartes en ligne à Paris">
+<meta property="og:description" content="Découvre les 8 clans de Paris dans BITUME. Collectionne 57 cartes, dont 8 mythiques, et lance une partie en invité directement dans ton navigateur.">
+<meta property="og:url" content="https://bitume-game.netlify.app/">
+<meta property="og:image" content="https://bitume-game.netlify.app/bitume.jpg">
+<meta property="og:image:alt" content="HYE Delta, Kaïros et Nyx devant la tour Eiffel">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bitume-game.netlify.app/bitume.jpg">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "BITUME", "url": "https://bitume-game.netlify.app/", "image": "https://bitume-game.netlify.app/bitume.jpg", "description": "Jeu de cartes à collectionner gratuit en ligne : 8 clans de Paris, 57 cartes dont 8 Mythiques, duels tactiques en 4 manches.", "genre": ["Jeu de cartes à collectionner", "Collectible card game"], "gamePlatform": ["Navigateur web", "Mobile"], "applicationCategory": "Game", "operatingSystem": "Web", "inLanguage": ["fr", "en"], "playMode": "SinglePlayer", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}}</script>
+<link rel="preload" href="Bangers.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="accueil.css"><script defer src="accueil.js"></script>
+<script defer src="config.js"></script><script defer src="supabase.js"></script><script defer src="cloud.js"></script><script defer src="compte.js"></script></head>
+<body>
+<main>
+<section class="poster">
+<img src="paris.webp" alt="HYE Delta, Kaïros et Nyx devant la tour Eiffel">
+<div class="brand"><h1>BITUME</h1>
+<p>Une ville. Huit clans. Une seule légende. <em>La tienne.</em></p></div>
+</section>
+<section class="panel">
+<header><span><i></i> PARIS &nbsp; / &nbsp; <b>V12</b></span><button id="lang" type="button">EN</button></header>
+<div class="content">
+<h2>Bienvenue dans <em>Paris</em></h2>
+<p id="about">Jeu de cartes en ligne à Paris. Collectionne les cartes des 8 clans et découvre les 8 mythiques.</p>
+<div class="tabs"><button id="login">Connexion</button><button id="signup">Inscription</button></div>
+<div class="gift" hidden><b>★</b><span></span></div>
+<form autocomplete="off">
+<label id="pseudo" hidden><span>Pseudo</span><input id="nick" disabled maxlength="20"></label>
+<label><span id="mailLabel">Adresse e-mail</span><input id="mail" type="email" placeholder="nom@exemple.fr" disabled></label>
+<label id="secret"><span>Mot de passe</span><input type="password" id="password" placeholder="••••••••••" disabled></label>
+<button id="forgot" type="button">Mot de passe oublié ?</button>
+<button class="submit" disabled>Se connecter</button>
+</form>
+<button id="google" disabled><strong>G</strong><span>Continuer avec Google</span></button>
+<p class="notice" role="status"></p>
+<div class="or">OU</div>
+<a id="guest" href="jeu/index.html">Jouer en invité <span>→</span></a>
+<p class="sub"></p>
+</div>
+<footer>57 CARTES &nbsp; / &nbsp; 8 CLANS &nbsp; / &nbsp; 8 MYTHIQUES</footer>
+</section>
+</main>
+<section id="decouvrir">
+<div class="t-fr" lang="fr">
+<h2>Découvrir l'univers de BITUME</h2>
+<p>BITUME est un jeu de cartes à collectionner gratuit, en ligne, qui se joue dans le navigateur sur ordinateur et sur mobile. Paris est découpée entre huit clans de rue : compose ton équipe, mise ton Flux en secret et remporte des duels tactiques en quatre manches.</p>
+<article><h3>Comment se joue un duel</h3>
+<ul>
+<li>Chaque joueur a 12 PV, 12 Flux et 4 cartes tirées de son deck (8 cartes au plus, 25 étoiles au maximum).</li>
+<li>À chaque manche, chacun pose une carte et mise du Flux en secret. Attaque = Puissance × (Flux misé + 1), plus les bonus.</li>
+<li>La plus forte attaque gagne la manche et inflige ses Dégâts. Égalité : la carte la moins puissante l'emporte.</li>
+<li>Surchauffe : 3 Flux de plus pour +2 Dégâts. Le bonus de clan s'active avec au moins 2 cartes du même clan en main.</li>
+<li>Les cartes gagnent de l'XP à chaque match : leur pouvoir s'active au niveau 2★ et atteint sa pleine puissance au niveau maximum.</li>
+</ul></article>
+<article><h3>Les 8 clans de Paris</h3>
+<dl>
+<dt>Volt</dt><dd>Attaque +3.</dd>
+<dt>Braise</dt><dd>Dégâts +1.</dd>
+<dt>Minuit</dt><dd>Victoire : récupère 1 PV.</dd>
+<dt>Acide</dt><dd>Défaite : récupère 1 Flux.</dd>
+<dt>Chrome</dt><dd>Puissance +2.</dd>
+<dt>Spectre</dt><dd>Stop Pouvoir : annule le pouvoir adverse.</dd>
+<dt>Béton</dt><dd>Revanche : Dégâts +2 après une manche perdue.</dd>
+<dt>Venin</dt><dd>Victoire : Poison 1.</dd>
+</dl></article>
+<article><h3>Les 8 Mythiques</h3>
+<p>57 cartes à collectionner, dont 8 Mythiques : des cartes uniques à débloquer, limitées à 2 par équipe.</p>
+<dl>
+<dt>HYE Delta · Volt</dt><dd>La forme Mythique de HYE. Signature : DELTA OVERLOAD.</dd>
+<dt>Kaïros · Braise</dt><dd>Empereur des Cendres. Signature : SOLAR ERUPTION.</dd>
+<dt>Nyx · Minuit</dt><dd>Reine de l'Éclipse. Signature : BLACK MOON.</dd>
+<dt>Omega · Acide</dt><dd>L'Incontrôlable. Signature : TOXIC GENESIS.</dd>
+<dt>Atlas-X · Chrome</dt><dd>Le Dernier Titan. Signature : TITAN PROTOCOL.</dd>
+<dt>Noctis · Spectre</dt><dd>Roi des Âmes. Signature : SOUL BREAKER.</dd>
+<dt>Goliath · Béton</dt><dd>Seigneur du Périph. Signature : PARIS QUAKE.</dd>
+<dt>Medusa · Venin</dt><dd>Impératrice du Venin. Signature : VIPER ASCENSION.</dd>
+</dl></article>
+<article><h3>Questions fréquentes</h3>
+<h4>Le jeu est-il gratuit ?</h4><p>Oui. Tu peux jouer tout de suite en invité, sans compte.</p>
+<h4>Ma partie est-elle sauvegardée ?</h4><p>En invité, la partie reste dans l'onglet ouvert. Avec un compte, ta collection est sauvegardée en ligne et tu la retrouves sur ordinateur comme sur mobile.</p>
+<h4>Faut-il installer quelque chose ?</h4><p>Non. BITUME fonctionne dans le navigateur, sur ordinateur et sur téléphone.</p>
+</article>
+</div>
+<div class="t-en" lang="en">
+<h2>Discover the world of BITUME</h2>
+<p>BITUME is a free online collectible card game that runs in your browser on desktop and mobile. Paris is split between eight street clans: build your team, bet your Flux in secret and win tactical four-round duels.</p>
+<article><h3>How a duel works</h3>
+<ul>
+<li>Each player has 12 Life, 12 Flux and 4 cards drawn from their deck (8 cards max, 25-star cap).</li>
+<li>Each round, both players play a card and secretly bet Flux. Attack = Power × (Flux bet + 1), plus bonuses.</li>
+<li>The higher attack wins the round and deals its Damage. Tie: the weaker card wins.</li>
+<li>Overheat: 3 extra Flux for +2 Damage. The clan bonus is active with at least 2 cards of the same clan in hand.</li>
+<li>Cards gain XP after every match: their ability activates at level 2★ and reaches full strength at max level.</li>
+</ul></article>
+<article><h3>The 8 clans of Paris</h3>
+<dl>
+<dt>Volt</dt><dd>Attack +3.</dd>
+<dt>Ember</dt><dd>Damage +1.</dd>
+<dt>Midnight</dt><dd>Victory: heal 1 Life.</dd>
+<dt>Acid</dt><dd>Defeat: regain 1 Flux.</dd>
+<dt>Chrome</dt><dd>Power +2.</dd>
+<dt>Spectre</dt><dd>Stop Ability: cancels the enemy ability.</dd>
+<dt>Concrete</dt><dd>Revenge: Damage +2 after losing a round.</dd>
+<dt>Venom</dt><dd>Victory: Poison 1.</dd>
+</dl></article>
+<article><h3>The 8 Mythics</h3>
+<p>57 collectible cards, including 8 Mythics: unique cards to unlock, limited to 2 per team.</p>
+<dl>
+<dt>HYE Delta · Volt</dt><dd>HYE's Mythic form. Signature: DELTA OVERLOAD.</dd>
+<dt>Kaïros · Ember</dt><dd>Emperor of Ashes. Signature: SOLAR ERUPTION.</dd>
+<dt>Nyx · Midnight</dt><dd>Queen of the Eclipse. Signature: BLACK MOON.</dd>
+<dt>Omega · Acid</dt><dd>The Unbound. Signature: TOXIC GENESIS.</dd>
+<dt>Atlas-X · Chrome</dt><dd>The Last Titan. Signature: TITAN PROTOCOL.</dd>
+<dt>Noctis · Spectre</dt><dd>King of Souls. Signature: SOUL BREAKER.</dd>
+<dt>Goliath · Concrete</dt><dd>Lord of the Ring Road. Signature: PARIS QUAKE.</dd>
+<dt>Medusa · Venom</dt><dd>Empress of Venom. Signature: VIPER ASCENSION.</dd>
+</dl></article>
+<article><h3>FAQ</h3>
+<h4>Is the game free?</h4><p>Yes. You can play right away as a guest, no account needed.</p>
+<h4>Is my progress saved?</h4><p>As a guest, the game lives in the open tab. With an account, your collection is saved online and follows you on desktop and mobile.</p>
+<h4>Do I need to install anything?</h4><p>No. BITUME runs in the browser, on desktop and phone.</p>
+</article>
+</div>
+</section>
+</body></html>

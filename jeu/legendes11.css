@@ -1,0 +1,66 @@
+.hand{max-width:max(280px,min(1026px,calc((100dvh - 270px)*1.94)))}
+.bar .stat strong{font-size:36px;color:#faffff}.bar .hp strong{color:#ff826b}.bar .vt strong{color:#e6ff3c}
+.hand .card{transition:transform .16s ease,filter .2s}
+@media(hover:hover) and (min-width:800px){
+.hand .card:not(.used):is(:hover,:focus-visible){transform:scale(1.09);z-index:6;box-shadow:0 0 0 3px var(--c),0 12px 32px #000}
+.hand .card:is(:hover,:focus-visible) .tx{display:block;position:absolute;top:100%;width:100%;background:#15121f;border-bottom:3px solid var(--c);padding:10px}
+#myHand .card:is(:hover,:focus-visible) .tx{top:auto;bottom:100%}}
+#ov .pick,.recap11{background:linear-gradient(125deg,#2c2345,#110f1c 55%);border:1px solid #625383;border-top:4px solid #e6ff3c;box-shadow:0 25px 70px #000b}
+#ov .pick{width:min(100%,850px);grid-template-columns:37% minmax(0,1fr);padding:24px}
+.pick .ctl{min-width:0}.pick .atk{display:flex;align-items:center;justify-content:space-between}
+.pick .atk small,.math11 b,.radar11 b,.round11 strong{font:30px Bangers,sans-serif}
+.pick .atk strong{font-size:76px}.math11,.xp11,.slots11{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+.math11 span,.xp11>div,.slots11 section{background:#ffffff0b;border:1px solid #ffffff21;border-radius:9px;padding:8px;font-size:14px}
+.math11 b{display:block;color:#70e1ff}.math11 span:last-child b{color:#ff9568}
+.pick .row{gap:6px}.pick .row button{width:44px;font-size:22px;min-height:44px}.pick .rage{background:#6f204966;padding:6px;border-radius:7px}
+.pick .btns button,.actions11 button{flex:1}
+#clash{background:radial-gradient(ellipse,#301940cf,#080613f5)}
+#clash .arena{width:min(1080px,100%);grid-template-columns:minmax(0,1fr) 156px minmax(0,1fr);gap:14px;align-items:center}
+#clash .cz{grid-row:1;align-items:center;min-width:0}
+#clash .cz.bot{grid-column:1}#clash .cz.top{grid-column:3}
+#clash .cz>.card{width:60%}.zi{min-width:0;overflow-wrap:anywhere}
+#clash .next{grid-column:1/-1;grid-row:2;justify-self:center;min-width:175px}
+.radar11{grid-column:2;grid-row:1;text-align:center}
+.radar11 b{display:block;font-size:95px;transform:skew(-9deg);color:#e6ff3c;text-shadow:4px 5px #ed4162,8px 9px #000}
+.reserve11{display:flex;gap:4px}.reserve11 i{flex:1;aspect-ratio:1;border-radius:5px;border:1px solid #ae9cc9;background-size:400% 400%;background-color:#21182c}
+.reserve11 .spent{filter:grayscale(1) brightness(.42)}.reserve11 .dueling{outline:2px solid #e6ff3c}
+.slots11{margin:12px 0;grid-template-columns:repeat(4,minmax(0,1fr))}
+.slots11 section{display:grid;gap:6px;align-content:space-between;overflow-wrap:anywhere}
+.slots11 :is(button,input){width:100%;min-width:0;font-size:16px;padding:8px}
+.slots11 input{background:#100b1c;color:white;border:1px solid #746987;border-radius:6px}
+.stats11{color:#80e7ff;font-size:14px}
+.recap11 h2,.recap11 p{margin:6px 0}.recap11 h2 small{font:14px system-ui}
+.round11{display:grid;grid-template-columns:auto 1fr auto 1fr auto;align-items:center;gap:10px;padding:7px;background:#ffffff09;margin:3px 0;border-radius:6px;font-size:16px}
+.round11 b:first-of-type{text-align:right}.round11 strong{font-size:19px;color:#ff846a}
+.lit11{color:#e6ff3c}.xp11{grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0}.xp11 b{display:block}
+.recap11 progress{width:100%;height:10px;display:block;margin:6px 0;accent-color:#69ddff}
+.actions11{display:flex;gap:10px;margin-top:12px;position:sticky;bottom:0;background:#110f1c;padding:6px}
+@media(max-width:980px){
+#clash .cz{flex-direction:column;text-align:center;gap:5px}
+#clash .cz>.card{width:min(100%,235px)}#clash .cz .tx,.zi .pips{display:none}
+#clash .arena{grid-template-columns:1fr 106px 1fr}.radar11 b{font-size:64px}
+.reserve11{display:grid;grid-template-columns:1fr 1fr}}
+@media(max-width:700px){
+#ov .pick{grid-template-columns:1fr;padding:12px;gap:10px}
+.pick>.card{width:min(100%,25dvh);justify-self:center}.pick>.card .tx{display:none}
+.pick .row{display:grid;grid-template-columns:repeat(4,1fr)}.pick .row button{width:100%}
+.pick .vpips{grid-area:1/1/2/-1}.pick .vpips i{height:12px}
+.pick .atk strong{font-size:46px}.pick .rage,.pick .ctl{font-size:15px}
+.slots11,.xp11{grid-template-columns:1fr 1fr}.slots11 section{padding:4px}
+#clash .arena{grid-template-columns:minmax(0,1fr) 54px minmax(0,1fr);gap:6px}
+.radar11 b{font-size:44px}.zi,.zi ul{font-size:12px}#clash{padding-inline:6px}
+#clash .cz .nm{font-size:15px}.bar .stat strong{font-size:26px}
+.round11{gap:4px;font-size:12px}.recap11{padding:10px;font-size:14px}
+
+}
+@media(prefers-reduced-motion:no-preference){.zi li.on{animation:lit11 .45s .35s both}@keyframes lit11{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}}
+@media(hover:hover) and (min-width:800px){.hand .card:not(.used):is(:hover,:focus-visible){overflow:visible}} .hand .card .pic{aspect-ratio:1}
+
+.hand .card .tx{pointer-events:none}
+#ov .recap11 h1{font:clamp(34px,6vw,58px)/1 Bangers,sans-serif;margin:8px 0;color:#e6ff3c}
+#ov .recap11 .head{display:flex;align-items:center;justify-content:space-between}
+#ov .recap11 h2{font:24px Bangers,sans-serif}
+#ov .recap11 .head h2{font-size:32px}
+#ov .recap11 .actions11{padding:4px 0}
+#ov .recap11 .actions11 button{font-size:23px}
+@media(max-width:700px){.hand .card{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}.recap11 h2 small{font-size:12px}.recap11 .round11{min-height:32px}.pick>.card{width:min(100%,23dvh)}}

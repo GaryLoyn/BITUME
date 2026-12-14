@@ -1,0 +1,25 @@
+/* V11.5 · Panthéon des Clans */
+.card.myth115{border-color:var(--c);box-shadow:0 0 0 2px #12091d,0 0 14px var(--c)}
+.card.myth115 .pic,.volt.myth115{position:relative}
+.card.myth115:after,.volt.myth115:after{content:'';position:absolute;inset:-2px;border-radius:inherit;pointer-events:none;padding:2px;background:conic-gradient(from var(--a115,0deg),var(--c,#ffcf50),#fff8,transparent 30%,var(--c,#ffcf50) 60%,transparent 80%,var(--c,#ffcf50));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:frame115 3.2s linear infinite}
+.volt.myth115{--c:var(--tone)}
+@property --a115{syntax:'<angle>';inherits:false;initial-value:0deg}
+@keyframes frame115{to{--a115:360deg}}
+.entry115{background:radial-gradient(circle,color-mix(in srgb,var(--c) 35%,transparent),#080613e6 70%)}
+.entry115 i{width:min(46vw,260px);aspect-ratio:1;margin:0 auto 10px;border-radius:14px;border:3px solid var(--c);box-shadow:0 0 40px var(--c);animation:rise115 .5s ease-out both}
+.entry115 b{color:#fff;text-shadow:0 0 24px var(--c),0 0 60px var(--c)}
+.entry115 small{color:var(--c);text-shadow:0 0 12px var(--c)}
+@keyframes rise115{from{transform:scale(.6) translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.pantheon115{display:grid;gap:12px}
+.head115{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:center;background:#ffffff0b;border:1px solid #ffffff21;border-radius:12px;padding:12px}
+.head115 i{aspect-ratio:1;border-radius:10px;box-shadow:0 0 22px #ffcf5066}
+.head115 h2{margin:4px 0}.head115 p{margin:6px 0;font-size:14px}
+.row115{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:start;background:linear-gradient(120deg,color-mix(in srgb,var(--c) 18%,#1b1528),#110f1c 60%);border:1px solid color-mix(in srgb,var(--c) 45%,transparent);border-radius:12px;padding:12px}
+.row115 h3{margin:2px 0 6px;font:26px Bangers,sans-serif;color:var(--c)}.row115 h3 span{font:14px system-ui,sans-serif;color:#d9d2ea}
+.row115 p{margin:4px 0;font-size:14px}.goal115{color:#d9d2ea}
+.bar115{display:grid;gap:2px;margin:4px 0;font-size:12px}.bar115 progress{width:100%;height:8px;accent-color:var(--c)}
+.row115 em{font-size:12px;opacity:.7}
+.btns115{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.btns115 button{flex:1 1 140px;min-height:44px}
+.own115{color:#b9ffb0}.got115{outline:1px solid var(--c)}
+@media(max-width:700px){.row115{grid-template-columns:96px minmax(0,1fr);gap:8px;padding:8px}.row115 .card .tx{display:none}.head115{grid-template-columns:70px 1fr}.row115 h3{font-size:21px}}
+@media(prefers-reduced-motion:reduce){.card.myth115:after,.volt.myth115:after,.entry115 i{animation:none}}
