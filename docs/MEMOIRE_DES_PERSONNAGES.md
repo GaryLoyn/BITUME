@@ -48,7 +48,7 @@ Souvenirs         ▸ 1re victoire · ▸ 1er K.-O. · ▸ Double évolution (du
 | Évolution N | Passage de niveau (naturel ou accéléré, précisé) | Une par niveau |
 | Double évolution | Deux niveaux franchis dans le même duel, ou deux cartes qui évoluent ensemble | Oui par exemplaire |
 | Victoire après défaite | Évolution obtenue lors d'un duel perdu | Oui |
-| Maîtrise | Seuils de duels joués (paliers à définir, ex. Bronze → Diamant) | Une par palier |
+| Maîtrise | Duels disputés **et** victoires (barème provisoire, § 6.1) | Une par palier |
 | Record | Meilleure série de victoires, plus gros dégâts | Remplacé quand battu |
 
 ### Archives narratives
@@ -71,7 +71,7 @@ Chaque évolution débloque déjà une forme et un récit (`forms`/`tales`). La 
 
 - L'acheteur **commence sa propre histoire** : compteurs à zéro pour lui, premier souvenir « Obtention (marché) ».
 - Le vendeur garde dans ses **Archives** une fiche figée : « HYE #… — vendue le … », avec tous ses souvenirs. *Tu peux vendre ta première HYE sans perdre les souvenirs construits avec elle.*
-- Point à trancher : afficher à l'acheteur un **historique anonyme** (« 3 propriétaires précédents », niveau atteint) ? Proposition : seulement le nombre de propriétaires, sans pseudo ni date.
+- Historique visible par l'acheteur : **oui, très limité** aux caractéristiques propres de l'exemplaire (voir § 6.3). Aucun historique personnel identifiable.
 - Rappel de cohérence : aujourd'hui `sell8` remet l'XP à 0 pour empêcher d'acheter, faire évoluer et revendre avec profit. Transférer le niveau demande la commission ou le délai étudiés dans `EVOLUTION_ECONOMIE.md` (section E).
 
 ## 4. Confidentialité de la mémoire
@@ -88,9 +88,76 @@ Chaque évolution débloque déjà une forme et un récit (`forms`/`tales`). La 
 - **Migration** : les `v11.stats` actuels deviennent les compteurs du premier exemplaire de chaque personnage ; la date d'obtention inconnue s'affiche « avant V15 ».
 - **Invité** : une partie invitée vit dans l'onglet ; sa mémoire disparaît avec elle, sauf import dans un compte (déjà prévu pour la sauvegarde).
 
-## 6. Questions ouvertes pour le créateur
+## 6. Orientations retenues (complément V15, en attente de validation finale du créateur)
 
-1. Paliers de maîtrise : sur les duels joués, les victoires, ou les deux ?
-2. Les souvenirs comptent-ils en Labo et en mode Réalisateur ? (Proposition : non, comme aujourd'hui pour les statistiques.)
-3. Historique anonyme visible par l'acheteur : oui ou non ?
-4. Nom de la section : « Archives », « Mémoire », « Légende » ?
+Les quatre questions ouvertes de la première version ont reçu une orientation. Elles restent des **propositions** jusqu'à la validation du créateur ; rien n'est implémenté.
+
+### 6.1 Maîtrise personnelle : duels disputés **et** victoires
+
+| Maîtrise | Duels disputés | Victoires |
+|---|---:|---:|
+| 🥉 Bronze | 20 | 5 |
+| 🥈 Argent | 75 | 25 |
+| 🥇 Or | 200 | 75 |
+| 💎 Diamant | 500 | 200 |
+| 👑 Légende | 1 000 | 400 |
+
+- **Barème provisoire, à simuler** avant décision (avec le simulateur V15 : temps médian pour atteindre chaque palier selon les profils de joueur).
+- Les deux seuils doivent être atteints. « Disputé » = l'exemplaire a été **joué** dans au moins une manche du duel (pas seulement tiré dans la main).
+- La maîtrise est **personnelle** : elle n'apporte **aucun avantage statistique en combat**, et elle reste au joueur après une vente.
+- Point d'attention : le nom « Légende » existe déjà comme rang de ligue (« Légende du Bitume », 2 000 Elo). Il faudra distinguer visuellement les deux, ou renommer l'un d'eux.
+
+### 6.2 Laboratoire et Réalisateur exclus
+
+Le Labo et le mode Réalisateur restent des **espaces d'expérimentation sans conséquence** : aucune statistique officielle, aucun souvenir, aucune progression de maîtrise. C'est déjà le cas pour les statistiques actuelles (`finish()` n'écrit rien en Labo).
+
+### 6.3 Vente : le vendeur garde ses souvenirs, l'exemplaire ne transmet que ses caractéristiques
+
+- Le vendeur conserve **tous** ses souvenirs, compteurs et maîtrises dans sa **Mémoire** (fiche figée « vendue le … »).
+- L'acheteur voit seulement les **caractéristiques propres de l'exemplaire** :
+
+| Visible par l'acheteur | Toujours privé |
+|---|---|
+| Année de création de l'exemplaire | Souvenirs personnels |
+| Numéro de série | Anciens pseudonymes et nombre de propriétaires |
+| Évolutions atteintes (niveau) | Transactions et prix |
+| Édition d'origine (Classique, Holo, Gold, Collector…) | Maîtrises des anciens propriétaires |
+
+### 6.4 Trois noms, trois fonctions
+
+| Appellation | Fonction |
+|---|---|
+| **Archives de Paris** | Histoire de l'univers et de la Grande Panne (narration) |
+| **Mémoire** | Souvenirs personnels de chaque exemplaire |
+| **Légende** | Proposition de distinction supérieure de maîtrise |
+
+## 7. Identifiant unique par exemplaire et migration sans perte
+
+### 7.1 Ce qu'il faut pouvoir représenter (exemple fictif)
+
+| Caractéristique | HYE #000124 | HYE #008752 |
+|---|---|---|
+| Niveau | ⭐⭐⭐⭐ | ⭐ |
+| Duels | 1 847 | 0 |
+| Maîtrise personnelle | Diamant | Débutant |
+| Édition | Classique | Holo |
+| Origine | Première carte | Booster |
+| Destination | À conserver | À vendre |
+
+### 7.2 Proposition de modèle (à concevoir, rien n'est changé)
+
+- Chaque exemplaire porte un **identifiant unique et définitif** (`uid`), attribué une seule fois et jamais réutilisé, même après vente ou suppression.
+- Pour les comptes en ligne, l'identifiant devra être **attribué côté serveur** (Supabase) afin d'être unique entre joueurs et utilisable par le futur marché ; une partie invitée utilise un identifiant local provisoire, remplacé à l'import dans un compte.
+- Données **de l'exemplaire** (voyagent avec lui) : `uid`, personnage, niveau, XP, édition, numéro de série, date de création, origine.
+- Données **du joueur sur cet exemplaire** (restent au joueur) : compteurs, souvenirs, maîtrise, notes.
+- Fin de la conversion automatique des doublons en fragments, à décider avec l'économie V15 : garder la possibilité de **recycler volontairement** un exemplaire en fragments.
+
+### 7.3 Migration (principes)
+
+1. Chaque personnage possédé aujourd'hui devient **un exemplaire** avec un nouvel `uid`.
+2. Il reprend exactement le niveau et l'XP actuels (`save.xp`), son édition portée (`collector75.equipped`) et ses éditions débloquées ; le numéro `CR-001` est conservé.
+3. Les compteurs `v11.stats` deviennent les compteurs du joueur sur cet exemplaire ; l'origine s'affiche « avant V15 », la date d'obtention est inconnue.
+4. Les fragments déjà accumulés restent intacts.
+5. L'ancienne sauvegarde est copiée à l'identique dans un champ de secours avant conversion ; la migration est **rejouable sans effet en double**.
+6. **Aucune progression ne baisse** : niveau, XP, pièces, fragments, éditions et statistiques sont vérifiés avant/après, sur les comptes de test d'abord.
+7. Elle s'applique aussi aux parties invitées en cours et aux anciennes parties locales importées.
