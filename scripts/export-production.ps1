@@ -28,6 +28,7 @@ $Interdits = [ordered]@{
   '(^|/)realisateur14\.js$'                 = 'mode Réalisateur (développement)'
   '^scripts/'                               = 'script de développement'
   '^tests/'                                 = 'tests automatisés (développement)'
+  '^\.github/'                              = 'automatisation GitHub (développement)'
   '(^|/)\.(git|env)'                        = 'fichier technique ou secret (.git, .env)'
   '\.(pem|key|p12|pfx)$'                    = 'clé privée'
   '(^|/)(secrets/|credentials[^/]*\.json$)' = 'fichier de secrets'
