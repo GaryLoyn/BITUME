@@ -954,10 +954,11 @@ async function clash(){
  await wait(420);
  const w=r.w,l=1-w,W=P[w],Lo=P[l];
  const k14=flux14(W.pend) // V14a.2 : bulle → nom d'attaque et trajectoire → signature à l'impact → dégâts
- if(PERSO14[W.pend.c.i]){say14(w,W.pend.c,'atk');sig14(w,W.pend.c,k14);await wait(W.pend.c.isMax?150:460)} // V14a.1 : l'impact tombe à ~0,72 s, comme le pic de la signature
+ if(PERSO14[W.pend.c.i]){say14(w,W.pend.c,'atk');sig14(w,W.pend.c,k14,r);await wait(W.pend.c.isMax?150:460)} // V14a.1 : l'impact tombe à ~0,72 s, comme le pic de la signature
  await impact(W.pend.c,w,r.dmg[w])
  $('#cz'+w).classList.add('win');$('#cz'+l).classList.add('lose');sfx.hit();
  $('#cz'+l).style.setProperty('--k14',k14);$('#cz'+l).classList.add('hit14')
+ {const pl=PERSO14[Lo.pend.c.i];if(pl&&ANIM14[pl.sig]?.perd&&!calm14())ANIM14[pl.sig].perd({x:l,c:Lo.pend.c,r,on:ab14(r,l),v:Lo.pend.v,round:S.round,gain:r.post.filter(q=>q.x===l&&q.e.k==='volts').reduce((n,q)=>n+q.e.v,0)})} // V14c
  Lo.hp=Math.max(0,Lo.hp-r.dmg[w]);setTimeout(()=>pv14(P),0);if(Lo.hp===0&&w===0)finalBlow=W.pend.c.i;W.prev='w';Lo.prev='l';
  const float=(x,txt,cls='')=>$('#cz'+x).insertAdjacentHTML('beforeend',`<span class="float ${cls}">${txt}</span>`);
  float(l,'−'+r.dmg[w]);
@@ -1453,6 +1454,7 @@ function uncut14(){ // appelée à la fin de la coupure, au K.-O. passé d'un cl
  if(!CUT14)return
  const {pause,timer}=CUT14;CUT14=null;clearTimeout(timer);pause.then(()=>AC.resume()).catch(()=>{})
 }
+const SONS14={} // V14c : bruitages ajoutés par les fichiers de clan (jeu/clans/*.js)
 let NOISE14,REV14 // bruit blanc partagé (2 s) et réverbération (réponse impulsionnelle 1,8 s), créés au premier son
 function sfx14(kind,k=1){ // bruitages en couches : bruit filtré + oscillateurs + sous-grave + réverbération ; muet si Son coupé ou Effets réduits
  if(S.muted||S.calm)return
@@ -1500,6 +1502,7 @@ function sfx14(kind,k=1){ // bruitages en couches : bruit filtré + oscillateurs
    tone('sine',45,62,.14,0,.2,.06);tone('sine',85,28,.55,.28,.6,.005);noise('lowpass',1200,60,1,.5,.28,.5,.004);noise('bandpass',900,2400,2,.2,.45,.35,.02,45);noise('lowpass',400,120,.8,.22,.6,.35,.03)}
   if(kind==='serpent'){ // BASILIC : sifflement sinueux, frappe soudaine, claquement
    noise('highpass',5500,7000,.8,.16,0,.6,.08,9);tone('triangle',330,440,.05,.05,.5,.06,5,60);noise('highpass',2500,1200,.7,.45,.66,.06,.001);tone('sine',1400,180,.25,.66,.12,.001);tone('sine',60,38,.22,.7,.3,.005)}
+  SONS14[kind]?.({noise,tone,k}) // V14c : sons des fichiers de clan
   if(kind==='ko'){ // coup final : impact sourd + souffle + queue réverbérée
    tone('sine',95,30,.5,0,1,.01);noise('lowpass',1500,60,1,.5,0,.9,.01);noise('highpass',3000,6000,.7,.07,0,.25,.005)}
  }catch{}
@@ -1535,6 +1538,8 @@ const KOX14={ // V14b : décor propre à chaque K.-O.
  entree : style V14b complet (entrée animée 0,7 s, carte de l'attaquant qui joue, effets calés sur les vraies cartes, impact propre)
  attaque(c) : éléments de la signature d'attaque · ko(c) : décor propre au K.-O. (sinon la signature d'attaque est reprise)
  calme(x,c) : alternative facultative pour Effets réduits / mouvements réduits (sinon rien n'est animé)
+ intensite(k,o) : intensité de la signature (sinon selon le Flux misé) · perd(o) : effet sur la carte qui perd la manche
+ o = {x, k, r (résultat de resolve), on (pouvoir réellement actif), v (mise), round, gain (Flux rendu par le pouvoir)}
  L'audio reste PERSO14[id].son(k) : son intensité dépend du Flux misé. */
 const ANIM14={
  hye:{attaque:c=>`<b class="gl"></b><b class="ring"></b>${('<i style="'+skin(c)+'"></i>').repeat(3)}<b class="zap"></b>`},
@@ -1542,6 +1547,9 @@ const ANIM14={
  ...Object.fromEntries(['mir','psc','riv','fel','dal','bas'].map(s=>[s,{entree:true,attaque:INNER14[s],ko:KOX14[s]}]))
 }
 const full14=sig=>!!ANIM14[sig]?.entree
+const ab14=(r,x)=>!!r?.fx?.[x]?.some(f=>f.src==='ab'&&f.on) // pouvoir réellement appliqué par resolve() (niveau, condition, Stop Pouvoir)
+// V14c : fichiers de clan (jeu/clans/*.js, chargés avant jeu.js) — ils ajoutent leurs personnages sans modifier les autres
+if(typeof window!=='undefined')(window.BITUME_CLANS14||[]).forEach(f=>{try{f({PERSO14,ANIM14,SONS14,sfx14,skin,dual,S,$})}catch(e){console.error('clan',e)}})
 function snake14(A,B,ar){ // V14b.1 : serpent en pixels réels, tête qui suit le corps (offset-path)
  const x0=A.left-ar.left+A.width/2,y0=A.top-ar.top+A.height*.32,x1=B.left-ar.left+B.width/2,y1=B.top-ar.top+B.height*.32,amp=A.height*.16,n=3
  let d=`M${x0.toFixed(1)} ${y0.toFixed(1)}`
@@ -1553,14 +1561,17 @@ function ent14(x,c){ // V14b : courte entrée du personnage (0,7 s), sans masque
  const p=PERSO14[c.i],z=$('#cz'+x);if(!p||!full14(p.sig)||!z||calm14())return
  z.style.setProperty('--e14',.7/S.speed+'s');z.classList.add('in14',p.sig+'in14');setTimeout(()=>z.classList.remove('in14',p.sig+'in14'),700/S.speed)
 }
-const inner14=(p,c)=>ANIM14[p.sig]?.attaque?.(c)??''
-function sig14(x,c,k){ // effet signature ≤ 0,8 s
+const inner14=(p,c,o)=>ANIM14[p.sig]?.attaque?.(c,o)??''
+function sig14(x,c,k,r){ // effet signature ≤ 0,8 s
  const p=PERSO14[c.i],a=$('#clash .arena');if(!p||!a)return
+ const o={x,k,r,on:ab14(r,x),v:[S.me,S.op][x]?.pend?.v??0,round:S.round};k=o.k=ANIM14[p.sig]?.intensite?.(k,o)??k
  if(!S.calm)p.son(k)
  if(calm14()){ANIM14[p.sig]?.calme?.(x,c);return}
  const fx=document.createElement('i');fx.className=`sig14 ${p.sig}14 from${x}`;fx.style.cssText=`--k14:${k};--s14:${.8/S.speed}s;animation-duration:${.8/S.speed}s`
- fx.innerHTML=inner14(p,c)
- if(full14(p.sig)){const ar=a.getBoundingClientRect(),q=i=>$('#cz'+i+'>.card')?.getBoundingClientRect(),A=q(x),B=q(1-x) // V14b : effets calés sur les vraies cartes (PC, mobile, 9:16)
+ const full=full14(p.sig),ar=full&&a.getBoundingClientRect(),q=i=>$('#cz'+i+'>.card')?.getBoundingClientRect(),A=full&&q(x),B=full&&q(1-x) // V14b : effets calés sur les vraies cartes (PC, mobile, 9:16)
+ o.geo=A&&B?{A,B,ar}:null
+ fx.innerHTML=inner14(p,c,o)
+ if(full){
   if(A&&B&&p.sig==='bas')fx.innerHTML=snake14(A,B,ar)
   if(A&&B)[['--wx',A.left-ar.left+A.width/2],['--wy',A.top-ar.top+A.height/2],['--lx',B.left-ar.left+B.width/2],['--ly',B.top-ar.top+B.height/2],['--cw',A.width],['--ch',A.height]].forEach(([k,v])=>fx.style.setProperty(k,v+'px')),fx.style.setProperty('--dir',B.left>=A.left?1:-1)}
  if(p.sig==='ecl'){const z=$('#clash');z?.classList.add('ts'+x);setTimeout(()=>z?.classList.remove('ts'+x),700/S.speed)} // KAÏROS : le temps s'arrête autour de lui

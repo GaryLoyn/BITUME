@@ -8,7 +8,7 @@ const { charger, duelComplet } = require('./moteur.cjs')
 const REF = path.join(__dirname, 'reference', 'duels-10000.json')
 const N = Number(process.env.BITUME_DUELS || 10000)
 
-test('catalogue et constantes de la V14b.1', () => {
+test('catalogue, constantes et seize personnages animés (dix + six Volt)', () => {
   const { B } = charger()
   assert.equal(B.VERSION, '14b.1')
   assert.equal(B.CARDS.length, 57)
@@ -18,7 +18,8 @@ test('catalogue et constantes de la V14b.1', () => {
   assert.equal(B.DEFAULT_XP[0], 0, 'HYE commence à 0 XP')
   B.START_OWNED.slice(1).forEach(i => assert.equal(B.DEFAULT_XP[i], 40))
   const sigs = Object.fromEntries(Object.entries(B.PERSO14).map(([i, p]) => [B.CARDS[i].n, p.sig]))
-  assert.deepEqual(sigs, { HYE: 'hye', Rox: 'phx', 'Râjah': 'claw', 'Kaïros': 'ecl', Miro: 'mir', 'Prof. Pschitt': 'psc', Rivet: 'riv', 'Fêlure': 'fel', Dalle: 'dal', Basilic: 'bas' })
+  assert.deepEqual(sigs, { HYE: 'hye', Rox: 'phx', 'Râjah': 'claw', 'Kaïros': 'ecl', Miro: 'mir', 'Prof. Pschitt': 'psc', Rivet: 'riv', 'Fêlure': 'fel', Dalle: 'dal', Basilic: 'bas',
+    Naya: 'nay', 'Récif': 'rec', 'B-12': 'bot', Sona: 'son', Zip: 'zip', 'VYE GOLD': 'vye' }) // V14c : clan Volt (jeu/clans/volt.js)
   Object.values(B.PERSO14).forEach(p => ['in', 'atk', 'win', 'lose'].forEach(k => assert.equal(p[k].length, 2, 'réplique fr + en')))
 })
 

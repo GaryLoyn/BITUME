@@ -1,0 +1,184 @@
+/* ===== BITUME V14c — clan Volt : Naya, Récif, B-12, Sona, Zip, VYE GOLD (HYE : combat14.css, inchangé) =====
+   Même cadre que clans14b.css : attaque ≤ 0,8 s (--s14), K.-O. 2,4 s (--d14), positions mesurées (--wx/--wy attaquant, --lx/--ly défenseur, --cw/--ch carte).
+   Base commune du clan : décharges bleu cyan (.va). Chaque personnage ajoute un seul motif propre, lisible en noir et blanc. */
+.nay14,.rec14,.bot14,.son14,.zip14,.vye14{inset:0;opacity:1;animation:none;--wx:21%;--lx:79%;--wy:40%;--ly:40%;--cw:160px;--ch:200px;--dir:1;--vc:#6ff0ff}
+
+/* --- Base Volt : décharges autour de l'attaquant --- */
+.sig14>.va{left:var(--wx);top:var(--wy);width:calc(var(--cw) * .5);height:calc(var(--cw) * .14);translate:-50% -50%;background:var(--vc);
+ clip-path:polygon(0 50%,18% 10%,32% 70%,50% 0,66% 80%,82% 20%,100% 50%,82% 40%,66% 100%,50% 30%,32% 95%,18% 35%);filter:drop-shadow(0 0 4px var(--vc)) drop-shadow(0 0 10px #1f8bff);
+ opacity:0;animation:vaz var(--s14,.8s) steps(2) both}
+.sig14>.va:nth-of-type(2){rotate:70deg;translate:-20% -90%;animation-delay:calc(var(--s14,.8s) * .06)}
+.sig14>.va:nth-of-type(3){rotate:-50deg;translate:-80% -10%;animation-delay:calc(var(--s14,.8s) * .12)}
+@keyframes vaz{0%{opacity:0}10%{opacity:calc(.5 + .5 * var(--k14,1))}20%{opacity:.2}30%{opacity:1}45%,100%{opacity:0}}
+
+/* --- Entrées (0,7 s) --- */
+#clash .cz.nayin14>.card{--in:nayin}
+@keyframes nayin{0%,100%{scale:1}25%{scale:1.03 .96}45%{scale:.99 1.02}65%{scale:1.015 .985}}
+#clash .cz.recin14>.card{--in:recin}
+@keyframes recin{0%{translate:0 8px;rotate:-1.5deg}35%{translate:0 -3px;rotate:1deg}70%{translate:0 2px;rotate:-.5deg}100%{translate:0 0;rotate:0deg}}
+#clash .cz.botin14>.card{--in:botin}
+@keyframes botin{0%{filter:brightness(.4)}15%{filter:brightness(1.3)}25%{filter:brightness(.5)}40%{filter:brightness(1.3)}50%{filter:brightness(.6)}65%,100%{filter:brightness(1)}}
+#clash .cz.sonin14>.card{--in:sonin}
+@keyframes sonin{0%{filter:blur(2px) saturate(.3);translate:3px 0}20%{translate:-3px 0}40%{filter:blur(1px);translate:2px 0}60%,100%{filter:none;translate:0 0}}
+#clash .cz.zipin14>.card{--in:zipin}
+@keyframes zipin{0%{translate:calc(var(--dir,1) * -40px) 0;skew:-10deg;opacity:0}45%{translate:4px 0;skew:4deg;opacity:1}70%,100%{translate:0 0;skew:0deg}}
+#clash .cz.vyein14>.card{--in:vyein}
+@keyframes vyein{0%{translate:0 -18px;opacity:0}45%{translate:0 0;opacity:1}55%{scale:1.03 .97}70%,100%{scale:1}}
+
+/* --- La carte de l'attaquant joue aussi (comme V14b) --- */
+#clash.ak-nay0 #cz0>.card,#clash.ak-nay1 #cz1>.card{animation:aknay var(--s14,.8s) both}
+@keyframes aknay{0%,15%{scale:1}22%{scale:1.06}30%{scale:1}40%{scale:1.04}50%,100%{scale:1}}
+#clash.ak-bot0 #cz0>.card,#clash.ak-bot1 #cz1>.card{animation:akbot var(--s14,.8s) both}
+@keyframes akbot{0%{filter:none}40%{filter:sepia(.6) saturate(3) hue-rotate(-30deg)}60%{filter:none;translate:0 0}66%{translate:calc(var(--dir,1) * 10px) 0}80%,100%{translate:0 0}}
+#clash.ak-zip0 #cz0>.card,#clash.ak-zip1 #cz1>.card{animation:akzip var(--s14,.8s) both}
+@keyframes akzip{0%,100%{skew:0deg}20%{skew:-8deg}40%{skew:0deg}}
+
+/* --- NAYA · BASS DROP : 0,1 s de silence, puis trois ondes de choc depuis le casque --- */
+.nay14>.ring{left:var(--wx);top:calc(var(--wy) - var(--ch) * .22);width:calc(var(--cw) * .55);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+ border:calc(2px + 5px * var(--k14,1)) solid var(--vc);box-shadow:0 0 12px var(--vc),inset 0 0 10px #1f8bff;opacity:0;animation:nayring var(--s14,.8s) cubic-bezier(.3,0,.4,1) both}
+.nay14>.ring.r2{animation-delay:calc(var(--s14,.8s) * .07)}
+.nay14>.ring.r3{animation-delay:calc(var(--s14,.8s) * .14)}
+@keyframes nayring{0%,14%{opacity:0;scale:.2}22%{opacity:1;scale:.8}70%{left:var(--lx);top:var(--ly);opacity:.9;scale:1.8}100%{left:var(--lx);top:var(--ly);opacity:0;scale:2.6}}
+.nay14>.cup{left:var(--lx);top:var(--ly);width:calc(var(--cw) * 1.2);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff 0 12%,var(--vc) 30%,#0000 62%);opacity:0;animation:naycup var(--s14,.8s) ease-out both}
+@keyframes naycup{0%,66%{opacity:0;scale:.3}74%{opacity:calc(.5 + .5 * var(--k14,1));scale:1}100%{opacity:0;scale:1.4}}
+
+/* --- RÉCIF · TSUNAMI : la marée (hauteur selon la manche), la chaîne, la vague --- */
+.rec14>.tide{left:0;right:0;bottom:0;height:calc(var(--tide,.3) * 100%);background:linear-gradient(#5fd6ffcc,#0a3d6bee 60%,#04162ef5);border-top:3px solid #dff8ff;
+ box-shadow:0 -6px 18px #3ac8ff88;transform-origin:50% 100%;opacity:0;animation:rectide var(--s14,.8s) ease-in-out both}
+.rec14>.tide.haute{border-top-width:5px;box-shadow:0 -10px 30px #9beaff}
+@keyframes rectide{0%{opacity:0;scale:1 0}30%{opacity:.6;scale:1 1}80%{opacity:.5}100%{opacity:0;scale:1 1.05}} /* l'eau reste translucide : cartes et statistiques lisibles */
+.rec14>.chain{height:8px;transform-origin:0 50%;translate:0 -50%;background:repeating-linear-gradient(90deg,#cfd8de 0 10px,#0000 10px 13px,#8e9aa3 13px 23px,#0000 23px 26px);
+ filter:drop-shadow(0 0 3px var(--vc));opacity:0;animation:recchain var(--s14,.8s) ease-out both}
+@keyframes recchain{0%{opacity:0;scale:0 1}18%{opacity:1}45%{scale:1 1;opacity:1}60%,100%{opacity:0;scale:1 1}}
+.rec14>.wave{left:var(--wx);top:var(--ly);width:calc(var(--cw) * 1.8);height:calc(var(--ch) * .8);translate:-50% -50%;border-radius:55% 55% 10% 10%;
+ background:radial-gradient(ellipse at 50% 100%,#f2fdff 0 16%,#7fe4ff 30%,#1677c9aa 50%,#0000 66%);opacity:0;animation:recwave var(--s14,.8s) cubic-bezier(.5,0,.3,1) both}
+@keyframes recwave{0%,35%{opacity:0;scale:.4}50%{opacity:calc(.6 + .4 * var(--k14,1))}80%{left:var(--lx);opacity:1;scale:1.15}100%{left:var(--lx);opacity:0;scale:1.4}}
+.rec14>.crest{left:var(--lx);top:calc(var(--ly) - var(--ch) * .55);width:calc(var(--cw) * 2.2);height:calc(var(--ch) * .3);translate:-50% 0;border-radius:50%;
+ background:radial-gradient(ellipse at 50% 100%,#fff 0 25%,#8feaff 45%,#0000 70%);opacity:0;animation:reccrest var(--s14,.8s) ease-out both}
+@keyframes reccrest{0%,55%{opacity:0;translate:-50% 30%}75%{opacity:1;translate:-50% 0}100%{opacity:0;translate:-50% 40%}}
+
+/* --- B-12 · OVERDRIVE : jauge de surchauffe, coup de bélier métallique, ondes de choc --- */
+.bot14>.gauge{left:calc(var(--wx) - var(--cw) * .62);top:calc(var(--wy) - var(--ch) * .35);width:10px;height:calc(var(--ch) * .7);border:2px solid #d9e6ee;border-radius:5px;background:#0b1620;opacity:0;animation:botg var(--s14,.8s) both}
+.bot14>.gauge>i{position:absolute;left:1px;right:1px;bottom:1px;height:0;border-radius:3px;background:linear-gradient(#ff3b2f,#ffb02e 50%,var(--vc));animation:botgf var(--s14,.8s) ease-in both}
+@keyframes botg{0%{opacity:0}10%,60%{opacity:1}75%,100%{opacity:0}}
+@keyframes botgf{0%{height:0}55%{height:calc(100% - 2px)}100%{height:calc(100% - 2px)}}
+.bot14>.ram{left:var(--wx);top:var(--wy);width:calc(var(--cw) * .5);height:calc(var(--cw) * .34);translate:-50% -50%;border-radius:10px;
+ background:linear-gradient(160deg,#eef4f7,#8a99a3 45%,#3c4850);box-shadow:0 0 0 3px #1b252c,0 0 16px var(--vc);opacity:0;animation:botram var(--s14,.8s) cubic-bezier(.7,0,.9,.6) both}
+@keyframes botram{0%,40%{opacity:0;scale:.6}48%{opacity:1;scale:1}72%{left:var(--lx);top:var(--ly);scale:1.1}100%{left:var(--lx);top:var(--ly);opacity:0;scale:1.2}}
+.bot14>.shock{left:var(--lx);top:var(--ly);width:calc(var(--cw) * .9);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:4px solid #e6eef2;opacity:0;animation:botsh var(--s14,.8s) ease-out both}
+.bot14>.shock.s2{border-color:var(--vc);animation-delay:calc(var(--s14,.8s) * .06)}
+@keyframes botsh{0%,70%{opacity:0;scale:.3}76%{opacity:1}100%{opacity:0;scale:1.9}}
+
+/* --- SONA · ONDE PIRATE : cadran qui cherche la station, onde radio, parasites ; ON AIR si son pouvoir est actif --- */
+.son14>.dial{left:var(--wx);top:calc(var(--wy) - var(--ch) * .62);width:calc(var(--cw) * .7);height:calc(var(--cw) * .35);translate:-50% 0;border-radius:999px 999px 0 0;
+ border:3px solid var(--vc);border-bottom:0;background:repeating-conic-gradient(from -90deg at 50% 100%,#6ff0ff55 0 2deg,#0000 2deg 12deg);opacity:0;animation:sondial var(--s14,.8s) both}
+.son14>.dial>i{position:absolute;left:50%;bottom:0;width:3px;height:92%;background:#ff5b4a;transform-origin:50% 100%;animation:sonneedle var(--s14,.8s) cubic-bezier(.4,1.6,.5,1) both}
+@keyframes sondial{0%{opacity:0}10%,70%{opacity:1}100%{opacity:0}}
+@keyframes sonneedle{0%{rotate:-70deg}20%{rotate:40deg}32%{rotate:-25deg}45%,100%{rotate:12deg}}
+.son14>.onde{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--vc);stroke-width:calc(2px + 4px * var(--k14,1));stroke-linecap:round;
+ filter:drop-shadow(0 0 4px var(--vc)) drop-shadow(0 0 12px #1f8bff);stroke-dasharray:1;stroke-dashoffset:1;opacity:calc(.35 + .65 * var(--k14,1));animation:sonwave var(--s14,.8s) ease-in-out both}
+@keyframes sonwave{0%,30%{stroke-dashoffset:1}72%{stroke-dashoffset:0}90%{stroke-dashoffset:0;opacity:calc(.35 + .65 * var(--k14,1))}100%{stroke-dashoffset:0;opacity:0}}
+.son14>.static{left:var(--lx);top:var(--ly);width:var(--cw);height:var(--ch);translate:-50% -50%;border-radius:12px;
+ background:repeating-linear-gradient(0deg,#fff6 0 2px,#0000 2px 5px);mix-blend-mode:screen;opacity:0;animation:sonst var(--s14,.8s) steps(6) both}
+@keyframes sonst{0%,68%{opacity:0;translate:-50% -50%}72%{opacity:calc(.4 + .6 * var(--k14,1));translate:-47% -50%}80%{translate:-53% -49%}88%{opacity:.5;translate:-50% -51%}100%{opacity:0}}
+.son14>.onair{left:var(--wx);top:calc(var(--wy) + var(--ch) * .42);translate:-50% 0;padding:2px 10px;border:2px solid #ff5b4a;border-radius:4px;color:#fff;background:#b3130b;
+ font:16px/1.2 Bangers,sans-serif;letter-spacing:.08em;box-shadow:0 0 14px #ff5b4a;opacity:0;animation:sonair var(--s14,.8s) steps(1) both}
+@keyframes sonair{0%,20%{opacity:0}22%,40%{opacity:1}42%{opacity:.3}46%,92%{opacity:1}100%{opacity:0}}
+
+/* --- ZIP · DERNIÈRE LIVRAISON : itinéraire tracé, colis qui le suit, tampon ; EXPRESS + chrono si son pouvoir est actif --- */
+.zip14>.route{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#ffd21f;stroke-width:4;stroke-linejoin:round;
+ stroke-dasharray:.02 .015;stroke-dashoffset:0;filter:drop-shadow(0 0 4px #ffb800);opacity:0;animation:ziproute var(--s14,.8s) linear both}
+@keyframes ziproute{0%{opacity:0;clip-path:inset(0 100% 0 0)}10%{opacity:1}60%{opacity:1}100%{opacity:0}}
+.zip14>.box{left:0;top:0;width:calc(var(--cw) * .2);aspect-ratio:1;translate:-50% -50%;offset-rotate:0deg;border-radius:3px;
+ background:linear-gradient(135deg,#e9b25a,#b37a2a);box-shadow:inset 0 0 0 2px #6b4614,0 0 10px #ffd21f;offset-distance:0%;opacity:0;animation:zipbox var(--s14,.8s) cubic-bezier(.5,0,.5,1) both}
+@keyframes zipbox{0%,8%{opacity:0;offset-distance:0%}14%{opacity:1}70%{offset-distance:100%;opacity:1}78%,100%{offset-distance:100%;opacity:0}}
+.zip14>.stamp{left:var(--lx);top:var(--ly);translate:-50% -50%;rotate:-14deg;padding:4px 12px;border:4px solid #ffd21f;border-radius:6px;color:#ffd21f;
+ font:clamp(20px,3.4vw,34px)/1 Bangers,sans-serif;letter-spacing:.06em;text-shadow:0 0 8px #000;background:#0008;opacity:0;animation:zipst var(--s14,.8s) cubic-bezier(.2,1.6,.4,1) both}
+.zip14>.stamp.express{border-color:#ff5b2e;color:#fff;background:#d43b12cc}
+@keyframes zipst{0%,70%{opacity:0;scale:2.2}78%{opacity:1;scale:1}96%{opacity:1}100%{opacity:0}}
+.zip14>.chrono{left:var(--wx);top:calc(var(--wy) + var(--ch) * .42);translate:-50% 0;padding:1px 8px;border-radius:4px;background:#000c;color:#ffd21f;font:18px/1.2 ui-monospace,monospace;opacity:0;animation:sonair var(--s14,.8s) steps(1) both}
+
+/* --- VYE GOLD · ÉCHEC ET VOLT : échiquier, pièces (une par niveau), saut du cavalier en L, « ÉCHEC » --- */
+.vye14>.board{left:-10%;right:-10%;bottom:-6%;height:55%;transform-origin:50% 100%;transform:perspective(500px) rotateX(58deg);
+ background:repeating-conic-gradient(#d8b04a 0 25%,#1a1406 0 50%) 0 0/12.5% 25%;box-shadow:0 0 30px #d8b04a88;opacity:0;animation:vyeboard var(--s14,.8s) ease-out both}
+@keyframes vyeboard{0%{opacity:0;scale:1 .2}25%{opacity:.55;scale:1 1}80%{opacity:.5}100%{opacity:0}}
+.vye14>.pieces{left:var(--wx);top:calc(var(--wy) + var(--ch) * .38);translate:-50% 0;display:flex;gap:2px;font:calc(var(--cw) * .17)/1 serif;color:#ffd75e;text-shadow:0 0 6px #000,0 0 12px #d8b04a;opacity:0;animation:vyepc var(--s14,.8s) both}
+.vye14>.pieces>i{font-style:normal;animation:vyepi var(--s14,.8s) cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--s14,.8s) * .05 * var(--i))}
+@keyframes vyepc{0%{opacity:0}10%,85%{opacity:1}100%{opacity:0}}
+@keyframes vyepi{0%{translate:0 -20px;opacity:0}30%,100%{translate:0 0;opacity:1}}
+.vye14>.knight{left:0;top:0;translate:-50% -50%;offset-rotate:0deg;font:calc(var(--cw) * .5)/1 serif;color:#ffd75e;text-shadow:0 0 10px #000,0 0 18px var(--vc);
+ offset-distance:0%;opacity:0;animation:vyekn var(--s14,.8s) cubic-bezier(.6,0,.3,1) both}
+@keyframes vyekn{0%,12%{opacity:0;offset-distance:0%;scale:.6}20%{opacity:1;scale:1}44%{offset-distance:50%;scale:1.25}70%{offset-distance:100%;scale:1}84%{opacity:1}100%{offset-distance:100%;opacity:0}}
+.vye14>.check{left:var(--lx);top:calc(var(--ly) - var(--ch) * .58);translate:-50% 0;color:#ffd75e;font:clamp(24px,4vw,40px)/1 Bangers,sans-serif;letter-spacing:.1em;
+ -webkit-text-stroke:2px #000;paint-order:stroke fill;text-shadow:0 0 14px #d8b04a;opacity:0;animation:zipst var(--s14,.8s) cubic-bezier(.2,1.6,.4,1) both}
+
+/* --- Pouvoirs qui agissent quand la manche est perdue (posés sur la carte) --- */
+#clash .cz>.vtag14{position:absolute;inset:0;z-index:6;pointer-events:none;display:grid;place-items:center}
+.vtag14>.vgain{position:absolute;left:50%;bottom:18%;translate:-50% 0;padding:2px 10px;border-radius:999px;background:#062a3acc;color:var(--vc,#6ff0ff);border:2px solid #6ff0ff;
+ font:18px/1.2 Bangers,sans-serif;letter-spacing:.05em;box-shadow:0 0 12px #6ff0ff;animation:vgain 1.3s ease-out both}
+@keyframes vgain{0%{opacity:0;translate:-50% 20px}20%{opacity:1;translate:-50% 0}75%{opacity:1;translate:-50% -30px}100%{opacity:0;translate:-50% -46px}}
+.vtag14>.sac{position:absolute;left:50%;top:30%;font:44px/1 serif;color:#ffd75e;text-shadow:0 0 8px #000;animation:vsac 1.1s cubic-bezier(.5,0,.8,.4) both}
+@keyframes vsac{0%{opacity:0;translate:-50% -20px;rotate:0deg}20%{opacity:1;translate:-50% 0}100%{opacity:0;translate:-30% 60px;rotate:80deg}}
+.vtag14>.plates{position:absolute;inset:6% 10%;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.vtag14>.plates>i{border-radius:6px;background:linear-gradient(160deg,#eef4f7cc,#8a99a3cc 45%,#3c4850cc);box-shadow:0 0 0 2px #1b252c,0 0 12px #6ff0ff;animation:vplate 1s cubic-bezier(.2,1.4,.4,1) both}
+.vtag14>.plates>i:nth-child(2){animation-delay:.06s}
+.vtag14>.plates>i:nth-child(3){animation-delay:.12s}
+@keyframes vplate{0%{opacity:0;translate:0 -40px}25%{opacity:1;translate:0 0}75%{opacity:1}100%{opacity:0}}
+
+/* --- Effets réduits : une étiquette fixe, sans mouvement --- */
+.vcalm14{position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:6;pointer-events:none;padding:4px 12px;border:2px solid #6ff0ff;border-radius:6px;background:#04121bd9;color:#6ff0ff;font:20px/1.2 Bangers,sans-serif;letter-spacing:.06em}
+
+/* ================= K.-O. (2,4 s, passable) ================= */
+.nayk14,.reck14,.botk14,.sonk14,.zipk14,.vyek14{background:radial-gradient(ellipse at 50% 60%,#0b3550cc,#000e)}
+.nayk14>.por14,.reck14>.por14,.botk14>.por14,.sonk14>.por14,.zipk14>.por14,.vyek14>.por14{animation:por14 var(--d14,2.4s) ease-out both}
+/* Naya : vu-mètre qui monte au rouge, puis tout s'éteint d'un coup */
+.nayk14>.vu{position:absolute;z-index:1;left:50%;bottom:8%;translate:-50% 0;width:min(80vw,620px);height:40%;display:flex;align-items:flex-end;gap:2%}
+.nayk14>.vu>i{flex:1;height:10%;background:linear-gradient(0deg,#33e6ff 0 55%,#ffe14a 55% 80%,#ff3b2f 80%);background-size:100% var(--vh,100%);border-radius:3px 3px 0 0;animation:nayvu var(--d14,2.4s) ease-out both}
+.nayk14>.vu>i:nth-child(odd){animation-delay:calc(var(--d14,2.4s) * .03)}
+.nayk14>.vu>i:nth-child(3n){animation-delay:calc(var(--d14,2.4s) * .06)}
+@keyframes nayvu{0%{height:5%}20%{height:35%}35%{height:55%}50%,72%{height:75%}74%,100%{height:0}}
+.nayk14>.cut{position:absolute;z-index:1;inset:0;background:#000;opacity:0;animation:naycut var(--d14,2.4s) steps(1) both}
+@keyframes naycut{0%,72%{opacity:0}73%,80%{opacity:.85}81%,100%{opacity:0}}
+/* Récif : la Seine déborde, l'aileron traverse, la chaîne coule */
+.reck14>.flood{position:absolute;z-index:1;left:0;right:0;bottom:0;height:0;background:linear-gradient(#5fd6ffaa,#062a4cee 40%,#020d1af5);border-top:4px solid #dff8ff;animation:recfl var(--d14,2.4s) ease-in-out both}
+@keyframes recfl{0%,10%{height:0}60%,100%{height:70%}}
+.reck14>.fin{position:absolute;z-index:1;bottom:58%;left:-15%;width:min(14vw,110px);aspect-ratio:1;background:linear-gradient(160deg,#c9d6df,#5b6b78);clip-path:polygon(0 100%,62% 0,100% 100%);animation:recfin var(--d14,2.4s) linear both}
+@keyframes recfin{0%,40%{left:-15%;opacity:0}45%{opacity:1}90%{left:110%;opacity:1}100%{left:115%;opacity:0}}
+.reck14>.chainko{position:absolute;z-index:1;left:62%;top:-10%;width:10px;height:45%;background:repeating-linear-gradient(0deg,#cfd8de 0 10px,#0000 10px 13px,#8e9aa3 13px 23px,#0000 23px 26px);animation:recck var(--d14,2.4s) ease-in both}
+@keyframes recck{0%,55%{translate:0 0;opacity:1}100%{translate:0 140%;opacity:.2}}
+/* B-12 : tunnel éteint, son faisceau balaie, ses ailes s'allument et rallument les lampes une à une */
+.botk14>.tunnel{position:absolute;z-index:1;inset:0;background:radial-gradient(ellipse 60% 70% at 50% 55%,#0000 0 30%,#000 70%);animation:botun var(--d14,2.4s) both}
+@keyframes botun{0%{opacity:0}15%,100%{opacity:1}}
+.botk14>.beam{position:absolute;z-index:1;left:50%;top:55%;width:120vmax;height:30vmax;translate:0 -50%;transform-origin:0 50%;
+ background:conic-gradient(from 80deg at 0 50%,#0000 0deg,#c6fbff55 8deg,#0000 20deg);animation:bobeam var(--d14,2.4s) ease-in-out both}
+@keyframes bobeam{0%{rotate:-200deg;opacity:0}15%{opacity:1}50%{rotate:-150deg}100%{rotate:-120deg;opacity:.4}}
+.botk14>.lamp{position:absolute;z-index:1;top:8%;width:min(5vw,40px);aspect-ratio:1;border-radius:50%;background:#1b2730;box-shadow:none;animation:bolamp var(--d14,2.4s) steps(1) both}
+@keyframes bolamp{0%{background:#1b2730;box-shadow:none}1%,100%{background:#fff3c2;box-shadow:0 0 20px 8px #ffe48a,0 0 60px 20px #ffd04a66}}
+.botk14>.wings{position:absolute;z-index:0;left:50%;top:50%;width:min(80vw,700px);height:min(40vh,320px);translate:-50% -50%;
+ background:radial-gradient(ellipse at 18% 50%,#6ff0ff 0 6%,#0000 40%),radial-gradient(ellipse at 82% 50%,#6ff0ff 0 6%,#0000 40%);filter:blur(4px);opacity:0;animation:bowing var(--d14,2.4s) ease-out both}
+@keyframes bowing{0%,45%{opacity:0;scale:.6 1}65%,100%{opacity:.9;scale:1}}
+/* Sona : les antennes des toits s'allument en chaîne, ON AIR */
+.sonk14>.ant{position:absolute;z-index:1;bottom:0;width:4px;height:var(--h,40%);background:#9fb4c2}
+.sonk14>.ant::after{content:'';position:absolute;left:50%;top:-8px;width:12px;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:#401010;animation:inherit;animation-name:sonant}
+.sonk14>.ant{animation:sonantb var(--d14,2.4s) steps(1) both}
+@keyframes sonantb{0%{box-shadow:none}1%,100%{box-shadow:0 0 18px 2px #ff5b4a}}
+@keyframes sonant{0%{background:#401010}1%,100%{background:#ff5b4a;box-shadow:0 0 16px 6px #ff5b4a}}
+.sonk14>.onair{position:absolute;z-index:1;left:50%;top:10%;translate:-50% 0;padding:4px 18px;border:3px solid #ff5b4a;border-radius:6px;background:#b3130b;color:#fff;
+ font:clamp(26px,5vw,48px)/1.1 Bangers,sans-serif;letter-spacing:.1em;box-shadow:0 0 30px #ff5b4a;animation:sonko var(--d14,2.4s) steps(1) both}
+@keyframes sonko{0%,55%{opacity:0}56%,60%{opacity:1}62%{opacity:.2}64%,100%{opacity:1}}
+/* Zip : plan de Paris vu du dessus, son trajet s'illumine, « Livré en 9:58 » */
+.zipk14>.map{position:absolute;z-index:1;inset:0;background:linear-gradient(#0000 96%,#ffffff1a 0) 0 0/100% 8vh,linear-gradient(90deg,#0000 96%,#ffffff1a 0) 0 0/8vh 100%,#05101ae6;animation:botun var(--d14,2.4s) both}
+.zipk14>.trace{position:absolute;z-index:1;inset:8%;width:84%;height:84%;fill:none;stroke:#ffd21f;stroke-width:1.4;stroke-linejoin:round;filter:drop-shadow(0 0 3px #ffb800);
+ stroke-dasharray:1;stroke-dashoffset:1;animation:ziptr var(--d14,2.4s) ease-in-out both}
+@keyframes ziptr{0%,15%{stroke-dashoffset:1}70%,100%{stroke-dashoffset:0}}
+.zipk14>.time{position:absolute;z-index:2;right:6%;top:8%;padding:4px 12px;border:3px solid #ffd21f;border-radius:6px;color:#ffd21f;background:#000c;font:clamp(20px,4vw,36px)/1.1 Bangers,sans-serif;rotate:-8deg;animation:zipt var(--d14,2.4s) cubic-bezier(.2,1.6,.4,1) both}
+@keyframes zipt{0%,70%{opacity:0;scale:2}78%,100%{opacity:1;scale:1}}
+/* VYE GOLD : échiquier en plan large, les pièces adverses tombent en domino */
+.vyek14>.board{position:absolute;z-index:1;left:-20%;right:-20%;bottom:-5%;height:60%;transform-origin:50% 100%;transform:perspective(600px) rotateX(60deg);
+ background:repeating-conic-gradient(#d8b04a 0 25%,#1a1406 0 50%) 0 0/12.5% 25%;box-shadow:0 0 40px #d8b04a88;animation:botun var(--d14,2.4s) both}
+.vyek14>.p{position:absolute;z-index:1;bottom:22%;font:min(10vh,70px)/1 serif;color:#1a1406;text-shadow:0 0 2px #d8b04a,0 0 12px #000;transform-origin:50% 100%;animation:vyep var(--d14,2.4s) cubic-bezier(.5,0,.8,.4) both}
+@keyframes vyep{0%{rotate:0deg;opacity:1}12%{rotate:0deg}30%,100%{rotate:88deg;opacity:.7}}
+
+/* Effets réduits / mouvement réduit */
+.calm13 .vtag14{display:none}
+@media (prefers-reduced-motion:reduce){.vtag14{display:none}}

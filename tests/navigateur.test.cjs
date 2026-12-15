@@ -3,39 +3,12 @@
 // Le jeu est servi localement en mode invité ; jeu.js reçoit en mémoire seulement une ligne de test (rien n'est modifié sur le disque).
 'use strict'
 const test = require('node:test'), assert = require('node:assert/strict')
-const http = require('http'), fs = require('fs'), path = require('path')
+const path = require('path')
 
 let playwright
 try { playwright = require('playwright') } catch { try { playwright = require(path.join(process.env.PLAYWRIGHT_DIR || '', 'playwright')) } catch {} }
 
-const ROOT = path.join(__dirname, '..')
-const HOOK = "S.ov={type:'menu'};render();"
-// Scènes de test : même principe que le mode Réalisateur (vraie manche du Labo, finish() n'écrit rien), réservé aux tests
-const SCENES = `
-function scene14T({atk,def,hp=12,volts=12,myV=0,opV=0,koOnly=false}){
- clearTimeout(S.clashTimer);stopTimer();log11=[];before11={q:quests().map(q=>q[1]),pts:v10().pts,frag:m8().frag,xp:progress().xp};match='lab';finalBlow=-1;run=null;S.mode=null;labHand=[atk];labMirror=false;page='lab'
- S.me=newPlayer([atk],9);S.op=newPlayer([def],9);S.op.hand.forEach(c=>c.cpu=true);S.opName='Test'
- S.me.volts=S.op.volts=volts;S.me.hp=S.op.hp=hp
- const bet=(p,v)=>({c:p.hand[0],v:Math.max(0,Math.min(v,p.volts)),rage:false})
- S.me.pend=bet(S.me,myV);S.op.pend=bet(S.op,opV);S.round=4;S.first='me';S.opFirst=false;S.ov=null;S.msg=null;S.sel=null
- if(koOnly)S.op.hp=0
-}
-window.__T={S,CARDS,PERSO14,
- manche:async o=>{scene14T(o);render();await clash();clearTimeout(S.clashTimer);await wait(300);S.phase='done';endRound();while(S.phase!=='end'||!S.ov)await wait(100)},
- ko:async o=>{scene14T({...o,koOnly:true});render();await finish()}};`
-
-function serveur() {
-  const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.webp': 'image/webp', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf' }
-  const srv = http.createServer((req, res) => {
-    const url = decodeURIComponent(req.url.split('?')[0]).replace(/\/$/, '/index.html')
-    const file = path.join(ROOT, url)
-    if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.writeHead(404); return res.end() }
-    let body = fs.readFileSync(file)
-    if (url === '/jeu/jeu.js') { const s = body.toString('utf8'), at = s.lastIndexOf(HOOK); body = s.slice(0, at + HOOK.length) + SCENES + s.slice(at + HOOK.length) }
-    res.writeHead(200, { 'content-type': types[path.extname(file)] || 'application/octet-stream', 'cache-control': 'no-store' }); res.end(body)
-  })
-  return new Promise(r => srv.listen(0, '127.0.0.1', () => r(srv)))
-}
+const { serveur } = require('./serveur.cjs')
 
 // Instrumentation audio posée avant le jeu : moteur audio, volume maître (gain relié à la sortie), suspensions/reprises
 const AUDIO = () => {
@@ -47,9 +20,11 @@ const AUDIO = () => {
   GainNode.prototype.connect = function (d, ...a) { if (d instanceof AudioDestinationNode) { __A.master = this; __A.ac = this.context } return c.call(this, d, ...a) }
 }
 
-const DIX = { HYE: 0, Rox: 4, 'Râjah': 5, 'Kaïros': 50, Miro: 9, 'Prof. Pschitt': 41, Rivet: 16, 'Fêlure': 44, Dalle: 24, Basilic: 30 }
-const SIG = { HYE: 'hye', Rox: 'phx', 'Râjah': 'claw', 'Kaïros': 'ecl', Miro: 'mir', 'Prof. Pschitt': 'psc', Rivet: 'riv', 'Fêlure': 'fel', Dalle: 'dal', Basilic: 'bas' }
-const NEUTRE = 1 // Naya : sans signature, adversaire neutre
+const DIX = { HYE: 0, Rox: 4, 'Râjah': 5, 'Kaïros': 50, Miro: 9, 'Prof. Pschitt': 41, Rivet: 16, 'Fêlure': 44, Dalle: 24, Basilic: 30,
+  Naya: 1, 'Récif': 2, 'B-12': 3, Sona: 34, Zip: 35, 'VYE GOLD': 32 } // V14c : les six Volt
+const SIG = { HYE: 'hye', Rox: 'phx', 'Râjah': 'claw', 'Kaïros': 'ecl', Miro: 'mir', 'Prof. Pschitt': 'psc', Rivet: 'riv', 'Fêlure': 'fel', Dalle: 'dal', Basilic: 'bas',
+  Naya: 'nay', 'Récif': 'rec', 'B-12': 'bot', Sona: 'son', Zip: 'zip', 'VYE GOLD': 'vye' }
+const NEUTRE = 8 // carte sans signature : adversaire neutre
 
 let srv, browser, base
 test.before(async () => {
@@ -159,4 +134,37 @@ test('PC 16:9 : manche Basilic contre Miro sans erreur', { skip: skip() }, async
   await p.evaluate(() => window.__T.manche({ atk: 30, def: 9, myV: 12 }))
   assert.deepEqual(erreurs, [])
   await ctx.close()
+})
+
+// V14c — les effets de pouvoir suivent exactement le moteur (pouvoir réellement appliqué par resolve)
+async function manche(p, o) { // renvoie les classes vues pendant la manche
+  return p.evaluate(async o => {
+    const vu = new Set(), txt = new Set()
+    const ob = new MutationObserver(() => document.querySelectorAll('#clash .sig14 *, #clash .vtag14 *').forEach(e => { vu.add(e.getAttribute('class') || ''); if (e.children.length === 0 && e.textContent.trim()) txt.add(e.textContent.trim()) }))
+    ob.observe(document.body, { subtree: true, childList: true })
+    window.__T.S.speed = 3; await window.__T.manche(o); ob.disconnect()
+    return { cls: [...vu].join(' '), txt: [...txt].join(' | ') }
+  }, o)
+}
+test('Volt : Sona pleine puissance et ON AIR seulement si mise ≤ 2 ; Zip EXPRESS seulement si mise ≥ 4', { skip: skip() }, async () => {
+  const { p, erreurs, ctx } = await page()
+  const s2 = await manche(p, { atk: 34, def: NEUTRE, myV: 2 }), s3 = await manche(p, { atk: 34, def: NEUTRE, myV: 12 })
+  assert.match(s2.cls, /onair/); assert.doesNotMatch(s3.cls, /onair/)
+  const z4 = await manche(p, { atk: 35, def: NEUTRE, myV: 4 }), z3 = await manche(p, { atk: 35, def: NEUTRE, myV: 3, opV: 0 })
+  assert.match(z4.txt, /EXPRESS/); assert.doesNotMatch(z3.txt, /EXPRESS/); assert.match(z3.txt, /LIVRÉ/)
+  const stop = await manche(p, { atk: 34, def: 30, myV: 2 }) // Basilic : Stop Pouvoir → pas de ON AIR
+  assert.doesNotMatch(stop.cls, /onair/)
+  assert.deepEqual(erreurs, []); await ctx.close()
+})
+test('Volt : Naya et VYE GOLD montrent le Flux rendu en perdant ; B-12 montre son blindage ; Récif marée haute en manche 4', { skip: skip() }, async () => {
+  const { p, erreurs, ctx } = await page()
+  const n = await manche(p, { atk: 1, def: 50, myV: 0, opV: 12 }) // Naya perd contre Kaïros
+  assert.match(n.txt, /\+2 Flux/)
+  const v = await manche(p, { atk: 32, def: 50, myV: 0, opV: 12 })
+  assert.match(v.txt, /\+3 Flux/); assert.match(v.cls, /sac/)
+  const b = await manche(p, { atk: 3, def: 50, myV: 0, opV: 12 })
+  assert.match(b.cls, /plates/)
+  const r = await manche(p, { atk: 2, def: NEUTRE, myV: 12 }) // les scènes de test se jouent en manche 4
+  assert.match(r.cls, /tide haute/); assert.match(r.cls, /crest/)
+  assert.deepEqual(erreurs, []); await ctx.close()
 })

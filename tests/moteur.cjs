@@ -44,6 +44,9 @@ function charger({ store = {}, seed = 15 } = {}) {
   ctx.window = ctx; ctx.globalThis = ctx; ctx.self = ctx
   vm.createContext(ctx)
   vm.runInContext('Math.random=globalThis.__rnd', Object.assign(ctx, { __rnd: rng(seed) }))
+  // Fichiers de clan (jeu/clans/*.js) chargés avant jeu.js, comme dans la page : les 10 000 duels prouvent qu'ils ne changent pas les règles
+  const CLANS = path.join(path.dirname(JEU), 'clans')
+  if (fs.existsSync(CLANS)) for (const f of fs.readdirSync(CLANS).filter(f => f.endsWith('.js')).sort()) vm.runInContext(fs.readFileSync(path.join(CLANS, f), 'utf8'), ctx, { filename: 'clans/' + f })
   let src = fs.readFileSync(JEU, 'utf8')
   const at = src.lastIndexOf(HOOK)
   if (at < 0) throw Error("Point d'accroche introuvable dans jeu.js : " + HOOK)
