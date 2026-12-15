@@ -63,6 +63,23 @@ test('duel réel : pièces, victoires et XP écrites dans la sauvegarde', async 
   joues.forEach(id => assert.equal(apres.v11.stats[id].games, 1, 'statistique de partie pour ' + id))
 })
 
+test('progression continue : les cartes évoluent jusqu\'à la limite de 25★, puis le jeu refuse le duel sans rien perdre', async () => {
+  const { B } = charger({ seed: 3 })
+  let joues = 0
+  for (; joues < 300; joues++) {
+    const avant = structuredClone(B.save)
+    if (!B.legal11(B.save.deck)) break
+    const r = await duelComplet(B)
+    assert.equal(B.save.money - avant.money, r.earned, 'pièces au duel ' + joues)
+    for (const [id, xp] of Object.entries(avant.xp)) assert.ok(B.save.xp[id] >= xp, "l'XP ne baisse jamais")
+  }
+  assert.ok(joues > 5 && joues < 300, `refus attendu après quelques duels (joués : ${joues})`)
+  assert.ok(B.deckStars() > B.MAX_STARS, 'refus dû au dépassement de 25★')
+  const figee = JSON.stringify(B.save) // texte : les objets du moteur viennent d'un autre contexte (vm)
+  await assert.rejects(duelComplet(B), /Duel refusé/)
+  assert.equal(JSON.stringify(B.save), figee, 'un duel refusé ne modifie pas la sauvegarde')
+})
+
 test(`${N} duels réels (graine 15) : PV, Flux, dégâts et résultats identiques à la référence`, { timeout: 600000 }, async () => {
   const { B } = charger({ seed: 15 })
   const h = crypto.createHash('sha256'), tot = { win: 0, draw: 0, lose: 0, ko: 0, earned: 0, hp: 0 }
