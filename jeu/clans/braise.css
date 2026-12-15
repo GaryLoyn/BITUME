@@ -1,0 +1,106 @@
+/* ===== BITUME V14c Lot 2 — clan Braise : Big-O, Flare, Mèche, Basalte (Rox, Râjah, Kaïros : inchangés) =====
+   Même cadre que volt.css (dont il réutilise .vtag14 et .vcalm14) : attaque ≤ 0,8 s (--s14), K.-O. 2,4 s (--d14),
+   positions mesurées (--wx/--wy attaquant, --lx/--ly défenseur, --cw/--ch carte). Déplacements par translate (composités).
+   À éviter : phénix/ailes (Rox), griffes (Râjah), soleil/éclipse (Kaïros), fissure grise (Dalle). */
+.big14,.flr14,.mec14,.bsl14{inset:0;opacity:1;animation:none;--wx:21%;--lx:79%;--wy:40%;--ly:40%;--cw:160px;--ch:200px;--dir:1;--bc:#ff8a1e}
+
+/* --- Base Braise : braises qui montent autour de l'attaquant --- */
+.sig14>.be{left:var(--wx);top:calc(var(--wy) + var(--ch) * .3);width:6px;aspect-ratio:1;border-radius:50%;background:#ffd27a;box-shadow:0 0 6px 2px var(--bc);opacity:0;animation:be var(--s14,.8s) ease-out both}
+.sig14>.be:nth-of-type(2){margin-left:calc(var(--cw) * -.3);animation-delay:calc(var(--s14,.8s) * .08)}
+.sig14>.be:nth-of-type(3){margin-left:calc(var(--cw) * .28);animation-delay:calc(var(--s14,.8s) * .15)}
+.sig14>.be:nth-of-type(4){margin-left:calc(var(--cw) * .1);animation-delay:calc(var(--s14,.8s) * .22)}
+@keyframes be{0%{opacity:0;translate:0 0}15%{opacity:1}100%{opacity:0;translate:calc(var(--dir) * 10px) calc(var(--ch) * -.6)}}
+
+/* --- Entrées (0,7 s) --- */
+#clash .cz.bigin14>.card{--in:bigin}
+@keyframes bigin{0%,100%{rotate:0deg;scale:1}20%{rotate:-2deg;scale:1.02}40%{rotate:2deg}60%{rotate:-1deg}80%{rotate:0deg}}
+#clash .cz.flrin14>.card{--in:flrin}
+@keyframes flrin{0%{filter:brightness(.3)}30%{filter:brightness(1.8) saturate(1.4)}60%,100%{filter:none}}
+#clash .cz.mecin14>.card{--in:mecin}
+@keyframes mecin{0%{filter:none}15%{filter:brightness(2.2) contrast(1.2)}25%{filter:none}38%{filter:brightness(1.8)}50%,100%{filter:none}}
+#clash .cz.bslin14>.card{--in:bslin}
+@keyframes bslin{0%{translate:0 -20px}40%{translate:0 0}48%{translate:0 4px;scale:1.03 .97}62%,100%{translate:0 0;scale:1}}
+#clash.ak-big0 #cz0>.card,#clash.ak-big1 #cz1>.card{animation:akbig var(--s14,.8s) both}
+@keyframes akbig{0%,30%{translate:0 0}45%{translate:0 -12px;rotate:calc(var(--dir) * 3deg)}60%,100%{translate:0 0;rotate:0deg}}
+
+/* --- BIG-O · MAGMA : uppercut doré puis trois « HA ! » brûlants --- */
+.big14>.fist{left:var(--wx);top:var(--wy);width:calc(var(--cw) * .42);aspect-ratio:1.2;translate:-50% -50%;border-radius:40% 40% 30% 30%;
+ background:linear-gradient(150deg,#fff3b0,#e8b22a 40%,#8a5a06);box-shadow:inset 0 -6px 0 #5c3a02,0 0 18px #ffb020;opacity:0;animation:bigfist var(--s14,.8s) cubic-bezier(.6,0,.4,1) both}
+@keyframes bigfist{0%,20%{opacity:0;translate:-50% -10%;scale:.6}32%{opacity:1;scale:1}55%{translate:calc(-50% + var(--lx) - var(--wx)) calc(-50% + var(--ly) - var(--wy) - var(--ch) * .15);scale:1.15}75%{opacity:1}100%{translate:calc(-50% + var(--lx) - var(--wx)) calc(-50% + var(--ly) - var(--wy) - var(--ch) * .3);opacity:0}}
+.big14>.ha{left:var(--wx);top:calc(var(--wy) - var(--ch) * .2);translate:-50% -50%;color:#ffe08a;font:calc(var(--cw) * .24)/1 Bangers,sans-serif;-webkit-text-stroke:2px #5a1a00;paint-order:stroke fill;
+ text-shadow:0 0 10px var(--bc),0 0 22px #ff3d00;opacity:0;animation:bigha var(--s14,.8s) cubic-bezier(.3,0,.4,1) both;animation-delay:calc(var(--s14,.8s) * (.38 + var(--i) * .1))}
+@keyframes bigha{0%{opacity:0;scale:.5;translate:-50% -50%}20%{opacity:1;scale:1.2}100%{opacity:0;scale:.9;translate:calc(-50% + var(--lx) - var(--wx)) calc(-50% + var(--ly) - var(--wy) + var(--ch) * (.2 - var(--i) * .2))}}
+.vtag14>.bell{position:absolute;left:50%;top:6%;width:42%;aspect-ratio:1;translate:-50% 0;border-radius:50% 50% 12% 12%;background:radial-gradient(circle at 50% 30%,#fff4c2,#e8b22a 55%,#8a5a06);
+ box-shadow:0 0 18px #ffcf40;transform-origin:50% 0;animation:bigbell 1.1s ease-in-out both}
+@keyframes bigbell{0%{opacity:0;rotate:0deg}10%{opacity:1}20%{rotate:18deg}35%{rotate:-16deg}50%{rotate:12deg}65%{rotate:-8deg}80%{rotate:0deg;opacity:1}100%{opacity:0}}
+.vtag14>.nope{position:absolute;left:50%;bottom:20%;translate:-50% 0;rotate:-8deg;padding:2px 10px;border:3px solid #ff3b2f;border-radius:6px;background:#2a0400d9;color:#fff;
+ font:16px/1.2 Bangers,sans-serif;letter-spacing:.05em;white-space:nowrap;text-decoration:line-through #ff3b2f 3px;animation:zipst 1.3s cubic-bezier(.2,1.6,.4,1) both}
+
+/* --- FLARE · SUPERNOVA : réverbères qui se rallument ; pleine lumière si la mise nulle active Étincelle --- */
+.flr14>.lamp{width:calc(var(--cw) * .12);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#3a2a1a;box-shadow:none;opacity:0;animation:flrl var(--s14,.8s) steps(1) both}
+.flr14>.lamp::after{content:'';position:absolute;left:50%;top:100%;width:3px;height:calc(var(--ch) * .35);translate:-50% 0;background:#2b2b2b}
+.flr14>.lamp.on{animation-name:flrlon;animation-delay:calc(var(--s14,.8s) * .05 * var(--i))}
+@keyframes flrl{0%,10%{opacity:0}12%,90%{opacity:.8}100%{opacity:0}}
+@keyframes flrlon{0%,10%{opacity:0}12%,25%{opacity:.8;background:#3a2a1a;box-shadow:none}27%,90%{opacity:1;background:#fff4d0;box-shadow:0 0 10px 4px #ffd27a,0 0 40px 14px #ff9a2a77}100%{opacity:0}}
+.flr14>.dawn{inset:0;background:radial-gradient(ellipse at 50% 100%,#fff2c8 0 10%,#ffb04a66 35%,#0000 70%);opacity:0;animation:flrd var(--s14,.8s) ease-out both}
+.flr14>.dawn.pleine{background:radial-gradient(ellipse at 50% 90%,#fffbe8 0 22%,#ffc86a99 50%,#ff8a1e33 75%,#0000 90%)}
+@keyframes flrd{0%,62%{opacity:0}74%{opacity:calc(.3 + .7 * var(--k14,1))}100%{opacity:0}}
+
+/* --- MÈCHE · RETOUR DE FLAMME : arc de soudure, étincelles, mèche qui court et éclate --- */
+.mec14>.weld{left:var(--wx);top:var(--wy);width:calc(var(--cw) * .3);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff 0 20%,#bfe9ff 35%,#0000 65%);opacity:0;animation:mecw var(--s14,.8s) steps(3) both}
+@keyframes mecw{0%{opacity:0}5%,30%{opacity:1}40%,100%{opacity:0}}
+.mec14>.spk{left:var(--wx);top:var(--wy);width:3px;height:calc(var(--cw) * .14);background:linear-gradient(#fff,#ffb020);border-radius:2px;opacity:0;transform-origin:50% 100%;animation:mecs var(--s14,.8s) ease-out both}
+.mec14>.spk:nth-of-type(2){rotate:-60deg}.mec14>.spk:nth-of-type(3){rotate:-25deg}.mec14>.spk:nth-of-type(4){rotate:15deg}.mec14>.spk:nth-of-type(5){rotate:50deg}.mec14>.spk:nth-of-type(6){rotate:85deg}.mec14>.spk:nth-of-type(7){rotate:-95deg}
+@keyframes mecs{0%{opacity:0;scale:1 .2}8%{opacity:1}35%{opacity:0;scale:1 1.6;translate:0 calc(var(--cw) * -.25)}100%{opacity:0}}
+.mec14>.fuse{height:4px;transform-origin:0 50%;translate:0 -50%;background:repeating-linear-gradient(90deg,#c9a36a 0 6px,#8a6a3a 6px 9px);opacity:0;animation:mecf var(--s14,.8s) linear both}
+.mec14>.fuse>i{position:absolute;left:0;top:50%;width:14px;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff 0 25%,#ffd27a 45%,#ff6a00 70%,#0000);animation:mecfi var(--s14,.8s) linear both}
+@keyframes mecf{0%,25%{opacity:0}30%,80%{opacity:1}100%{opacity:0}}
+@keyframes mecfi{0%,30%{left:0}75%{left:100%}100%{left:100%}}
+.mec14>.pop{left:var(--lx);top:var(--ly);width:calc(var(--cw) * .9);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff6 0 10%,#ffb020cc 30%,#ff3d0066 55%,#0000 70%);opacity:0;animation:mecp var(--s14,.8s) ease-out both}
+@keyframes mecp{0%,74%{opacity:0;scale:.2}82%{opacity:1;scale:1}100%{opacity:0;scale:1.3}}
+.vtag14>.couve{position:absolute;inset:auto 18% 8% 18%;height:22%;border-radius:50% 50% 0 0;background:radial-gradient(ellipse at 50% 100%,#ffb020cc,#ff3d0055 50%,#0000 70%);animation:meccv 1.3s ease-in-out both}
+@keyframes meccv{0%{opacity:0;scale:1 .3}30%,70%{opacity:1;scale:1 1}100%{opacity:0}}
+.vtag14>.retour{position:absolute;left:50%;top:40%;translate:-50% -50%;color:#ffd27a;font:clamp(28px,5vw,44px)/1 Bangers,sans-serif;-webkit-text-stroke:2px #5a1a00;paint-order:stroke fill;text-shadow:0 0 14px #ff6a00;animation:zipst 1.3s cubic-bezier(.2,1.6,.4,1) both}
+
+/* --- BASALTE · FAILLE ARDENTE : impact, coulée de lave liquide qui refroidit en croûte ; carapace fendue en revanche --- */
+.bsl14>.impact{left:var(--wx);top:calc(var(--wy) + var(--ch) * .4);width:calc(var(--cw) * 1.1);height:calc(var(--ch) * .2);translate:-50% -50%;border-radius:50%;background:radial-gradient(ellipse,#ffe3a0 0 15%,#ff7a00aa 40%,#0000 70%);opacity:0;animation:bsli var(--s14,.8s) ease-out both}
+@keyframes bsli{0%,22%{opacity:0;scale:.3}30%{opacity:1;scale:1}55%,100%{opacity:0;scale:1.3}}
+.bsl14>.coulee{height:calc(var(--ch) * .12);transform-origin:0 50%;translate:0 -50%;border-radius:999px;overflow:hidden;opacity:0;animation:bslc var(--s14,.8s) ease-out both}
+.bsl14>.coulee.large{height:calc(var(--ch) * .2)}
+.bsl14>.coulee>i{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,#3a1206 0 10%,#ff6a00 30%,#ffd27a 50%,#ff6a00 70%,#7a2008);background-size:200% 100%;
+ animation:bslci var(--s14,.8s) linear both}
+@keyframes bslc{0%,28%{opacity:0;scale:0 1}35%{opacity:1}70%{scale:1 1;opacity:1}100%{scale:1 1;opacity:0}}
+@keyframes bslci{0%,30%{background-position:100% 0;filter:none}70%{background-position:0 0;filter:none}100%{background-position:0 0;filter:brightness(.35) saturate(.4)}} /* la lave refroidit et noircit */
+.bsl14>.carapace{left:var(--wx);top:var(--wy);width:var(--cw);height:var(--ch);translate:-50% -50%;border-radius:12px;
+ background:linear-gradient(115deg,#0000 46%,#ffb020 48%,#ff5a00 50%,#0000 52%),linear-gradient(70deg,#0000 30%,#ff7a00 31.5%,#0000 33%),linear-gradient(160deg,#0000 62%,#ff8a1e 63.5%,#0000 65%);
+ mix-blend-mode:screen;opacity:0;animation:bslca var(--s14,.8s) ease-out both}
+@keyframes bslca{0%{opacity:0}10%,40%{opacity:1}60%,100%{opacity:0}}
+
+/* ================= K.-O. (2,4 s, passable) ================= */
+.bigk14,.flrk14,.meck14,.bslk14{background:radial-gradient(ellipse at 50% 60%,#4a1a06cc,#000e)}
+.bigk14>.por14,.flrk14>.por14,.meck14>.por14,.bslk14>.por14{animation:por14 var(--d14,2.4s) ease-out both}
+/* Big-O : ring vu d'en haut, cloche ×3, bagues dorées qui volent */
+.bigk14>.ring{position:absolute;z-index:1;left:50%;top:55%;width:min(80vw,70vh);aspect-ratio:1;translate:-50% -50%;border:3px solid #c8202a;outline:2px solid #e8e8e866;outline-offset:-14px;box-shadow:0 0 30px #c8202a55;rotate:45deg;opacity:.45;animation:botun var(--d14,2.4s) both}
+.bigk14>.bellko{position:absolute;z-index:2;right:10%;top:8%;width:min(14vw,110px);aspect-ratio:1;border-radius:50% 50% 12% 12%;background:radial-gradient(circle at 50% 30%,#fff4c2,#e8b22a 55%,#8a5a06);transform-origin:50% 0;animation:bigbk var(--d14,2.4s) ease-in-out both}
+@keyframes bigbk{0%,15%{rotate:0deg}20%{rotate:20deg}25%{rotate:-18deg}30%{rotate:0deg}40%{rotate:20deg}45%{rotate:-18deg}50%{rotate:0deg}60%{rotate:20deg}65%{rotate:-18deg}70%,100%{rotate:0deg}}
+.bigk14>.bague{position:absolute;z-index:1;left:50%;top:60%;width:min(6vw,44px);aspect-ratio:1;border-radius:50%;border:6px solid #f1c24a;box-shadow:0 0 12px #ffcf40;opacity:0;animation:bigbg var(--d14,2.4s) ease-out both;animation-delay:calc(var(--d14,2.4s) * (.25 + var(--i) * .05))}
+@keyframes bigbg{0%{opacity:0;translate:-50% 0}10%{opacity:1}100%{opacity:0;translate:calc(-50% + (var(--i) - 2.5) * 12vw) -40vh;rotate:540deg}}
+/* Flare : rue à l'aube, fenêtres qui s'allument en cascade, lumière derrière les toits */
+.flrk14>.roofs{position:absolute;z-index:1;left:0;right:0;bottom:0;height:45%;background:linear-gradient(#0d0a10,#05040a);clip-path:polygon(0 30%,10% 30%,10% 10%,18% 10%,18% 30%,30% 30%,34% 0,38% 30%,52% 30%,52% 15%,64% 15%,64% 30%,78% 30%,82% 5%,86% 30%,100% 30%,100% 100%,0 100%)}
+.flrk14>.win{position:absolute;z-index:2;width:min(4vw,30px);height:min(5vw,38px);background:#1a1410;animation:flrw var(--d14,2.4s) steps(1) both;animation-delay:calc(var(--d14,2.4s) * (.15 + var(--i) * .035))}
+@keyframes flrw{0%{background:#1a1410;box-shadow:none}1%,100%{background:#ffe08a;box-shadow:0 0 14px #ffb04a}}
+.flrk14>.sunrise{position:absolute;z-index:0;left:0;right:0;bottom:30%;height:60%;background:radial-gradient(ellipse at 50% 100%,#ffe9b0 0 12%,#ff9a4a88 35%,#0000 70%);opacity:0;animation:flrs var(--d14,2.4s) ease-in both}
+@keyframes flrs{0%,40%{opacity:0;translate:0 20%}100%{opacity:1;translate:0 0}}
+/* Mèche : toits de Belleville, guirlande de mèches en chaîne, petites gerbes */
+.meck14>.toits{position:absolute;z-index:1;left:0;right:0;bottom:0;height:35%;background:#07050a;clip-path:polygon(0 25%,12% 10%,24% 25%,36% 5%,48% 25%,60% 12%,72% 25%,84% 8%,100% 25%,100% 100%,0 100%)}
+.meck14>.flamme{position:absolute;z-index:2;bottom:33%;width:min(3vw,22px);height:min(5vw,38px);border-radius:50% 50% 40% 40%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 70%,#fff 0 15%,#ffd27a 35%,#ff6a00 65%,#0000 75%);opacity:0;animation:mecfl var(--d14,2.4s) ease-out both;animation-delay:calc(var(--d14,2.4s) * (.15 + var(--i) * .05))}
+@keyframes mecfl{0%{opacity:0;scale:.2}8%,100%{opacity:1;scale:1}}
+.meck14>.gerbe{position:absolute;z-index:1;top:22%;width:min(22vw,170px);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:repeating-conic-gradient(#ffd27a 0 3deg,#0000 3deg 20deg);-webkit-mask:radial-gradient(circle,#0000 0 30%,#000 32% 50%,#0000 52%);mask:radial-gradient(circle,#0000 0 30%,#000 32% 50%,#0000 52%);opacity:0;animation:mecg var(--d14,2.4s) ease-out both;animation-delay:calc(var(--d14,2.4s) * (.62 + var(--i) * .08))}
+@keyframes mecg{0%{opacity:0;scale:.2}10%{opacity:1}40%,100%{opacity:0;scale:1.4}}
+/* Basalte : le cœur du volcan bat trois fois à travers les fissures, puis la lave durcit */
+.bslk14>.coeur{position:absolute;z-index:1;left:50%;top:55%;width:min(60vw,50vh);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#ffe3a0 0 8%,#ff6a00 25%,#7a2008 50%,#0000 70%);animation:bslh var(--d14,2.4s) ease-in-out both}
+@keyframes bslh{0%{scale:.6;opacity:0}12%{scale:1;opacity:1}20%{scale:.85}30%{scale:1.05}38%{scale:.85}48%{scale:1.1}56%{scale:.85}70%{scale:1;opacity:1;filter:none}100%{scale:1;opacity:.6;filter:brightness(.3) saturate(.3)}}
+.bslk14>.veines{position:absolute;z-index:1;inset:0;background:linear-gradient(115deg,#0000 46%,#ff7a0099 48%,#0000 50%),linear-gradient(60deg,#0000 30%,#ff5a0088 31.5%,#0000 33%),linear-gradient(160deg,#0000 64%,#ff8a1e88 65.5%,#0000 67%),linear-gradient(20deg,#0000 74%,#ff6a0088 75%,#0000 76.5%);-webkit-mask:radial-gradient(circle at 50% 55%,#000 0 18%,#0000 42%);mask:radial-gradient(circle at 50% 55%,#000 0 18%,#0000 42%);animation:bslv var(--d14,2.4s) ease-in-out both}
+@keyframes bslv{0%{opacity:0}15%,65%{opacity:1}100%{opacity:.15}}
+.bslk14>.croute{position:absolute;z-index:1;inset:0;background:radial-gradient(circle at 30% 40%,#0000 0 2px,#0000 3px) 0 0/22px 22px,#1a0c08;mix-blend-mode:multiply;opacity:0;animation:bslcr var(--d14,2.4s) ease-in both}
+@keyframes bslcr{0%,65%{opacity:0}100%{opacity:.55}}

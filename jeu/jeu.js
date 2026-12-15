@@ -948,6 +948,7 @@ async function clash(){
  el.classList.add('show');render();
  if(S.me.pend.c.delta)await deltaEntrance();else if(S.me.pend.c.myth)await mythEntrance(S.me.pend.c);
  const P14=[S.me.pend.c,S.op.pend.c],who14=P14.findIndex(c=>PERSO14[c.i]);if(who14>=0)say14(who14,P14[who14],'in');P14.forEach((c,x)=>ent14(x,c)) // V14b.1 : les deux entrées en même temps, une seule bulle
+ P14.forEach((c,x)=>{const p=PERSO14[c.i];if(p&&ANIM14[p.sig]?.bloque&&!calm14()&&ab14(r,x)&&r.fx[1-x].some(f=>f.src==='ab'&&f.stopped))setTimeout(()=>ANIM14[p.sig].bloque({x,c,r}),700/S.speed)}) // V14c : Stop Pouvoir réellement appliqué
  await wait(700);
  const nums=[...el.querySelectorAll('[data-to]')],t0=performance.now(),dur=1000/S.speed;
  await new Promise(done=>{const id=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/dur);nums.forEach(n=>n.textContent=Math.round(n.dataset.to*k));if(Math.random()<.4)sfx.tick();if(k>=1){clearInterval(id);done()}},30)});
@@ -958,20 +959,20 @@ async function clash(){
  await impact(W.pend.c,w,r.dmg[w])
  $('#cz'+w).classList.add('win');$('#cz'+l).classList.add('lose');sfx.hit();
  $('#cz'+l).style.setProperty('--k14',k14);$('#cz'+l).classList.add('hit14')
- {const pl=PERSO14[Lo.pend.c.i];if(pl&&ANIM14[pl.sig]?.perd&&!calm14())ANIM14[pl.sig].perd({x:l,c:Lo.pend.c,r,on:ab14(r,l),v:Lo.pend.v,round:S.round,gain:r.post.filter(q=>q.x===l&&q.e.k==='volts').reduce((n,q)=>n+q.e.v,0)})} // V14c
  Lo.hp=Math.max(0,Lo.hp-r.dmg[w]);setTimeout(()=>pv14(P),0);if(Lo.hp===0&&w===0)finalBlow=W.pend.c.i;W.prev='w';Lo.prev='l';
  const float=(x,txt,cls='')=>$('#cz'+x).insertAdjacentHTML('beforeend',`<span class="float ${cls}">${txt}</span>`);
  float(l,'−'+r.dmg[w]);
  if(Lo.hp>0)setTimeout(()=>say14(l,Lo.pend.c,'lose'),650/S.speed)
- const poisoned=new Set()
+ const poisoned=new Set(),burned=[0,0] // burned : brûlure réellement infligée par chaque camp (PV minimum respectés)
  r.post.forEach(({x,e})=>{
   if(e.k==='heal'){P[x].hp+=e.v;float(x,'+'+e.v,'g')}
   if(e.k==='volts')P[x].volts+=e.v;
   if(e.k==='poison'&&!(poisoned.has(1-x)&&P[1-x].dot.v>=e.v)){P[1-x].dot={k:'poison',v:e.v,min:e.min??1};poisoned.add(1-x)}
   if(e.k==='regen')P[x].dot={k:'regen',v:e.v,max:e.max??12};
-  if(e.k==='burn'){const y=P[1-x],min=e.min??2;if(y.hp>min){const drop=Math.min(e.v,y.hp-min);y.hp-=drop;float(1-x,'−'+drop,'p')}}
+  if(e.k==='burn'){const y=P[1-x],min=e.min??2;if(y.hp>min){const drop=Math.min(e.v,y.hp-min);y.hp-=drop;burned[x]+=drop;float(1-x,'−'+drop,'p')}}
   if(e.k==='drain'){if(terrain()!==7){P[x].hp+=e.v;float(x,'+'+e.v,'g')}P[1-x].volts=Math.max(0,P[1-x].volts-(e.flux??1)*(e.x2?2:1))}
  });
+ {const pl=PERSO14[Lo.pend.c.i];if(pl&&ANIM14[pl.sig]?.perd&&!calm14())ANIM14[pl.sig].perd({x:l,c:Lo.pend.c,r,on:ab14(r,l),v:Lo.pend.v,round:S.round,brule:burned[l],gain:r.post.filter(q=>q.x===l&&q.e.k==='volts').reduce((n,q)=>n+q.e.v,0)})} // V14c : effet sur la carte qui perd (gain = Flux rendu, brule = PV retirés)
  // Application des effets continus (Poison / Soin) en fin de manche
  [0,1].forEach(x=>{
   const d=P[x].dot;if(!d)return;
@@ -1539,7 +1540,8 @@ const KOX14={ // V14b : décor propre à chaque K.-O.
  attaque(c) : éléments de la signature d'attaque · ko(c) : décor propre au K.-O. (sinon la signature d'attaque est reprise)
  calme(x,c) : alternative facultative pour Effets réduits / mouvements réduits (sinon rien n'est animé)
  intensite(k,o) : intensité de la signature (sinon selon le Flux misé) · perd(o) : effet sur la carte qui perd la manche
- o = {x, k, r (résultat de resolve), on (pouvoir réellement actif), v (mise), round, gain (Flux rendu par le pouvoir)}
+ bloque(o) : le pouvoir de ce personnage a réellement neutralisé un pouvoir adverse (Stop Pouvoir)
+ o = {x, k, r (résultat de resolve), on (pouvoir réellement actif), v (mise), round, gain (Flux rendu), brule (PV retirés par sa brûlure)}
  L'audio reste PERSO14[id].son(k) : son intensité dépend du Flux misé. */
 const ANIM14={
  hye:{attaque:c=>`<b class="gl"></b><b class="ring"></b>${('<i style="'+skin(c)+'"></i>').repeat(3)}<b class="zap"></b>`},

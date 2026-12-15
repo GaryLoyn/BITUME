@@ -21,9 +21,11 @@ const AUDIO = () => {
 }
 
 const DIX = { HYE: 0, Rox: 4, 'Râjah': 5, 'Kaïros': 50, Miro: 9, 'Prof. Pschitt': 41, Rivet: 16, 'Fêlure': 44, Dalle: 24, Basilic: 30,
-  Naya: 1, 'Récif': 2, 'B-12': 3, Sona: 34, Zip: 35, 'VYE GOLD': 32 } // V14c : les six Volt
+  Naya: 1, 'Récif': 2, 'B-12': 3, Sona: 34, Zip: 35, 'VYE GOLD': 32, // V14c : les six Volt
+  'Big-O': 6, Flare: 7, 'Mèche': 36, Basalte: 37 } // V14c Lot 2 : les quatre Braise
 const SIG = { HYE: 'hye', Rox: 'phx', 'Râjah': 'claw', 'Kaïros': 'ecl', Miro: 'mir', 'Prof. Pschitt': 'psc', Rivet: 'riv', 'Fêlure': 'fel', Dalle: 'dal', Basilic: 'bas',
-  Naya: 'nay', 'Récif': 'rec', 'B-12': 'bot', Sona: 'son', Zip: 'zip', 'VYE GOLD': 'vye' }
+  Naya: 'nay', 'Récif': 'rec', 'B-12': 'bot', Sona: 'son', Zip: 'zip', 'VYE GOLD': 'vye',
+  'Big-O': 'big', Flare: 'flr', 'Mèche': 'mec', Basalte: 'bsl' }
 const NEUTRE = 8 // carte sans signature : adversaire neutre
 
 let srv, browser, base
@@ -184,7 +186,7 @@ for (const mode of ['Effets réduits (bouton Effets)', 'animations réduites (r�
   test(`Volt en ${mode} : étiquette fixe, aucune animation de signature ni de K.-O., aucune erreur`, { skip: skip() }, async () => {
     const { p, erreurs, ctx } = await page()
     if (mode.startsWith('Effets')) { await p.click('#fxBtn'); assert.equal(await p.evaluate(() => window.__T.S.calm), true) } else await p.emulateMedia({ reducedMotion: 'reduce' })
-    for (const id of [1, 2, 3, 34, 35, 32]) {
+    for (const id of [1, 2, 3, 34, 35, 32, 6, 7, 36, 37]) {
       const r = await p.evaluate(async id => {
         const vu = { calm: '', sig: 0, tag: 0 }
         const o = new MutationObserver(() => { const c = document.querySelector('.vcalm14'); if (c) vu.calm = c.textContent; if (document.querySelector('#clash .sig14')) vu.sig++; if (document.querySelector('.vtag14')) vu.tag++ })
@@ -197,3 +199,36 @@ for (const mode of ['Effets réduits (bouton Effets)', 'animations réduites (r�
     }
     assert.deepEqual(erreurs, []); await ctx.close()
   })
+
+// V14c Lot 2 — Braise : les effets de pouvoir suivent le moteur
+test('Braise : cloche de Big-O seulement si un pouvoir adverse est réellement bloqué ; Flare pleine lumière seulement à mise 0', { skip: skip() }, async () => {
+  const { p, erreurs, ctx } = await page()
+  const b1 = await manche(p, { atk: 6, def: 1, myV: 12 }) // Naya a un pouvoir : il est bloqué
+  assert.match(b1.cls, /bell/); assert.match(b1.txt, /Pas sur la liste/)
+  const b2 = await manche(p, { atk: 6, def: 30, myV: 12 }) // Basilic : Stop Pouvoir des deux côtés, celui de Big-O aussi est bloqué
+  assert.doesNotMatch(b2.cls, /bell/)
+  const f0 = await manche(p, { atk: 7, def: NEUTRE, myV: 0, opV: 0 }), f3 = await manche(p, { atk: 7, def: NEUTRE, myV: 3, opV: 0 })
+  assert.match(f0.cls, /dawn pleine/); assert.doesNotMatch(f3.cls, /dawn pleine/)
+  assert.deepEqual(erreurs, []); await ctx.close()
+})
+test('Braise : Mèche renvoie la brûlure réellement infligée en perdant ; Basalte fend sa carapace seulement en revanche', { skip: skip() }, async () => {
+  const { p, erreurs, ctx } = await page()
+  const m = await manche(p, { atk: 36, def: 50, myV: 0, opV: 12 }) // Mèche perd contre Kaïros (12 PV) : Brûlure 2
+  assert.match(m.txt, /−2/); assert.match(m.cls, /couve/)
+  const b1 = await manche(p, { atk: 37, def: NEUTRE, myV: 12, prev: 'l' }), b0 = await manche(p, { atk: 37, def: NEUTRE, myV: 12, prev: 'w' })
+  assert.match(b1.cls, /carapace/); assert.match(b1.cls, /coulee large/); assert.doesNotMatch(b0.cls, /carapace/)
+  assert.deepEqual(erreurs, []); await ctx.close()
+})
+test('bluff : pendant le choix (adversaire déjà engagé), aucun effet, bulle, entrée ou étiquette ne s\'affiche', { skip: skip() }, async () => {
+  const { p, erreurs, ctx } = await page()
+  let vu = null
+  for (let essai = 0; essai < 12 && !vu; essai++) {
+    await p.goto(p.url()); await p.waitForFunction(() => window.__T && document.querySelector('[data-a=quick]'))
+    await p.click('[data-a=quick]')
+    await p.waitForFunction(() => window.__T.S.phase === 'myPick', null, { timeout: 15000 })
+    vu = await p.evaluate(() => window.__T.S.op.pend ? { sig: document.querySelectorAll('.sig14,.vtag14,.vcalm14,.bub14,.ko14').length, entree: document.querySelectorAll('.in14,[class*="ak-"]').length } : null)
+  }
+  assert.ok(vu, 'situation « adversaire engagé, à moi de choisir » obtenue')
+  assert.deepEqual(vu, { sig: 0, entree: 0 })
+  assert.deepEqual(erreurs, []); await ctx.close()
+})
