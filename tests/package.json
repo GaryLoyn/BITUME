@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "description": "Tests automatisés de BITUME (moteur dans Node, navigateur avec Playwright). Lancer : npm install puis npm test, dans ce dossier.",
+  "scripts": { "test": "node --test" },
+  "devDependencies": { "playwright": "^1.66.0" }
+}
