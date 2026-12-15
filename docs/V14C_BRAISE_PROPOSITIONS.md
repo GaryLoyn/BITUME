@@ -1,8 +1,16 @@
 # BITUME — V14c Lot 2 : propositions artistiques du clan Braise
 
-> **Statut : propositions à valider par le créateur. Rien n'est programmé.**
+> **Statut : validé par le créateur et intégré (V14c Lot 2, branche `feature/v14c-lot2-braise`, commits `eb308fe` et `43f4a1d`).**
+>
+> **Décisions du créateur et écarts avec le jeu livré** (le code fait foi : `jeu/clans/braise.js` et `braise.css`) :
+> - Big-O : la cloche ne sonne que si son Stop Pouvoir neutralise réellement un pouvoir adverse (pas contre Basilic, dont le pouvoir bloque aussi le sien).
+> - Flare : pleine lumière (toute la rue) seulement si Étincelle s'applique réellement (mise nulle) ; sinon trois réverbères.
+> - Mèche : ailes de feu non animées ; le « −N » affiché est la brûlure réellement retirée par le jeu (rien si 0).
+> - Basalte : lave liquide qui noircit en refroidissant ; carapace fendue seulement en revanche.
+> - **Bluff** : aucun effet, bulle, entrée, son ou étiquette ne démarre avant la confirmation des deux mises (test automatique).
+> - Allègement : halos courts et calques composés pour Big-O et Flare ; K.-O. de Big-O (ring vu d'en haut) et de Basalte (veines autour du cœur) affinés.
 > Rox, Râjah et Kaïros (Mythique) sont déjà animés et **restent inchangés**. Restent quatre personnages : Big-O, Flare, Mèche, Basalte.
-> Analyse faite sur les vraies cartes (illustrations de chaque niveau, pouvoirs, récits, raretés), branche `feature/v14c-lot1-volt`.
+> Analyse faite sur les vraies cartes (illustrations de chaque niveau, pouvoirs, récits, raretés).
 
 ## 0. Cadre commun et base du clan
 
@@ -97,7 +105,7 @@ Même cadre que Volt : entrée 0,7 s, signature ≤ 0,8 s (impact vers 0,72 s), 
 - **Flare** (mise nulle) et **Basalte** (revanche) : déjà couverts par le contexte actuel (`o.on`).
 - Mêmes vérifications que Volt : 10 000 duels identiques à la référence, tests Playwright par personnage et par pouvoir, Effets réduits, mesures avant/après, démonstrations PC et mobile avec son.
 
-## 6. Décisions attendues du créateur
+## 6. Décisions du créateur (prises)
 1. Valider, modifier ou refuser chacune des quatre signatures.
 2. Mèche : confirmer que ses ailes de feu (3★) ne sont pas animées, pour laisser le phénix à Rox.
 3. Flare : valider l'intensité inversée (pleine lumière à mise 0), comme Sona.

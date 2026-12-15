@@ -1,6 +1,13 @@
 # BITUME — V14c Lot 1 : propositions artistiques du clan Volt
 
-> **Statut : propositions à valider par le créateur. Rien n'est programmé.** HYE reste strictement inchangé (signature, K.-O., répliques, sons).
+> **Statut : validé par le créateur et intégré (V14c Lot 1, commits `5eebec9` et `11862da`).** HYE reste strictement inchangé (signature, K.-O., répliques, sons).
+>
+> **Écarts entre ces propositions et le jeu livré** (le code fait foi : `jeu/clans/volt.js` et `volt.css`) :
+> - Pouvoirs : chaque effet lit ce que `resolve()` a réellement appliqué (niveau ≥ 2★, condition, Stop Pouvoir de Basilic) — Sona mise ≤ 2, Zip mise ≥ 4, Récif manche 4, Naya et VYE GOLD (+N Flux réellement rendu), B-12 (blindage).
+> - Récif : marée 16 % / 30 % / 46 % / 66 % de l'écran aux manches 1 à 4, 70 % et crête si son pouvoir s'applique en manche 4 ; eau translucide pour garder les cartes lisibles.
+> - Zip : le chrono s'affiche sous la carte (au-dessus, il était caché par la bulle).
+> - Effets réduits et animations réduites : étiquette fixe au nom de la signature, aucun mouvement.
+> - Numéro de version affiché : 14c.
 > Analyse faite sur les vraies cartes du jeu (illustrations de chaque niveau, pouvoirs, récits, raretés) au commit `d28eb49`.
 
 ## 0. Cadre commun (identique aux dix personnages existants)
@@ -124,12 +131,12 @@
 
 ---
 
-## 7. Après validation (étape 4, non commencée)
+## 7. Intégration (étape 4, réalisée)
 - Fichiers dédiés `jeu/clans/volt.js` et `volt.css`, enregistrés dans `ANIM14` et `PERSO14` sans modifier les dix personnages existants.
 - Démonstrations PC 16:9 et mobile 9:16 avec son ; rapport comparatif des performances (avant / après).
 - Tests : les six ajoutés au banc Playwright (signature, K.-O., sans erreur) ; 10 000 duels identiques à la référence (les règles ne changent pas).
 
-## 8. Décisions attendues du créateur
+## 8. Décisions du créateur (prises : les six validées, répliques gardées, intensité inversée de Sona, progression par effets pour VYE GOLD)
 1. Valider, modifier ou refuser chacune des six signatures.
 2. VYE GOLD : progression par effets (proposée) ou nouvelles illustrations plus tard ?
 3. Sona : accepter l'**intensité inversée** (plus forte à petite mise), seule exception à la règle commune ?
