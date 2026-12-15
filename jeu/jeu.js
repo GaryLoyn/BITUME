@@ -1443,7 +1443,6 @@ const PERSO14={ // répliques [fr,en], effet signature, son synthétisé (k = in
  24:{in:['Casque obligatoire.','Hard hats on.'],atk:['Ça va secouer !','Brace yourself!'],win:['Paris tremble avec moi.','Paris shakes with me.'],lose:['Fissure superficielle.','Just a hairline crack.'],sig:'dal',son:k=>sfx14('faille',k)},
  30:{in:['Ne me regarde pas.','Don\'t look at me.'],atk:['Croise mon regard.','Meet my gaze.'],win:['Tu aurais dû fermer les yeux.','You should have closed your eyes.'],lose:['Simple mue.','Just shedding skin.'],sig:'bas',son:k=>sfx14('serpent',k)}
 }
-const NEW14=new Set(['mir','psc','riv','fel','dal','bas']) // V14b : entrée animée et effets sur la carte de l'attaquant
 let CUT14=null // Fêlure : coupure sonore brève. On ne touche jamais au réglage Son : on suspend puis on relance le moteur audio s'il tournait.
 function cut14(ms){
  if(CUT14||S.muted||calm14()||typeof AC==='undefined'||!AC||AC.state!=='running')return
@@ -1532,6 +1531,17 @@ const KOX14={ // V14b : décor propre à chaque K.-O.
  dal:()=>'<svg class="crack" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M50 100 L46 80 L54 64 L44 48 L52 30 L47 12 M46 80 L24 70 L10 76 M54 64 L78 58 L92 66 M44 48 L28 38 M52 30 L70 22"/></svg>'+'<b class="chunk"></b>'.repeat(4),
  bas:()=>'<b class="stone"></b><svg class="crack" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M50 18 L46 34 L56 48 L44 62 L52 80 M46 34 L32 40 M56 48 L70 44 M44 62 L30 72"/></svg>'
 }
+/* V14c — registre central des animations : une entrée par signature (PERSO14[id].sig).
+ entree : style V14b complet (entrée animée 0,7 s, carte de l'attaquant qui joue, effets calés sur les vraies cartes, impact propre)
+ attaque(c) : éléments de la signature d'attaque · ko(c) : décor propre au K.-O. (sinon la signature d'attaque est reprise)
+ calme(x,c) : alternative facultative pour Effets réduits / mouvements réduits (sinon rien n'est animé)
+ L'audio reste PERSO14[id].son(k) : son intensité dépend du Flux misé. */
+const ANIM14={
+ hye:{attaque:c=>`<b class="gl"></b><b class="ring"></b>${('<i style="'+skin(c)+'"></i>').repeat(3)}<b class="zap"></b>`},
+ phx:{attaque:()=>'<b></b>'.repeat(5)},claw:{attaque:()=>'<b></b>'.repeat(3)},ecl:{attaque:()=>'<b></b>'},
+ ...Object.fromEntries(['mir','psc','riv','fel','dal','bas'].map(s=>[s,{entree:true,attaque:INNER14[s],ko:KOX14[s]}]))
+}
+const full14=sig=>!!ANIM14[sig]?.entree
 function snake14(A,B,ar){ // V14b.1 : serpent en pixels réels, tête qui suit le corps (offset-path)
  const x0=A.left-ar.left+A.width/2,y0=A.top-ar.top+A.height*.32,x1=B.left-ar.left+B.width/2,y1=B.top-ar.top+B.height*.32,amp=A.height*.16,n=3
  let d=`M${x0.toFixed(1)} ${y0.toFixed(1)}`
@@ -1540,21 +1550,21 @@ function snake14(A,B,ar){ // V14b.1 : serpent en pixels réels, tête qui suit l
  return `<svg class="snake" viewBox="0 0 ${ar.width.toFixed(0)} ${ar.height.toFixed(0)}" aria-hidden="true"><path class="o" pathLength="1" d="${d}"/><path pathLength="1" d="${d}"/></svg><b class="head" style="offset-path:path('${d}')"><i></i></b><b class="eyes"></b>`
 }
 function ent14(x,c){ // V14b : courte entrée du personnage (0,7 s), sans masquer ses statistiques
- const p=PERSO14[c.i],z=$('#cz'+x);if(!p||!NEW14.has(p.sig)||!z||calm14())return
+ const p=PERSO14[c.i],z=$('#cz'+x);if(!p||!full14(p.sig)||!z||calm14())return
  z.style.setProperty('--e14',.7/S.speed+'s');z.classList.add('in14',p.sig+'in14');setTimeout(()=>z.classList.remove('in14',p.sig+'in14'),700/S.speed)
 }
-const inner14=(p,c)=>INNER14[p.sig]?INNER14[p.sig](c):p.sig==='hye'?`<b class="gl"></b><b class="ring"></b>${('<i style="'+skin(c)+'"></i>').repeat(3)}<b class="zap"></b>`:'<b></b>'.repeat({claw:3,phx:5,ecl:1}[p.sig]||0)
+const inner14=(p,c)=>ANIM14[p.sig]?.attaque?.(c)??''
 function sig14(x,c,k){ // effet signature ≤ 0,8 s
  const p=PERSO14[c.i],a=$('#clash .arena');if(!p||!a)return
  if(!S.calm)p.son(k)
- if(calm14())return
+ if(calm14()){ANIM14[p.sig]?.calme?.(x,c);return}
  const fx=document.createElement('i');fx.className=`sig14 ${p.sig}14 from${x}`;fx.style.cssText=`--k14:${k};--s14:${.8/S.speed}s;animation-duration:${.8/S.speed}s`
  fx.innerHTML=inner14(p,c)
- if(NEW14.has(p.sig)){const ar=a.getBoundingClientRect(),q=i=>$('#cz'+i+'>.card')?.getBoundingClientRect(),A=q(x),B=q(1-x) // V14b : effets calés sur les vraies cartes (PC, mobile, 9:16)
+ if(full14(p.sig)){const ar=a.getBoundingClientRect(),q=i=>$('#cz'+i+'>.card')?.getBoundingClientRect(),A=q(x),B=q(1-x) // V14b : effets calés sur les vraies cartes (PC, mobile, 9:16)
   if(A&&B&&p.sig==='bas')fx.innerHTML=snake14(A,B,ar)
   if(A&&B)[['--wx',A.left-ar.left+A.width/2],['--wy',A.top-ar.top+A.height/2],['--lx',B.left-ar.left+B.width/2],['--ly',B.top-ar.top+B.height/2],['--cw',A.width],['--ch',A.height]].forEach(([k,v])=>fx.style.setProperty(k,v+'px')),fx.style.setProperty('--dir',B.left>=A.left?1:-1)}
  if(p.sig==='ecl'){const z=$('#clash');z?.classList.add('ts'+x);setTimeout(()=>z?.classList.remove('ts'+x),700/S.speed)} // KAÏROS : le temps s'arrête autour de lui
- if(NEW14.has(p.sig)){const z=$('#clash'),cl='ak-'+p.sig+x;z.style.setProperty('--s14',.8/S.speed+'s');z.classList.add(cl);setTimeout(()=>z.classList.remove(cl),800/S.speed)} // V14b : la carte de l'attaquant joue aussi
+ if(full14(p.sig)){const z=$('#clash'),cl='ak-'+p.sig+x;z.style.setProperty('--s14',.8/S.speed+'s');z.classList.add(cl);setTimeout(()=>z.classList.remove(cl),800/S.speed)} // V14b : la carte de l'attaquant joue aussi
  if(p.sig==='fel')cut14(280) // Fêlure : 280 ms de silence au début de l'attaque
  a.append(fx);setTimeout(()=>fx.remove(),800/S.speed)
 }
@@ -1573,7 +1583,7 @@ async function ko14(){ // K.-O. V14a.2 : coup final figé + flash, puis scène d
  const dur=(c.myth?3200:2400)/S.speed,ov=document.createElement('div')
  ov.className=`ko14 ${p.sig}k14`;ov.style.setProperty('--d14',dur+'ms');ov.setAttribute('role','button');ov.tabIndex=0
  const afterimages=hye?'<i class="ai14" style="'+skin(c)+'"></i>'.repeat(3)+'<svg class="eiffel14" viewBox="0 -12 100 174" aria-hidden="true"><path class="glow" pathLength="1" d="M10.0 160.0 L36.0 104.0 L43.0 62.0 L47.5 22.0 L50.0 0.0 M30.0 160.0 L41.0 104.0 L46.0 62.0 L48.8 22.0 L50.0 0.0 M10.0 160.0 L32.8 146.0 M30.0 160.0 L16.5 146.0 M16.5 146.0 L35.5 132.0 M32.8 146.0 L23.0 132.0 M23.0 132.0 L38.2 118.0 M35.5 132.0 L29.5 118.0 M29.5 118.0 L41.0 104.0 M38.2 118.0 L36.0 104.0 M36.0 104.0 L42.2 93.5 M41.0 104.0 L37.8 93.5 M37.8 93.5 L43.5 83.0 M42.2 93.5 L39.5 83.0 M39.5 83.0 L44.8 72.5 M43.5 83.0 L41.2 72.5 M41.2 72.5 L46.0 62.0 M44.8 72.5 L43.0 62.0 M43.0 62.0 L46.7 52.0 M46.0 62.0 L44.1 52.0 M44.1 52.0 L47.4 42.0 M46.7 52.0 L45.2 42.0 M45.2 42.0 L48.1 32.0 M47.4 42.0 L46.4 32.0 M46.4 32.0 L48.8 22.0 M48.1 32.0 L47.5 22.0 M90.0 160.0 L64.0 104.0 L57.0 62.0 L52.5 22.0 L50.0 0.0 M70.0 160.0 L59.0 104.0 L54.0 62.0 L51.2 22.0 L50.0 0.0 M90.0 160.0 L67.2 146.0 M70.0 160.0 L83.5 146.0 M83.5 146.0 L64.5 132.0 M67.2 146.0 L77.0 132.0 M77.0 132.0 L61.8 118.0 M64.5 132.0 L70.5 118.0 M70.5 118.0 L59.0 104.0 M61.8 118.0 L64.0 104.0 M64.0 104.0 L57.8 93.5 M59.0 104.0 L62.2 93.5 M62.2 93.5 L56.5 83.0 M57.8 93.5 L60.5 83.0 M60.5 83.0 L55.2 72.5 M56.5 83.0 L58.8 72.5 M58.8 72.5 L54.0 62.0 M55.2 72.5 L57.0 62.0 M57.0 62.0 L53.3 52.0 M54.0 62.0 L55.9 52.0 M55.9 52.0 L52.6 42.0 M53.3 52.0 L54.8 42.0 M54.8 42.0 L51.9 32.0 M52.6 42.0 L53.6 32.0 M53.6 32.0 L51.2 22.0 M51.9 32.0 L52.5 22.0 M34.0 104.0 L66.0 104.0 M35.0 100.0 L65.0 100.0 M35.0 104.0 L35.0 100.0 M38.0 104.0 L38.0 100.0 M41.0 104.0 L41.0 100.0 M44.0 104.0 L44.0 100.0 M47.0 104.0 L47.0 100.0 M50.0 104.0 L50.0 100.0 M53.0 104.0 L53.0 100.0 M56.0 104.0 L56.0 100.0 M59.0 104.0 L59.0 100.0 M62.0 104.0 L62.0 100.0 M65.0 104.0 L65.0 100.0 M42.0 62.0 L58.0 62.0 M43.0 59.0 L57.0 59.0 M43.0 62.0 L43.0 59.0 M45.8 62.0 L45.8 59.0 M48.6 62.0 L48.6 59.0 M51.4 62.0 L51.4 59.0 M54.2 62.0 L54.2 59.0 M57.0 62.0 L57.0 59.0 M46.8 22.0 L53.2 22.0 M47.8 20.0 L52.2 20.0 M47.8 22.0 L47.8 20.0 M50.0 22.0 L50.0 20.0 M52.2 22.0 L52.2 20.0 M30 160 Q50 120 70 160 M44 160 Q50 140 56 160 M50.0 0.0 L50.0 -10.0"/><path pathLength="1" d="M10.0 160.0 L36.0 104.0 L43.0 62.0 L47.5 22.0 L50.0 0.0 M30.0 160.0 L41.0 104.0 L46.0 62.0 L48.8 22.0 L50.0 0.0 M10.0 160.0 L32.8 146.0 M30.0 160.0 L16.5 146.0 M16.5 146.0 L35.5 132.0 M32.8 146.0 L23.0 132.0 M23.0 132.0 L38.2 118.0 M35.5 132.0 L29.5 118.0 M29.5 118.0 L41.0 104.0 M38.2 118.0 L36.0 104.0 M36.0 104.0 L42.2 93.5 M41.0 104.0 L37.8 93.5 M37.8 93.5 L43.5 83.0 M42.2 93.5 L39.5 83.0 M39.5 83.0 L44.8 72.5 M43.5 83.0 L41.2 72.5 M41.2 72.5 L46.0 62.0 M44.8 72.5 L43.0 62.0 M43.0 62.0 L46.7 52.0 M46.0 62.0 L44.1 52.0 M44.1 52.0 L47.4 42.0 M46.7 52.0 L45.2 42.0 M45.2 42.0 L48.1 32.0 M47.4 42.0 L46.4 32.0 M46.4 32.0 L48.8 22.0 M48.1 32.0 L47.5 22.0 M90.0 160.0 L64.0 104.0 L57.0 62.0 L52.5 22.0 L50.0 0.0 M70.0 160.0 L59.0 104.0 L54.0 62.0 L51.2 22.0 L50.0 0.0 M90.0 160.0 L67.2 146.0 M70.0 160.0 L83.5 146.0 M83.5 146.0 L64.5 132.0 M67.2 146.0 L77.0 132.0 M77.0 132.0 L61.8 118.0 M64.5 132.0 L70.5 118.0 M70.5 118.0 L59.0 104.0 M61.8 118.0 L64.0 104.0 M64.0 104.0 L57.8 93.5 M59.0 104.0 L62.2 93.5 M62.2 93.5 L56.5 83.0 M57.8 93.5 L60.5 83.0 M60.5 83.0 L55.2 72.5 M56.5 83.0 L58.8 72.5 M58.8 72.5 L54.0 62.0 M55.2 72.5 L57.0 62.0 M57.0 62.0 L53.3 52.0 M54.0 62.0 L55.9 52.0 M55.9 52.0 L52.6 42.0 M53.3 52.0 L54.8 42.0 M54.8 42.0 L51.9 32.0 M52.6 42.0 L53.6 32.0 M53.6 32.0 L51.2 22.0 M51.9 32.0 L52.5 22.0 M34.0 104.0 L66.0 104.0 M35.0 100.0 L65.0 100.0 M35.0 104.0 L35.0 100.0 M38.0 104.0 L38.0 100.0 M41.0 104.0 L41.0 100.0 M44.0 104.0 L44.0 100.0 M47.0 104.0 L47.0 100.0 M50.0 104.0 L50.0 100.0 M53.0 104.0 L53.0 100.0 M56.0 104.0 L56.0 100.0 M59.0 104.0 L59.0 100.0 M62.0 104.0 L62.0 100.0 M65.0 104.0 L65.0 100.0 M42.0 62.0 L58.0 62.0 M43.0 59.0 L57.0 59.0 M43.0 62.0 L43.0 59.0 M45.8 62.0 L45.8 59.0 M48.6 62.0 L48.6 59.0 M51.4 62.0 L51.4 59.0 M54.2 62.0 L54.2 59.0 M57.0 62.0 L57.0 59.0 M46.8 22.0 L53.2 22.0 M47.8 20.0 L52.2 20.0 M47.8 22.0 L47.8 20.0 M50.0 22.0 L50.0 20.0 M52.2 22.0 L52.2 20.0 M30 160 Q50 120 70 160 M44 160 Q50 140 56 160 M50.0 0.0 L50.0 -10.0"/></svg>':''
- ov.innerHTML=`<i class="por14" style="${skin(c)}"></i>${afterimages}${hye||KOX14[p.sig]?'':`<i class="sig14 ${p.sig}14">${inner14(p,c)}</i>`}${KOX14[p.sig]?KOX14[p.sig](c):''}<b>${t('ko')}</b><span class="bub14">${dual(...p.win)}</span><em>${c.n} · ${(Array.isArray(c.sig)?c.sig[L()]:c.sig)||sigText(c.i)}</em><small>${dual('Toucher pour passer','Tap to skip')}</small>`
+ ov.innerHTML=`<i class="por14" style="${skin(c)}"></i>${afterimages}${hye||ANIM14[p.sig]?.ko?'':`<i class="sig14 ${p.sig}14">${inner14(p,c)}</i>`}${ANIM14[p.sig]?.ko?.(c)??''}<b>${t('ko')}</b><span class="bub14">${dual(...p.win)}</span><em>${c.n} · ${(Array.isArray(c.sig)?c.sig[L()]:c.sig)||sigText(c.i)}</em><small>${dual('Toucher pour passer','Tap to skip')}</small>`
  document.body.append(ov);ov.focus()
  if(p.sig==='fel')cut14(320) // Fêlure : signal interrompu au K.-O.
  await new Promise(r=>{const id=setTimeout(r,dur);ov.onclick=ov.onkeydown=()=>{clearTimeout(id);T.forEach(clearTimeout);uncut14();r()}})
@@ -1588,7 +1598,7 @@ async function impact(card,w,damage){
  const width=innerWidth,height=innerHeight,ratio=Math.min(devicePixelRatio,1.5)
  canvas.width=width*ratio;canvas.height=height*ratio;g.scale(ratio,ratio)
  canvas.className='strike';canvas.setAttribute('aria-hidden','true');document.body.append(canvas)
- const wind=(legend?570:260)/S.speed,tail=760/S.speed,start=performance.now(),own=NEW14.has(PERSO14[card.i]?.sig) // V14b : leur signature remplace aussi les anneaux et les éclats génériques
+ const wind=(legend?570:260)/S.speed,tail=760/S.speed,start=performance.now(),own=full14(PERSO14[card.i]?.sig) // V14b : leur signature remplace aussi les anneaux et les éclats génériques
  const points=Array.from({length:legend?66:34},()=>[Math.random()*6.283,Math.random(),Math.random()])
  function stroke(coords,c,size){
   g.beginPath();coords.forEach(([a,b],i)=>i?g.lineTo(a,b):g.moveTo(a,b));g.strokeStyle=c;g.lineWidth=size;g.stroke()
