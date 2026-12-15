@@ -64,3 +64,5 @@
 #ov .recap11 .actions11{padding:4px 0}
 #ov .recap11 .actions11 button{font-size:23px}
 @media(max-width:700px){.hand .card{touch-action:manipulation;user-select:none;-webkit-touch-callout:none}.recap11 h2 small{font-size:12px}.recap11 .round11{min-height:32px}.pick>.card{width:min(100%,23dvh)}}
+/* V14b.1 : appui long en combat (plateau, duel, K.-O.) sans sélection du texte ni menu du navigateur, sur toutes les largeurs */
+#app,#clash,.ko14{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
