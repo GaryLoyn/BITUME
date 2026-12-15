@@ -228,3 +228,5 @@ progress{accent-color:#e6ff3c;width:min(140px,40vw)}
 @keyframes rip6{0%,22%{transform:none}38%{filter:brightness(2)}100%{transform:translateY(var(--dir,-110%));opacity:0}}
 @keyframes rare6{40%{filter:drop-shadow(0 0 24px #ffcf39) brightness(1.4);transform:scale(1.04)}}
 }
+/* Optimisation mobile : visage de HYE 5081 du menu en copie réduite (800 px) sur petit écran ; l'original reste utilisé partout ailleurs */
+@media(max-width:700px){.city6>.face6.cr75m{background-image:url(hye5081-m.webp)!important}}

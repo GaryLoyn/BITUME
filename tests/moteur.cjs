@@ -7,7 +7,7 @@ const JEU = path.join(__dirname, '..', 'jeu', 'jeu.js')
 const HOOK = "S.ov={type:'menu'};render();"
 const EXPOSE = `
 globalThis.__b={S,CARDS,POOL,PERSO14,makeCardInstance,newPlayer,aiPick,resolve,side,rageCost,cost,cardLvl,loadSave,
- XP_REQ,TRAIN_COSTS,REWARD,START_OWNED,DEFAULT_XP,VERSION,MAX_STARS,deckStars,legal11,start,fight,endRound,
+ XP_REQ,TRAIN_COSTS,REWARD,START_OWNED,DEFAULT_XP,VERSION,MAX_STARS,skin,skin7,deckStars,legal11,start,fight,endRound,
  get save(){return save},get match(){return match},get log11(){return log11},get finalBlow(){return finalBlow}};`
 
 // Générateur pseudo-aléatoire déterministe (mulberry32) : mêmes duels à chaque exécution

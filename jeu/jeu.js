@@ -157,6 +157,11 @@ const rarity=i=>CARDS[i]?.myth?4:[3,0,2,1,0,3,1,0,1,0,3,2,2,0,2,1, 3,0,2,1,1,0,3
 const grades=()=>[dual('Commune','Common'),'Rare',dual('Épique','Epic'),dual('Légendaire','Legendary'),dual('Mythique','Mythic')]
 const palette=['#acefc9','#5bcaff','#ca88ff','#ffc841','#ff6ad5']
 const face=(i,l=cardLvl(i))=>`<i class="face6" style="${skin(makeCardInstance(i,l))}"></i>`
+// Optimisation mobile : tuiles et bandeau du menu — l'image n'est posée qu'à l'approche de l'écran (sans IntersectionObserver : tout de suite)
+const tard=style=>{const m=/background-image:(url\([^)]*\))/.exec(style);return m?`style="${style.replace(m[0],'background-image:none')}" data-bg="${m[1]}"`:`style="${style}"`}
+const voir14=typeof IntersectionObserver==='function'?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target;el.style.backgroundImage=el.dataset.bg;el.removeAttribute('data-bg');voir14.unobserve(el)}),{rootMargin:'300px'}):null
+function poser14(root){voir14?.disconnect();root?.querySelectorAll('[data-bg]').forEach(el=>{if(voir14)voir14.observe(el);else{el.style.backgroundImage=el.dataset.bg;el.removeAttribute('data-bg')}})}
+const faceTard=(i,l)=>`<i class="face6" ${tard(skin(makeCardInstance(i,l)))}></i>`
 const btn=(a,label,id='',ok=true,cls='')=>`<button class="${cls}" data-a="v6${a}" data-id="${id}" ${ok?'':'disabled'}>${label}</button>`
 function quests(){
  const v=progress()
@@ -536,8 +541,8 @@ function nav6(){
 const warning6=()=>valid()?'':`<p class="warn6">${dual('Ajuste ton équipe dans Collection : 25 étoiles et 2 Mythiques au plus.','Adjust your deck in Collection: 25 stars and 2 Mythics at most.')}</p>`
 function hub6(){
  const v=progress(),d=v.draft
- return `<div class="city6"><div><small>BITUME / ${VERSION}</small><h2>${dual('Le Panthéon des Clans','Pantheon of the Clans')}</h2><p>${v.nick||dual('Joueur','Player')}${prestigeTitle()} · Pass ${tier10()}/${PASS_MAX} · ${dual('Niv.','Lv.')} ${1+Math.floor(v.xp/150)} · ${names()[rank(v.elo)]} / ${v.elo} Elo</p><div class="btns"><button class="go" data-a="quick" ${valid()?'':'disabled'}>${t('play')}</button>${btn('tab',dual('Mon équipe','My deck')+' • '+deckStars()+'★','cards')}</div></div>${btn('tab',unlocked(0,'CR')?'Album • CR-001':dual('Cadeau • HYE 5081','Gift • HYE 5081'),'album',true,'gift75')}<i class="face6" style="${cr75}"></i></div>
- ${warning6()}<div class="tiles6">${[['league',dual('Ligue solo','Solo league'),names()[rank(v.elo)]+' / '+v.elo+' Elo',5],['draft',dual('Arène Draft','Draft arena'),d&&!d.closed?d.w+' / 7 • '+d.l+' / 3':dual('Choisis tes 4 cartes','Pick your 4 cards'),10],['packs','Boosters',v.opening?dual('À révéler','Reveal'):v.packs.reduce((a,b)=>a+b,0)+' × '+dual('disponible(s)','available'),13],['market',dual('Marché de Paris','Paris Market'),dailyReady()?dual('Cadeau du jour !','Daily gift!'):m8().frag+' ◆ fragments',VYE]].map(([k,n,label,i])=>btn('tab',`${face(i,4)}<div><b>${n}</b><small>${label} ↗</small></div>`,k)).join('')}</div>`
+ return `<div class="city6"><div><small>BITUME / ${VERSION}</small><h2>${dual('Le Panthéon des Clans','Pantheon of the Clans')}</h2><p>${v.nick||dual('Joueur','Player')}${prestigeTitle()} · Pass ${tier10()}/${PASS_MAX} · ${dual('Niv.','Lv.')} ${1+Math.floor(v.xp/150)} · ${names()[rank(v.elo)]} / ${v.elo} Elo</p><div class="btns"><button class="go" data-a="quick" ${valid()?'':'disabled'}>${t('play')}</button>${btn('tab',dual('Mon équipe','My deck')+' • '+deckStars()+'★','cards')}</div></div>${btn('tab',unlocked(0,'CR')?'Album • CR-001':dual('Cadeau • HYE 5081','Gift • HYE 5081'),'album',true,'gift75')}<i class="face6 cr75m" style="${cr75}"></i></div>
+ ${warning6()}<div class="tiles6">${[['league',dual('Ligue solo','Solo league'),names()[rank(v.elo)]+' / '+v.elo+' Elo',5],['draft',dual('Arène Draft','Draft arena'),d&&!d.closed?d.w+' / 7 • '+d.l+' / 3':dual('Choisis tes 4 cartes','Pick your 4 cards'),10],['packs','Boosters',v.opening?dual('À révéler','Reveal'):v.packs.reduce((a,b)=>a+b,0)+' × '+dual('disponible(s)','available'),13],['market',dual('Marché de Paris','Paris Market'),dailyReady()?dual('Cadeau du jour !','Daily gift!'):m8().frag+' ◆ fragments',VYE]].map(([k,n,label,i])=>btn('tab',`${faceTard(i,4)}<div><b>${n}</b><small>${label} ↗</small></div>`,k)).join('')}</div>`
 }
 function sub6(){
  const v=progress(),d=v.draft
@@ -854,6 +859,7 @@ function renderOv(){
   const body=page==='home'?hub6()+slots11(false)+`${survivalPanel(deckValid)}${feature()}<h2>${t('districts')}</h2>${map8(deckValid)}<details class="list8"><summary>${dual('Détails des quartiers','District details')}</summary><div class="bosses">${BOSSES.map(bossHTML).join('')}</div></details><details class="rules" ${!save.w&&!save.l?'open':''}><summary>${t('rules')}</summary><ul>${T[S.lang].rulesList.map(r=>`<li>${r}</li>`).join('')}</ul></details>`:page==='cards'?`<h2>${t('collection')} · ${t('deckCount',{n:save.deck.length})} <span class="star-cap ${stars>MAX_STARS?'over':''}">${t('starCap',{s:stars})}</span></h2><p class="hint">${t('colHint')}</p>${slots11(true)}<div class="deck">${CARDS.map(slotHTML).join('')}</div>`:sub6()
   el.innerHTML=`<div class="panel menu"><div class="head">${'<h1>Bitume</h1><span class="coin"><i>B</i>'+save.money+'</span></div>'}
   ${nav6()}${body}</div>`
+  poser14(el)
  }else if(o.type==='info'){
   const story13=tales[o.c.i]&&!o.c.delta?dual(tales[o.c.i],stories[o.c.i].split('|'))[o.c.lvl-1]:''
   el.innerHTML=`<div class="panel info insp13">${cardHTML(o.c,{bonus:o.bonus})}${story13?`<p class="story13">${story13}</p>`:''}${stats11(o.c.i)}<button data-a="close">${t('close')}</button></div>`;
@@ -1146,12 +1152,15 @@ console.assert(CARDS.length===57&&POOL.length===48&&POOL.every(i=>i<50)&&[forms,
 console.assert(tier10(5999)===29&&tier10(6000)===30&&tier10(99999)===30&&passReward(30)[0]==='D'&&passReward(10)[1]===2&&passReward(5)[1]===1&&v10().conq.length===8&&v10().conq.every(x=>x>=0&&x<=100)&&Object.values(v10().byCard).every(a=>a.length<=CARD_HIST_MAX),'V10A pass & conquest')
 const CLAN_KEYS=['volt','braise','minuit','acide','chrome','spectre','beton','venin']
 const FORM_COUNT=CARDS.reduce((s,c)=>s+(c.myth?0:c.maxLvl),0)
+// Optimisation mobile : une image par carte (jeu/cartes/<planche>-<x>-<y>.webp, découpée par scripts/decouper-planches.cjs)
+// au lieu de la planche entière ; 100 % 100 % reproduit exactement l'affichage de la case de la planche.
+const tuile=(planche,x,y)=>`background-image:url(cartes/${planche}-${x}-${y}.webp);background-size:100% 100%`
 // V7 : niv. 1 dans atlas_v7 (4×4, clan en ligne) ; evo_<clan> 3×4, 4★ → 2/3/4, 3★ → 2/ALT/3
 function skin7(c,alt=false){
  const j=c.i-16,row=j%4
- if(c.lvl===1)return `background-image:url(atlas_v7.webp);background-size:400% 400%;background-position:${row*100/3}% ${(c.c-4)*100/3}%`
+ if(c.lvl===1)return tuile('atlas_v7',row,c.c-4)
  const col=alt?1:c.maxLvl===3&&c.lvl===3?2:c.lvl-2
- return `background-image:url(evo_${CLAN_KEYS[c.c]}.webp);background-size:300% 400%;background-position:${col*50}% ${row*100/3}%`
+ return tuile('evo_'+CLAN_KEYS[c.c],col,row)
 }
 const EVO4_V9=[35,37,38,41,43,44,47,48] // ordre des cases de evo10b_4.webp
 console.assert(EVO4_V9.join()===CARDS.filter(c=>c.i>=34&&c.i<=49&&c.maxLvl===4).map(c=>c.i).join(),'V10B evo4 tiles')
@@ -1161,19 +1170,16 @@ const skin=c=>{
  if(c.i>=34&&c.i<=49){
   const level=Math.min(c.lvl||1,CARDS[c.i].maxLvl)
   const tile=level===4?EVO4_V9.indexOf(c.i):c.i-34
-  const rows=level===4?2:4
-  const file=level===1?'atlas_v9.webp':'evo10b_'+level+'.webp'
-  return `background-image:url(${file});background-size:400% ${rows*100}%;background-position:${tile%4*100/3}% ${Math.floor(tile/4)*100/(rows-1)}%`
+  return tuile(level===1?'atlas_v9':'evo10b_'+level,tile%4,Math.floor(tile/4))
  }
  if(c.i>=16)return skin7(c)
  const i=c.i,old=c.maxLvl===4&&c.lvl===2
  const name=old?'atlas':!i?'tri':'evolutions_'+['volt','braise','minuit','acide'][c.c]
  const x=old?i%4:c.lvl===1?0:c.isMax?2:1,y=old?c.c:i<4?Math.max(0,i-1):i%4
- const cols=old?4:3,rows=old?4:!i?1:i<4?3:4
- return `background-image:url(${name}.webp);background-size:${cols*100}% ${rows*100}%;background-position:${100*x/(cols-1)}% ${100*y/Math.max(1,rows-1)}%`
+ return tuile(name,x,y)
 }
-const strip=i=>Array.from({length:CARDS[i].maxLvl},(_,j)=>`<i class="volt ${cardLvl(i)===j+1?'current':''}" style="${skin(makeCardInstance(i,j+1))}"></i>`).join('')
-function feature(){return `<button class="feature" data-a="show" data-id="1"><div><small>BITUME / ${CARDS.length}</small><strong>${dual('Évolutions','Evolutions')}</strong>${dual('Explorer les '+FORM_COUNT+' formes','Explore all '+FORM_COUNT+' forms')} ➜</div><div class="strip">${strip(1)}</div></button>`}
+const strip=(i,differe=false)=>Array.from({length:CARDS[i].maxLvl},(_,j)=>{const st=skin(makeCardInstance(i,j+1));return `<i class="volt ${cardLvl(i)===j+1?'current':''}" ${differe?tard(st):`style="${st}"`}></i>`}).join('')
+function feature(){return `<button class="feature" data-a="show" data-id="1"><div><small>BITUME / ${CARDS.length}</small><strong>${dual('Évolutions','Evolutions')}</strong>${dual('Explorer les '+FORM_COUNT+' formes','Explore all '+FORM_COUNT+' forms')} ➜</div><div class="strip">${strip(1,true)}</div></button>`}
 let viewId=1,viewLv=1,queue=[]
 function showcase(i,n,up=false){
  viewId=i;viewLv=n
@@ -1284,7 +1290,7 @@ document.addEventListener('contextmenu',e=>{
 save.v115={pyraWins:save.cleared.includes(1)?1:0,done:[],...save.v115}
 const MYTH_FRAG=500,MYTH_COST=1000
 const MYTH_IDS=CARDS.filter(c=>c.myth).map(c=>c.i)
-const mythArt=tile=>`background-image:url(atlas_mythiques.webp);background-size:400% 200%;background-position:${tile%4*100/3}% ${Math.floor(tile/4)*100}%`
+const mythArt=tile=>tuile('atlas_mythiques',tile%4,Math.floor(tile/4))
 function goals115(){ // barres de progression par Mythique, à partir de données vérifiables de la sauvegarde
  const v=progress(),qs=quests(),doneQ=qs.filter((q,i)=>v.claims.includes(i)||q[1]>=q[2]).length
  return {

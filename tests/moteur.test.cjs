@@ -24,6 +24,20 @@ test('catalogue, constantes et vingt personnages animés (dix + six Volt + quatr
   Object.values(B.PERSO14).forEach(p => ['in', 'atk', 'win', 'lose'].forEach(k => assert.equal(p[k].length, 2, 'réplique fr + en')))
 })
 
+test('illustrations : chaque carte, à chaque niveau (et en édition ALT), pointe vers une image découpée existante', () => {
+  const { B } = charger(), vues = new Set()
+  const verifier = (style, quoi) => {
+    const m = /url\(([^)]+)\)/.exec(style); assert.ok(m, 'pas d\'image pour ' + quoi)
+    assert.ok(fs.existsSync(path.join(__dirname, '..', 'jeu', m[1])), `image absente pour ${quoi} : ${m[1]}`); vues.add(m[1])
+  }
+  for (const c of B.CARDS) {
+    if (c.myth) { verifier(B.skin(B.makeCardInstance(c.i)), c.n); continue }
+    for (let l = 1; l <= c.maxLvl; l++) verifier(B.skin(B.makeCardInstance(c.i, l)), `${c.n} ${l}★`)
+    if (c.i >= 16 && c.i < 32 && c.maxLvl === 3) verifier(B.skin7({ ...B.makeCardInstance(c.i, 3), lvl: 3 }, true), c.n + ' ALT')
+  }
+  assert.ok(vues.size > 150, 'nombre d\'images distinctes : ' + vues.size)
+})
+
 test('sauvegarde : nouveau joueur', () => {
   const { B } = charger()
   assert.deepEqual([...B.save.owned], [...B.START_OWNED])
