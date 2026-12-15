@@ -653,7 +653,10 @@ function fxText(e){
 
 /* ---------- sound ---------- */
 let AC;
-function snd(f,d=.12,type='square',vol=.06,to){if(S.muted)return;try{AC=AC||new AudioContext();const n=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(vol,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(AC.destination);o.start(n);o.stop(n+d)}catch{}}
+function snd(f,d=.12,type='square',vol=.06,to){if(S.muted)return;try{AC=AC||new AudioContext();const n=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(vol,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(master14());o.start(n);o.stop(n+d)}catch{}}
+let MASTER14 // V14b.1 : tous les sons passent par ce volume maître (0 si Son coupé), y compris ceux déjà programmés
+function master14(){if(!MASTER14){MASTER14=AC.createGain();MASTER14.gain.value=S.muted?0:1;MASTER14.connect(AC.destination)}return MASTER14}
+function mute14(){if(MASTER14&&AC){MASTER14.gain.cancelScheduledValues(0);MASTER14.gain.setValueAtTime(S.muted?0:1,AC.currentTime)}}
 const sfx={click:()=>snd(660,.05),tick:()=>snd(1200,.03,'square',.03),hit:()=>{snd(200,.4,'sawtooth',.18,40);snd(90,.3,'square',.12,30)},win:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,.18,'triangle',.1),i*110)),lose:()=>[392,330,262].forEach((f,i)=>setTimeout(()=>snd(f,.25,'triangle',.1),i*150)),round:()=>snd(330,.25,'sawtooth',.08,660)};
 
 /* ---------- rules engine ---------- */
@@ -944,7 +947,7 @@ async function clash(){
  const el=$('#clash');el.innerHTML=`<div class="arena">${blk(1)}<div class="radar11">${radar11(S.op)}<b>VS</b>${radar11(S.me)}</div>${blk(0)}<button class="next" data-a="next" hidden>${t('next')}</button></div>`;
  el.classList.add('show');render();
  if(S.me.pend.c.delta)await deltaEntrance();else if(S.me.pend.c.myth)await mythEntrance(S.me.pend.c);
- const P14=[S.me.pend.c,S.op.pend.c],who14=P14.findIndex(c=>PERSO14[c.i]);if(who14>=0){say14(who14,P14[who14],'in');ent14(who14,P14[who14])}
+ const P14=[S.me.pend.c,S.op.pend.c],who14=P14.findIndex(c=>PERSO14[c.i]);if(who14>=0)say14(who14,P14[who14],'in');P14.forEach((c,x)=>ent14(x,c)) // V14b.1 : les deux entrées en même temps, une seule bulle
  await wait(700);
  const nums=[...el.querySelectorAll('[data-to]')],t0=performance.now(),dur=1000/S.speed;
  await new Promise(done=>{const id=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/dur);nums.forEach(n=>n.textContent=Math.round(n.dataset.to*k));if(Math.random()<.4)sfx.tick();if(k>=1){clearInterval(id);done()}},30)});
@@ -1376,7 +1379,7 @@ function act(a,id){
 
  sfx.click();
  if(a==='lang'){S.lang=S.lang==='fr'?'en':'fr';store.set('cdb-lang',S.lang);render()}
- else if(a==='snd'){S.muted=!S.muted;store.set('cdb-mute',S.muted);render()}
+ else if(a==='snd'){S.muted=!S.muted;store.set('cdb-mute',S.muted);mute14();render()}
  else if(a==='fx'){S.calm=!S.calm;store.set('cdb-calm',S.calm);render()}
  else if(a==='spd'){S.speed=S.speed===1?2:1;store.set('cdb-speed',S.speed);render()}
  else if(a==='start'){if(run){run=null;survival()}else start(S.mode)}
@@ -1433,12 +1436,12 @@ const PERSO14={ // répliques [fr,en], effet signature, son synthétisé (k = in
  5:{in:['Mon territoire.','My turf.'],atk:['Tremble !','Tremble!'],win:['À genoux.','Kneel.'],lose:['Grrrr…','Grrrr…'],sig:'claw',son:k=>{sfx14('griffes',k);setTimeout(()=>sfx14('rugissement',k),330/S.speed)}}, // le rugissement tombe sur les griffes
  50:{in:['Contemple.','Behold.'],atk:['Éruption solaire.','Solar eruption.'],win:['Ainsi soit-il.','So be it.'],lose:['Intéressant.','Interesting.'],sig:'ecl',son:k=>sfx14('eruption',k)},
  // V14b — un représentant par clan restant
- 9:{in:['Regarde bien le chapeau.','Watch the hat.'],atk:['Abracadabra.','Abracadabra.'],win:['Tu regardais au mauvais endroit.','You were looking in the wrong place.'],lose:['Simple tour de passe…','Just a sleight of hand…'],sig:'mir',son:k=>sfx14('mirage',k)},
+ 9:{in:['Regarde bien le chapeau.','Watch the hat.'],atk:['Regarde ailleurs.','Look elsewhere.'],win:['Tu regardais au mauvais endroit.','You were looking in the wrong place.'],lose:['Même les magiciens se trompent…','Even magicians get it wrong…'],sig:'mir',son:k=>sfx14('mirage',k)},
  41:{in:['Expérience numéro 47 !','Experiment number 47!'],atk:['Pschitt !','Pschitt!'],win:['Ah… mauvais dosage !','Oops… wrong dosage!'],lose:['Note : moins de mousse.','Note to self: less foam.'],sig:'psc',son:k=>sfx14('chimie',k)},
  16:{in:['Trois rivets suffiront.','Three rivets will do.'],atk:['Décollage !','Liftoff!'],win:['J\'ai fabriqué ma propre liberté.','I built my own freedom.'],lose:['Je répare et je reviens.','I\'ll fix it and be back.'],sig:'riv',son:k=>sfx14('meca',k)},
  44:{in:['Chut.','Shh.'],atk:['Silence.','Silence.'],win:['Tu m\'entends encore ?','Can you still hear me?'],lose:['Friture sur la ligne…','Static on the line…'],sig:'fel',son:k=>sfx14('masque',k)},
  24:{in:['Casque obligatoire.','Hard hats on.'],atk:['Ça va secouer !','Brace yourself!'],win:['Paris tremble avec moi.','Paris shakes with me.'],lose:['Fissure superficielle.','Just a hairline crack.'],sig:'dal',son:k=>sfx14('faille',k)},
- 30:{in:['Ne me regarde pas.','Don\'t look at me.'],atk:['Fige !','Freeze!'],win:['Tu aurais dû fermer les yeux.','You should have closed your eyes.'],lose:['Simple mue.','Just shedding skin.'],sig:'bas',son:k=>sfx14('serpent',k)}
+ 30:{in:['Ne me regarde pas.','Don\'t look at me.'],atk:['Croise mon regard.','Meet my gaze.'],win:['Tu aurais dû fermer les yeux.','You should have closed your eyes.'],lose:['Simple mue.','Just shedding skin.'],sig:'bas',son:k=>sfx14('serpent',k)}
 }
 const NEW14=new Set(['mir','psc','riv','fel','dal','bas']) // V14b : entrée animée et effets sur la carte de l'attaquant
 let CUT14=null // Fêlure : coupure sonore brève. On ne touche jamais au réglage Son : on suspend puis on relance le moteur audio s'il tournait.
@@ -1446,6 +1449,7 @@ function cut14(ms){
  if(CUT14||S.muted||calm14()||typeof AC==='undefined'||!AC||AC.state!=='running')return
  const pause=AC.suspend().catch(()=>{});CUT14={pause,timer:setTimeout(uncut14,ms/S.speed)}
 }
+if(typeof document!=='undefined'&&document.addEventListener)document.addEventListener('visibilitychange',()=>uncut14()) // page masquée puis revenue : jamais de coupure qui traîne
 function uncut14(){ // appelée à la fin de la coupure, au K.-O. passé d'un clic et en fin de K.-O. : le son revient toujours
  if(!CUT14)return
  const {pause,timer}=CUT14;CUT14=null;clearTimeout(timer);pause.then(()=>AC.resume()).catch(()=>{})
@@ -1457,9 +1461,9 @@ function sfx14(kind,k=1){ // bruitages en couches : bruit filtré + oscillateurs
   AC=AC||new AudioContext();const n=AC.currentTime,R=AC.sampleRate
   if(!NOISE14){NOISE14=AC.createBuffer(1,R*2,R);const d=NOISE14.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}
   if(!REV14){const ir=AC.createBuffer(2,R*1.8,R);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3)}
-   REV14=AC.createConvolver();REV14.buffer=ir;const rg=AC.createGain();rg.gain.value=.5;REV14.connect(rg).connect(AC.destination)}
+   REV14=AC.createConvolver();REV14.buffer=ir;const rg=AC.createGain();rg.gain.value=.5;REV14.connect(rg).connect(master14())}
   const wet={moteur:.18,rugissement:.3,griffes:.15,eruption:.5,flash:.22,ko:.4}[kind]??.25
-  const out=AC.createGain();out.gain.value=.55+.45*k;out.connect(AC.destination);const send=AC.createGain();send.gain.value=wet;out.connect(send).connect(REV14)
+  const out=AC.createGain();out.gain.value=.55+.45*k;out.connect(master14());const send=AC.createGain();send.gain.value=wet;out.connect(send).connect(REV14)
   const env=(g,vol,at,dur,atk=.04)=>{g.gain.setValueAtTime(.0001,n+at);g.gain.exponentialRampToValueAtTime(vol,n+at+atk);g.gain.exponentialRampToValueAtTime(.0001,n+at+dur)}
   const noise=(type,f0,f1,q,vol,at,dur,atk,gate=0)=>{const src=AC.createBufferSource(),f=AC.createBiquadFilter(),g=AC.createGain();src.buffer=NOISE14;src.loop=true;src.playbackRate.value=.7+Math.random()*.6
    f.type=type;f.Q.value=q;f.frequency.setValueAtTime(f0,n+at);f.frequency.exponentialRampToValueAtTime(f1,n+at+dur);env(g,vol,at,dur,atk);let tail=g
@@ -1513,20 +1517,27 @@ function say14(x,c,key){ // une seule bulle à la fois, au-dessus de la carte : 
  const b=z.lastElementChild;setTimeout(()=>b.remove(),1300/S.speed)
 }
 const INNER14={ // V14b : éléments de chaque signature d'attaque (les pilotes gardent leur balisage)
- mir:c=>`<i class="sh" style="${skin(c)}"></i><b class="fog"></b>`,
- psc:()=>'<b class="flask"></b>'+'<b class="d"></b>'.repeat(4)+'<b class="stain"></b>',
- riv:()=>'<b class="g"></b>'.repeat(3)+'<b class="w"></b><b class="w r"></b><b class="sp"></b>',
- fel:()=>'<b class="glitch"></b><b class="line"></b>',
- dal:()=>'<b class="dust"></b><svg class="crack" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path class="o" pathLength="1" d="M2 11 L7 9 L9 13 L15 10 L19 12 L22 7 L27 10 L31 8 L34 14 L40 11 L44 12 L47 6 L53 9 L57 8 L60 13 L66 10 L70 11 L73 6 L79 9 L83 8 L86 14 L92 10 L98 11 M22 7 L20 2 M34 14 L33 19 M47 6 L50 1 M60 13 L63 18 M73 6 L71 2 M86 14 L89 19"/><path pathLength="1" d="M2 11 L7 9 L9 13 L15 10 L19 12 L22 7 L27 10 L31 8 L34 14 L40 11 L44 12 L47 6 L53 9 L57 8 L60 13 L66 10 L70 11 L73 6 L79 9 L83 8 L86 14 L92 10 L98 11 M22 7 L20 2 M34 14 L33 19 M47 6 L50 1 M60 13 L63 18 M73 6 L71 2 M86 14 L89 19"/></svg>',
+ mir:c=>`<i class="sh" style="${skin(c)}"><b class="ey"></b></i><b class="fog"></b><b class="td"></b><b class="td t2"></b>`,
+ psc:()=>'<b class="flask"></b>'+'<b class="d"></b>'.repeat(4)+'<b class="stain"></b>'+[...Array(7)].map((_,i)=>`<b class="bub" style="--bx:${[-.5,.4,-.2,.55,.05,-.45,.3][i]};--by:${[-.3,-.45,.35,.2,-.6,.25,.5][i]};--bs:${[.22,.16,.12,.2,.1,.14,.18][i]};--bd:${(.62+i*.035).toFixed(3)}"></b>`).join(''),
+ riv:()=>'<b class="g"></b>'.repeat(3)+'<b class="w"><i></i><i></i><i></i></b><b class="w r"><i></i><i></i><i></i></b><b class="sp"></b>',
+ fel:c=>`<i class="gh" style="${skin(c)}"></i><b class="glitch"></b><b class="line"></b>`,
+ dal:()=>'<b class="dust"></b>'+'<b class="db"></b>'.repeat(5)+'<svg class="crack" viewBox="0 0 100 20" preserveAspectRatio="none" aria-hidden="true"><path class="o" pathLength="1" d="M2 11 L7 9 L9 13 L15 10 L19 12 L22 7 L27 10 L31 8 L34 14 L40 11 L44 12 L47 6 L53 9 L57 8 L60 13 L66 10 L70 11 L73 6 L79 9 L83 8 L86 14 L92 10 L98 11 M22 7 L20 2 M34 14 L33 19 M47 6 L50 1 M60 13 L63 18 M73 6 L71 2 M86 14 L89 19"/><path pathLength="1" d="M2 11 L7 9 L9 13 L15 10 L19 12 L22 7 L27 10 L31 8 L34 14 L40 11 L44 12 L47 6 L53 9 L57 8 L60 13 L66 10 L70 11 L73 6 L79 9 L83 8 L86 14 L92 10 L98 11 M22 7 L20 2 M34 14 L33 19 M47 6 L50 1 M60 13 L63 18 M73 6 L71 2 M86 14 L89 19"/></svg>',
  bas:()=>'<svg class="snake" viewBox="0 0 100 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 15 C10 2 18 2 26 15 S42 28 50 15 S66 2 74 15 S90 28 98 15"/></svg><b class="eyes"></b>'
 }
 const KOX14={ // V14b : décor propre à chaque K.-O.
  mir:c=>`<i class="sh" style="${skin(c)}"></i><b class="hat"></b>`,
- psc:()=>'<b class="fo"></b>'.repeat(12),
- riv:()=>'<b class="w"></b><b class="w r"></b>'+[...Array(10)].map((_,i)=>`<b class="sp" style="left:${8+i*9.4}%;animation-delay:calc(var(--d14,2.4s) * ${(.2+(i*7%5)*.06).toFixed(2)})"></b>`).join(''),
+ psc:()=>'<b class="cloud"></b>'+[...Array(14)].map((_,i)=>`<b class="fo" style="--fx:${[-38,34,-26,30,-12,16,-40,42,-6,24,-30,8,36,-20][i]}vw;--fy:${[-30,-26,22,28,-38,-34,4,-6,30,34,-14,40,12,-24][i]}vh;--fs:${[1.6,1,.7,1.3,.8,1.1,.6,1.4,.9,.7,1.2,.6,1,.8][i]};animation-delay:calc(var(--d14,2.4s) * ${(.08+(i%5)*.03).toFixed(2)})"></b>`).join(''),
+ riv:()=>'<b class="w"><i></i><i></i><i></i></b><b class="w r"><i></i><i></i><i></i></b>'+[...Array(10)].map((_,i)=>`<b class="sp" style="left:${8+i*9.4}%;animation-delay:calc(var(--d14,2.4s) * ${(.2+(i*7%5)*.06).toFixed(2)})"></b>`).join(''),
  fel:()=>'<b class="line"></b><b class="nosig"></b>',
  dal:()=>'<svg class="crack" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M50 100 L46 80 L54 64 L44 48 L52 30 L47 12 M46 80 L24 70 L10 76 M54 64 L78 58 L92 66 M44 48 L28 38 M52 30 L70 22"/></svg>'+'<b class="chunk"></b>'.repeat(4),
  bas:()=>'<b class="stone"></b><svg class="crack" viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M50 18 L46 34 L56 48 L44 62 L52 80 M46 34 L32 40 M56 48 L70 44 M44 62 L30 72"/></svg>'
+}
+function snake14(A,B,ar){ // V14b.1 : serpent en pixels réels, tête qui suit le corps (offset-path)
+ const x0=A.left-ar.left+A.width/2,y0=A.top-ar.top+A.height*.32,x1=B.left-ar.left+B.width/2,y1=B.top-ar.top+B.height*.32,amp=A.height*.16,n=3
+ let d=`M${x0.toFixed(1)} ${y0.toFixed(1)}`
+ for(let i=0;i<n;i++){const a=i/n,b=(i+1)/n,xa=x0+(x1-x0)*a,xb=x0+(x1-x0)*b,ya=y0+(y1-y0)*a,yb=y0+(y1-y0)*b,s=i%2?1:-1
+  d+=` C${(xa+(xb-xa)*.33).toFixed(1)} ${(ya+s*amp).toFixed(1)} ${(xa+(xb-xa)*.66).toFixed(1)} ${(yb+s*amp).toFixed(1)} ${xb.toFixed(1)} ${yb.toFixed(1)}`}
+ return `<svg class="snake" viewBox="0 0 ${ar.width.toFixed(0)} ${ar.height.toFixed(0)}" aria-hidden="true"><path class="o" pathLength="1" d="${d}"/><path pathLength="1" d="${d}"/></svg><b class="head" style="offset-path:path('${d}')"><i></i></b><b class="eyes"></b>`
 }
 function ent14(x,c){ // V14b : courte entrée du personnage (0,7 s), sans masquer ses statistiques
  const p=PERSO14[c.i],z=$('#cz'+x);if(!p||!NEW14.has(p.sig)||!z||calm14())return
@@ -1540,6 +1551,7 @@ function sig14(x,c,k){ // effet signature ≤ 0,8 s
  const fx=document.createElement('i');fx.className=`sig14 ${p.sig}14 from${x}`;fx.style.cssText=`--k14:${k};--s14:${.8/S.speed}s;animation-duration:${.8/S.speed}s`
  fx.innerHTML=inner14(p,c)
  if(NEW14.has(p.sig)){const ar=a.getBoundingClientRect(),q=i=>$('#cz'+i+'>.card')?.getBoundingClientRect(),A=q(x),B=q(1-x) // V14b : effets calés sur les vraies cartes (PC, mobile, 9:16)
+  if(A&&B&&p.sig==='bas')fx.innerHTML=snake14(A,B,ar)
   if(A&&B)[['--wx',A.left-ar.left+A.width/2],['--wy',A.top-ar.top+A.height/2],['--lx',B.left-ar.left+B.width/2],['--ly',B.top-ar.top+B.height/2],['--cw',A.width],['--ch',A.height]].forEach(([k,v])=>fx.style.setProperty(k,v+'px')),fx.style.setProperty('--dir',B.left>=A.left?1:-1)}
  if(p.sig==='ecl'){const z=$('#clash');z?.classList.add('ts'+x);setTimeout(()=>z?.classList.remove('ts'+x),700/S.speed)} // KAÏROS : le temps s'arrête autour de lui
  if(NEW14.has(p.sig)){const z=$('#clash'),cl='ak-'+p.sig+x;z.style.setProperty('--s14',.8/S.speed+'s');z.classList.add(cl);setTimeout(()=>z.classList.remove(cl),800/S.speed)} // V14b : la carte de l'attaquant joue aussi

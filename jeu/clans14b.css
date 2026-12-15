@@ -136,3 +136,72 @@
 /* Effets réduits / mouvement réduit : pas d'entrée ni d'effet sur la carte */
 .calm13 #clash .cz.in14>.card,.calm13 #clash[class*="ak-"] .cz>.card{animation:none!important}
 @media (prefers-reduced-motion:reduce){#clash .cz.in14>.card,#clash[class*="ak-"] .cz>.card{animation:none!important}}
+
+/* ================= V14b.1 — finitions artistiques (ces règles complètent ou remplacent celles du dessus) ================= */
+/* MIRO : l'ombre se détache, se retourne, s'étire vers l'adversaire et l'avale ; ses yeux brillent */
+.mir14>.sh{animation:mirsh2 var(--s14,.8s) cubic-bezier(.45,0,.25,1) both;transform-origin:50% 100%}
+@keyframes mirsh2{0%{opacity:0;left:var(--wx);scale:.9;skew:0deg}10%{opacity:.95;translate:calc(-50% + var(--dir) * var(--cw) * .12) -50%;skew:calc(var(--dir) * -14deg)}
+ 24%{left:var(--wx);rotate:calc(var(--dir) * -8deg);scale:1 1.08}32%{rotate:calc(var(--dir) * 6deg)}
+ 60%{left:var(--lx);scale:1.5 1.15;skew:calc(var(--dir) * 18deg);rotate:0deg}74%{scale:1.9 1.35;skew:0deg;opacity:.9}100%{left:var(--lx);opacity:0;scale:2.2 1.5}}
+.mir14>.sh>.ey{position:absolute;left:28%;right:28%;top:30%;height:10%;background:radial-gradient(circle at 20% 50%,#f6d9ff 0 2px,#c86bff 3px,#0000 7px),radial-gradient(circle at 80% 50%,#f6d9ff 0 2px,#c86bff 3px,#0000 7px);
+ filter:brightness(1000%) drop-shadow(0 0 5px #c86bff);animation:mirey var(--s14,.8s) steps(1) both}
+@keyframes mirey{0%,12%{opacity:0}14%,40%{opacity:1}42%{opacity:0}46%,100%{opacity:1}}
+.mir14>.td{left:var(--lx);top:var(--ly);width:calc(var(--cw) * 1.1);height:calc(var(--cw) * .22);border-radius:50%;translate:-50% -50%;
+ background:radial-gradient(ellipse at 0 50%,#0b0212 0 30%,#3b0f5888 55%,#0000 70%);rotate:30deg;opacity:0;animation:mirtd var(--s14,.8s) ease-out both}
+.mir14>.td.t2{rotate:-35deg;animation-delay:calc(var(--s14,.8s) * .04)}
+@keyframes mirtd{0%,52%{opacity:0;scale:.2 1}70%{opacity:.95;scale:1.3 1}100%{opacity:0;scale:1.6 .6}}
+/* PROF. PSCHITT : mousse organique, bulles qui gonflent puis éclatent */
+.psc14>.stain{border-radius:41% 59% 47% 53% / 55% 43% 57% 45%;animation:pscst2 var(--s14,.8s) ease-out both}
+@keyframes pscst2{0%,60%{opacity:0;scale:.2;border-radius:50%}75%{opacity:.95;scale:1;border-radius:41% 59% 47% 53% / 55% 43% 57% 45%}88%{border-radius:58% 42% 55% 45% / 45% 58% 42% 55%}100%{opacity:0;scale:1.3;rotate:25deg}}
+.psc14>.bub{left:calc(var(--lx) + var(--bx) * var(--cw));top:calc(var(--ly) + var(--by) * var(--ch));width:calc(var(--cw) * var(--bs));aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+ background:radial-gradient(circle at 32% 30%,#fff 0 14%,#e9ff8c55 30%,#7dff5a33 62%,#c6ff3c 66%,#0000 72%);opacity:0;animation:pscbub calc(var(--s14,.8s) * .36) ease-out both;animation-delay:calc(var(--s14,.8s) * var(--bd))}
+@keyframes pscbub{0%{opacity:0;scale:.2}55%{opacity:1;scale:1}75%{opacity:1;scale:1.15}80%{opacity:.9;scale:1.35;filter:brightness(2)}100%{opacity:0;scale:1.6}}
+.psck14>.cloud{position:absolute;z-index:1;left:50%;top:58%;width:min(70vw,60vh);height:min(36vw,30vh);translate:-50% -50%;border-radius:50%;
+ background:radial-gradient(circle at 30% 40%,#f4ffd6 0 12%,#0000 30%),radial-gradient(circle at 65% 35%,#e9ffb8 0 14%,#0000 34%),radial-gradient(circle at 50% 70%,#c9ff7a 0 22%,#0000 50%),radial-gradient(ellipse,#7dff5a66,#0000 70%);
+ filter:blur(2px);animation:psccl var(--d14,2.4s) ease-out both}
+@keyframes psccl{0%,10%{opacity:0;scale:.2}30%{opacity:.95;scale:1.05}60%{scale:1}100%{opacity:0;scale:1.25}}
+.psck14>.fo{scale:var(--fs,1);background:radial-gradient(circle at 32% 30%,#fff 0 12%,#f0ffb055 28%,#7dff5a33 60%,#d9ff5a 64%,#0000 70%);animation:pscfo2 var(--d14,2.4s) cubic-bezier(.2,.8,.3,1) both}
+@keyframes pscfo2{0%{opacity:0;translate:-50% -50%}12%{opacity:1}55%{opacity:1;translate:calc(-50% + var(--fx) * .8) calc(-50% + var(--fy) * .8)}62%{opacity:1;filter:brightness(2.2);scale:calc(var(--fs,1) * 1.3)}68%,100%{opacity:0;translate:calc(-50% + var(--fx)) calc(-50% + var(--fy));scale:calc(var(--fs,1) * 1.6)}}
+/* RIVET : ailes articulées (trois plaques rivetées qui se déplient l'une après l'autre) */
+.riv14>.w,.rivk14>.w{background:none;clip-path:none;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 12px #5fd6ff)}
+.riv14>.w>i,.rivk14>.w>i{position:absolute;right:0;top:35%;height:34%;transform-origin:100% 50%;border-radius:2px 40% 40% 2px / 2px 50% 50% 2px;
+ background:radial-gradient(circle at 88% 50%,#2a2f38 0 3px,#0000 4px),radial-gradient(circle at 70% 50%,#2a2f38 0 2px,#0000 3px),linear-gradient(180deg,#f4f8fc,#aab6c4 45%,#5b6675 100%);
+ box-shadow:inset 0 -2px 0 #3b4350,inset 0 2px 0 #fff;animation:rivpl var(--s14,.8s) cubic-bezier(.3,1.5,.5,1) both}
+.riv14>.w>i:nth-child(1),.rivk14>.w>i:nth-child(1){width:100%;--a:-26deg;animation-delay:0s}
+.riv14>.w>i:nth-child(2),.rivk14>.w>i:nth-child(2){width:84%;--a:-4deg;animation-delay:calc(var(--s14,.8s) * .05)}
+.riv14>.w>i:nth-child(3),.rivk14>.w>i:nth-child(3){width:66%;--a:20deg;animation-delay:calc(var(--s14,.8s) * .1)}
+@keyframes rivpl{0%,30%{rotate:0deg;scale:.3 1}48%{rotate:var(--a);scale:1}100%{rotate:var(--a);scale:1}}
+.rivk14>.w>i{animation-duration:var(--d14,2.4s)}
+.rivk14>.w{animation:rivkw2 var(--d14,2.4s) cubic-bezier(.3,1.4,.4,1) both}
+@keyframes rivkw2{0%,6%{opacity:0;rotate:-40deg}24%{opacity:1;rotate:0deg}100%{opacity:1;rotate:0deg}}
+/* FÊLURE : disparition spectrale en tranches, fantôme qui traverse l'arène */
+#clash.ak-fel0 #cz0>.card,#clash.ak-fel1 #cz1>.card{animation:felcard2 var(--s14,.8s) steps(16) both}
+@keyframes felcard2{0%,8%{opacity:1;clip-path:inset(0 0 0 0)}14%{clip-path:inset(0 0 55% 0);translate:-3px 0}20%{clip-path:inset(30% 0 20% 0);translate:4px 0;opacity:.7}
+ 26%{clip-path:inset(60% 0 0 0);opacity:.4}32%,48%{opacity:0;clip-path:inset(100% 0 0 0)}54%{opacity:.6;clip-path:inset(0 0 60% 0);filter:hue-rotate(60deg)}
+ 60%{opacity:1;clip-path:inset(0 0 0 0);translate:-4px 0;filter:none}66%,100%{opacity:1;translate:0 0;clip-path:inset(0 0 0 0)}}
+.fel14>.gh{left:var(--wx);top:var(--wy);width:var(--cw);aspect-ratio:1;translate:-50% -50%;border-radius:12px;background-size:cover;background-position:center 20%;
+ filter:grayscale(1) brightness(1.4) sepia(1) hue-rotate(190deg) saturate(3) blur(1px);mix-blend-mode:screen;opacity:0;animation:felgh var(--s14,.8s) linear both}
+@keyframes felgh{0%,18%{opacity:0;left:var(--wx);scale:1}26%{opacity:.75}40%{opacity:.5;scale:1.15 .9}52%{left:var(--lx);opacity:.6;scale:.9 1.15}60%{opacity:0;left:var(--lx)}100%{opacity:0}}
+/* DALLE : fissure plus profonde, éclats projetés, l'arène encaisse le poids */
+.dal14>.crack path.o{stroke-width:6.5;stroke:#140904}
+.dal14>.crack path{stroke-width:1.6}
+.dal14>.db{left:calc(var(--wx) + (var(--lx) - var(--wx)) * .5);top:calc(min(var(--wy),var(--ly)) - var(--ch) * .22);width:calc(var(--cw) * .09);aspect-ratio:1;
+ background:linear-gradient(#5a5a62,#26262b);clip-path:polygon(10% 0,100% 20%,80% 100%,0 70%);opacity:0;animation:daldb calc(var(--s14,.8s) * .45) cubic-bezier(.2,.7,.5,1) both;animation-delay:calc(var(--s14,.8s) * .5)}
+.dal14>.db:nth-child(2){left:calc(var(--wx) + (var(--lx) - var(--wx)) * .2);--dx:-30px;animation-delay:calc(var(--s14,.8s) * .42)}
+.dal14>.db:nth-child(3){left:calc(var(--wx) + (var(--lx) - var(--wx)) * .4);--dx:20px}
+.dal14>.db:nth-child(4){left:calc(var(--wx) + (var(--lx) - var(--wx)) * .65);--dx:-18px;animation-delay:calc(var(--s14,.8s) * .58)}
+.dal14>.db:nth-child(5){left:calc(var(--wx) + (var(--lx) - var(--wx)) * .85);--dx:26px;animation-delay:calc(var(--s14,.8s) * .66)}
+@keyframes daldb{0%{opacity:1;translate:-50% 0;rotate:0deg}60%{translate:calc(-50% + var(--dx,10px)) calc(var(--ch) * -.35);rotate:160deg}100%{opacity:0;translate:calc(-50% + var(--dx,10px) * 1.4) calc(var(--ch) * -.1);rotate:300deg}}
+#clash.ak-dal0 .arena,#clash.ak-dal1 .arena{animation:dalquake calc(var(--s14,.8s) * .22) steps(4) both;animation-delay:calc(var(--s14,.8s) * .35)}
+@keyframes dalquake{25%{translate:0 6px}50%{translate:-4px -3px}75%{translate:3px 2px}100%{translate:0 0}}
+.dalk14>.crack{stroke-width:1.4}
+/* BASILIC : corps sinueux en pixels réels, vraie tête qui suit le corps, regard, frappe */
+.bas14>.snake{inset:0;left:0;top:0;width:100%;height:100%;scale:1;overflow:visible;fill:none;stroke-linecap:round;filter:drop-shadow(0 0 10px #10b981);animation:basn2 var(--s14,.8s) both}
+.bas14>.snake path{stroke:#3dff9a;stroke-width:5;stroke-dasharray:1;stroke-dashoffset:1;animation:basd var(--s14,.8s) cubic-bezier(.4,0,.3,1) both}
+.bas14>.snake path.o{stroke:#0b3d26;stroke-width:11}
+@keyframes basd{0%{stroke-dashoffset:1}62%{stroke-dashoffset:.32}70%{stroke-dashoffset:.3}78%,100%{stroke-dashoffset:0}}
+@keyframes basn2{0%{opacity:0}6%{opacity:1}90%{opacity:1}100%{opacity:0}}
+.bas14>.head{left:0;top:0;width:28px;height:20px;offset-distance:0%;offset-rotate:auto;opacity:0;
+ background:linear-gradient(90deg,#0b3d26,#1f9e5f 60%,#3dff9a);clip-path:polygon(0 15%,62% 0,100% 50%,62% 100%,0 85%);filter:drop-shadow(0 0 6px #3dff9a);animation:bash var(--s14,.8s) cubic-bezier(.4,0,.3,1) both}
+.bas14>.head>i{position:absolute;left:52%;top:22%;width:7px;height:7px;border-radius:50%;background:#eaffb0;box-shadow:0 7px 0 #eaffb0}
+@keyframes bash{0%{offset-distance:0%;opacity:0}6%{opacity:1}62%{offset-distance:68%}70%{offset-distance:70%;scale:1.2}78%,100%{offset-distance:100%;scale:1.35}92%{opacity:1}100%{opacity:0}}
