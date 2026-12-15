@@ -205,3 +205,5 @@
  background:linear-gradient(90deg,#0b3d26,#1f9e5f 60%,#3dff9a);clip-path:polygon(0 15%,62% 0,100% 50%,62% 100%,0 85%);filter:drop-shadow(0 0 6px #3dff9a);animation:bash var(--s14,.8s) cubic-bezier(.4,0,.3,1) both}
 .bas14>.head>i{position:absolute;left:52%;top:22%;width:7px;height:7px;border-radius:50%;background:#eaffb0;box-shadow:0 7px 0 #eaffb0}
 @keyframes bash{0%{offset-distance:0%;opacity:0}6%{opacity:1}62%{offset-distance:68%}70%{offset-distance:70%;scale:1.2}78%,100%{offset-distance:100%;scale:1.35}92%{opacity:1}100%{opacity:0}}
+.bas14>.head{width:calc(var(--cw) * .3);height:calc(var(--cw) * .2);margin:calc(var(--cw) * -.1) 0 0 calc(var(--cw) * -.15)}
+.bas14>.head>i{width:calc(var(--cw) * .045);height:calc(var(--cw) * .045);box-shadow:0 calc(var(--cw) * .085) 0 #eaffb0,0 0 6px #fff}
