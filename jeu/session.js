@@ -57,5 +57,9 @@ async function startCloud12(){
  script12('jeu.js')
 }
 if(!params12.has('cloud'))script12('invite.js',()=>script12('jeu.js'))
-else startCloud12().catch(()=>{document.querySelector('#guest12').textContent='← Connexion requise / Sign in'})
+else{ // partie en ligne seulement : Supabase (≈ 220 Ko) n'est plus chargé pour les invités
+ const charger12=src=>new Promise((ok,ko)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>ko(Error('LOAD '+src));document.body.append(s)})
+ ;['../config.js','../supabase.js','../cloud.js'].reduce((p,src)=>p.then(()=>charger12(src)),Promise.resolve())
+  .then(startCloud12).catch(()=>{document.querySelector('#guest12').textContent='← Connexion requise / Sign in'})
+}
 
