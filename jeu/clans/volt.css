@@ -38,21 +38,20 @@
  border:calc(2px + 5px * var(--k14,1)) solid var(--vc);box-shadow:0 0 12px var(--vc),inset 0 0 10px #1f8bff;opacity:0;animation:nayring var(--s14,.8s) cubic-bezier(.3,0,.4,1) both}
 .nay14>.ring.r2{animation-delay:calc(var(--s14,.8s) * .07)}
 .nay14>.ring.r3{animation-delay:calc(var(--s14,.8s) * .14)}
-@keyframes nayring{0%,14%{opacity:0;scale:.2}22%{opacity:1;scale:.8}70%{left:var(--lx);top:var(--ly);opacity:.9;scale:1.8}100%{left:var(--lx);top:var(--ly);opacity:0;scale:2.6}}
+@keyframes nayring{0%,14%{opacity:0;scale:.2}22%{opacity:1;scale:.8;translate:-50% -50%}70%{translate:calc(-50% + var(--lx) - var(--wx)) calc(-50% + var(--ly) - var(--wy) + var(--ch) * .22);opacity:.9;scale:1.8}100%{translate:calc(-50% + var(--lx) - var(--wx)) calc(-50% + var(--ly) - var(--wy) + var(--ch) * .22);opacity:0;scale:2.6}} /* translate : composité, sans recalcul de mise en page */
 .nay14>.cup{left:var(--lx);top:var(--ly);width:calc(var(--cw) * 1.2);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#fff 0 12%,var(--vc) 30%,#0000 62%);opacity:0;animation:naycup var(--s14,.8s) ease-out both}
 @keyframes naycup{0%,66%{opacity:0;scale:.3}74%{opacity:calc(.5 + .5 * var(--k14,1));scale:1}100%{opacity:0;scale:1.4}}
 
 /* --- RÉCIF · TSUNAMI : la marée (hauteur selon la manche), la chaîne, la vague --- */
-.rec14>.tide{left:0;right:0;bottom:0;height:calc(var(--tide,.3) * 100%);background:linear-gradient(#5fd6ffcc,#0a3d6bee 60%,#04162ef5);border-top:3px solid #dff8ff;
- box-shadow:0 -6px 18px #3ac8ff88;transform-origin:50% 100%;opacity:0;animation:rectide var(--s14,.8s) ease-in-out both}
-.rec14>.tide.haute{border-top-width:5px;box-shadow:0 -10px 30px #9beaff}
+.rec14>.tide{left:0;right:0;bottom:0;height:calc(var(--tide,.3) * 100%);background:linear-gradient(#5fd6ffcc,#0a3d6bee 60%,#04162ef5);border-top:3px solid #dff8ff;transform-origin:50% 100%;will-change:transform,opacity;opacity:0;animation:rectide var(--s14,.8s) ease-in-out both}
+.rec14>.tide.haute{border-top-width:5px;border-top-color:#fff}
 @keyframes rectide{0%{opacity:0;scale:1 0}30%{opacity:.6;scale:1 1}80%{opacity:.5}100%{opacity:0;scale:1 1.05}} /* l'eau reste translucide : cartes et statistiques lisibles */
 .rec14>.chain{height:8px;transform-origin:0 50%;translate:0 -50%;background:repeating-linear-gradient(90deg,#cfd8de 0 10px,#0000 10px 13px,#8e9aa3 13px 23px,#0000 23px 26px);
  filter:drop-shadow(0 0 3px var(--vc));opacity:0;animation:recchain var(--s14,.8s) ease-out both}
 @keyframes recchain{0%{opacity:0;scale:0 1}18%{opacity:1}45%{scale:1 1;opacity:1}60%,100%{opacity:0;scale:1 1}}
 .rec14>.wave{left:var(--wx);top:var(--ly);width:calc(var(--cw) * 1.8);height:calc(var(--ch) * .8);translate:-50% -50%;border-radius:55% 55% 10% 10%;
  background:radial-gradient(ellipse at 50% 100%,#f2fdff 0 16%,#7fe4ff 30%,#1677c9aa 50%,#0000 66%);opacity:0;animation:recwave var(--s14,.8s) cubic-bezier(.5,0,.3,1) both}
-@keyframes recwave{0%,35%{opacity:0;scale:.4}50%{opacity:calc(.6 + .4 * var(--k14,1))}80%{left:var(--lx);opacity:1;scale:1.15}100%{left:var(--lx);opacity:0;scale:1.4}}
+@keyframes recwave{0%,35%{opacity:0;scale:.4;translate:-50% -50%}50%{opacity:calc(.6 + .4 * var(--k14,1))}80%{translate:calc(-50% + var(--lx) - var(--wx)) -50%;opacity:1;scale:1.15}100%{translate:calc(-50% + var(--lx) - var(--wx)) -50%;opacity:0;scale:1.4}}
 .rec14>.crest{left:var(--lx);top:calc(var(--ly) - var(--ch) * .55);width:calc(var(--cw) * 2.2);height:calc(var(--ch) * .3);translate:-50% 0;border-radius:50%;
  background:radial-gradient(ellipse at 50% 100%,#fff 0 25%,#8feaff 45%,#0000 70%);opacity:0;animation:reccrest var(--s14,.8s) ease-out both}
 @keyframes reccrest{0%,55%{opacity:0;translate:-50% 30%}75%{opacity:1;translate:-50% 0}100%{opacity:0;translate:-50% 40%}}
@@ -64,7 +63,7 @@
 @keyframes botgf{0%{height:0}55%{height:calc(100% - 2px)}100%{height:calc(100% - 2px)}}
 .bot14>.ram{left:var(--wx);top:var(--wy);width:calc(var(--cw) * .5);height:calc(var(--cw) * .34);translate:-50% -50%;border-radius:10px;
  background:linear-gradient(160deg,#eef4f7,#8a99a3 45%,#3c4850);box-shadow:0 0 0 3px #1b252c,0 0 16px var(--vc);opacity:0;animation:botram var(--s14,.8s) cubic-bezier(.7,0,.9,.6) both}
-@keyframes botram{0%,40%{opacity:0;scale:.6}48%{opacity:1;scale:1}72%{left:var(--lx);top:var(--ly);scale:1.1}100%{left:var(--lx);top:var(--ly);opacity:0;scale:1.2}}
+@keyframes botram{0%,40%{opacity:0;scale:.6;translate:-50% -50%}48%{opacity:1;scale:1;translate:-50% -50%}72%{translate:calc(-50% + var(--lx) - var(--wx)) calc(-50% + var(--ly) - var(--wy));scale:1.1}100%{translate:calc(-50% + var(--lx) - var(--wx)) calc(-50% + var(--ly) - var(--wy));opacity:0;scale:1.2}}
 .bot14>.shock{left:var(--lx);top:var(--ly);width:calc(var(--cw) * .9);aspect-ratio:1;translate:-50% -50%;border-radius:50%;border:4px solid #e6eef2;opacity:0;animation:botsh var(--s14,.8s) ease-out both}
 .bot14>.shock.s2{border-color:var(--vc);animation-delay:calc(var(--s14,.8s) * .06)}
 @keyframes botsh{0%,70%{opacity:0;scale:.3}76%{opacity:1}100%{opacity:0;scale:1.9}}

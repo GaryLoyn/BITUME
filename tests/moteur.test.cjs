@@ -10,7 +10,7 @@ const N = Number(process.env.BITUME_DUELS || 10000)
 
 test('catalogue, constantes et seize personnages animés (dix + six Volt)', () => {
   const { B } = charger()
-  assert.equal(B.VERSION, '14b.1')
+  assert.equal(B.VERSION, '14c')
   assert.equal(B.CARDS.length, 57)
   assert.deepEqual([...B.XP_REQ], [0, 40, 100, 180])
   assert.deepEqual({ ...B.REWARD }, { win: 30, draw: 15, lose: 10 })

@@ -143,7 +143,7 @@ function loadSave(){
 let save=loadSave();
 
 // Ascension · V6
-const VERSION='14b.1' // seul endroit où changer le numéro affiché dans le jeu
+const VERSION='14c' // seul endroit où changer le numéro affiché dans le jeu
 let page='home',lastResult='',match='solo',finalBlow=-1,enemyRating=0,labHand=[],labMirror=false
 const fresh=()=>({elo:350,high:350,claims:[],xp:0,volt:0,ko:0,avatar:0,nick:'',wins:0,losses:0,draws:0,packs:[1,0,0],draft:null,opening:null,prizes:[],opened:0})
 save.v6={...fresh(),...save.v6}

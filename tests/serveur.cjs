@@ -6,16 +6,17 @@ const ROOT = process.env.BITUME_ROOT || path.join(__dirname, '..') // BITUME_ROO
 const HOOK = "S.ov={type:'menu'};render();"
 // Scènes de test : même principe que le mode Réalisateur (vraie manche du Labo, finish() n'écrit rien), réservé aux tests
 const SCENES = `
-function scene14T({atk,def,hp=12,volts=12,myV=0,opV=0,koOnly=false}){
+function scene14T({atk,def,hp=12,volts=12,myV=0,opV=0,koOnly=false,round=4}){
  clearTimeout(S.clashTimer);stopTimer();log11=[];before11={q:quests().map(q=>q[1]),pts:v10().pts,frag:m8().frag,xp:progress().xp};match='lab';finalBlow=-1;run=null;S.mode=null;labHand=[atk];labMirror=false;page='lab'
- S.me=newPlayer([atk],9);S.op=newPlayer([def],9);S.op.hand.forEach(c=>c.cpu=true);S.opName='Test'
+ S.me=newPlayer([atk],9);S.op=newPlayer([def],9);S.op.hand.forEach(c=>c.cpu=true);S.opName='Labo · Démo'
  S.me.volts=S.op.volts=volts;S.me.hp=S.op.hp=hp
  const bet=(p,v)=>({c:p.hand[0],v:Math.max(0,Math.min(v,p.volts)),rage:false})
- S.me.pend=bet(S.me,myV);S.op.pend=bet(S.op,opV);S.round=4;S.first='me';S.opFirst=false;S.ov=null;S.msg=null;S.sel=null
+ S.me.pend=bet(S.me,myV);S.op.pend=bet(S.op,opV);S.round=round;S.first='me';S.opFirst=false;S.ov=null;S.msg=null;S.sel=null
  if(koOnly)S.op.hp=0
 }
 window.__T={S,CARDS,PERSO14,
- manche:async o=>{scene14T(o);render();await clash();clearTimeout(S.clashTimer);await wait(300);S.phase='done';endRound();while(S.phase!=='end'||!S.ov)await wait(100)},
+ manche:async o=>{scene14T(o);render();await clash();clearTimeout(S.clashTimer);await wait(300);if((o.round??4)<4){S.phase='wait';$('#clash').classList.remove('show');return} // manches 1 à 3 : on s'arrête après le combat (pas de manche suivante)
+ S.phase='done';endRound();while(S.phase!=='end'||!S.ov)await wait(100)},
  ko:async o=>{scene14T({...o,koOnly:true});render();await finish()}};`
 
 function serveur() {

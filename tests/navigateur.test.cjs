@@ -47,12 +47,12 @@ async function page(viewport = { width: 375, height: 812 }) {
 }
 const skip = () => !playwright && 'Playwright absent : npm install dans tests/ ou PLAYWRIGHT_DIR'
 
-test('version 14b.1 affichée (accueil et jeu) ; mode Réalisateur absent du jeu normal', { skip: skip() }, async () => {
+test('version 14c affichée (accueil et jeu) ; mode Réalisateur absent du jeu normal', { skip: skip() }, async () => {
   const { p, ctx } = await page()
-  assert.match(await p.locator('.city6 small').innerText(), /14b\.1/)
+  assert.match(await p.locator('.city6 small').innerText(), /14c/)
   assert.equal(await p.evaluate(() => !!document.querySelector('script[src*=realisateur]') || !!window.BITUME), false)
   await p.goto(base + '/index.html')
-  assert.match(await p.locator('header b').innerText(), /V14b\.1/)
+  assert.match(await p.locator('header b').innerText(), /V14c/)
   await ctx.close()
 })
 
@@ -168,3 +168,32 @@ test('Volt : Naya et VYE GOLD montrent le Flux rendu en perdant ; B-12 montre so
   assert.match(r.cls, /tide haute/); assert.match(r.cls, /crest/)
   assert.deepEqual(erreurs, []); await ctx.close()
 })
+
+test('Récif : la marée monte à chaque manche (1 à 4), marée haute seulement en manche 4', { skip: skip() }, async () => {
+  const { p, erreurs, ctx } = await page()
+  const niveaux = []
+  for (const round of [1, 2, 3, 4]) niveaux.push(await p.evaluate(async round => {
+    let v = null; const o = new MutationObserver(() => { const t = document.querySelector('.rec14>.tide'); if (t && v === null) v = { tide: +t.style.getPropertyValue('--tide'), haute: t.classList.contains('haute') } })
+    o.observe(document.body, { subtree: true, childList: true }); window.__T.S.speed = 3; await window.__T.manche({ atk: 2, def: 8, myV: 12, round }); o.disconnect(); return v
+  }, round))
+  assert.deepEqual(niveaux.map(n => n.haute), [false, false, false, true])
+  for (let i = 1; i < 4; i++) assert.ok(niveaux[i].tide > niveaux[i - 1].tide, 'la marée monte : ' + niveaux.map(n => n.tide))
+  assert.deepEqual(erreurs, []); await ctx.close()
+})
+for (const mode of ['Effets réduits (bouton Effets)', 'animations réduites (réglage du téléphone)'])
+  test(`Volt en ${mode} : étiquette fixe, aucune animation de signature ni de K.-O., aucune erreur`, { skip: skip() }, async () => {
+    const { p, erreurs, ctx } = await page()
+    if (mode.startsWith('Effets')) { await p.click('#fxBtn'); assert.equal(await p.evaluate(() => window.__T.S.calm), true) } else await p.emulateMedia({ reducedMotion: 'reduce' })
+    for (const id of [1, 2, 3, 34, 35, 32]) {
+      const r = await p.evaluate(async id => {
+        const vu = { calm: '', sig: 0, tag: 0 }
+        const o = new MutationObserver(() => { const c = document.querySelector('.vcalm14'); if (c) vu.calm = c.textContent; if (document.querySelector('#clash .sig14')) vu.sig++; if (document.querySelector('.vtag14')) vu.tag++ })
+        o.observe(document.body, { subtree: true, childList: true }); window.__T.S.speed = 3
+        await window.__T.manche({ atk: id, def: 50, myV: 12, opV: 0 }); o.disconnect()
+        const ko = window.__T.ko({ atk: id, def: 8 }); await new Promise(x => setTimeout(x, 200)); vu.ko = !!document.querySelector('.ko14'); await ko
+        return vu
+      }, id)
+      assert.ok(r.calm.length > 0, 'étiquette fixe pour ' + id); assert.equal(r.sig, 0); assert.equal(r.tag, 0); assert.equal(r.ko, false, 'pas de scène de K.-O. animée')
+    }
+    assert.deepEqual(erreurs, []); await ctx.close()
+  })
