@@ -656,7 +656,7 @@ let AC;
 function snd(f,d=.12,type='square',vol=.06,to){if(S.muted)return;try{AC=AC||new AudioContext();const n=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,n);if(to)o.frequency.exponentialRampToValueAtTime(to,n+d);g.gain.setValueAtTime(vol,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g).connect(master14());o.start(n);o.stop(n+d)}catch{}}
 let MASTER14 // V14b.1 : tous les sons passent par ce volume maître (0 si Son coupé), y compris ceux déjà programmés
 function master14(){if(!MASTER14){MASTER14=AC.createGain();MASTER14.gain.value=S.muted?0:1;MASTER14.connect(AC.destination)}return MASTER14}
-function mute14(){if(MASTER14&&AC){MASTER14.gain.cancelScheduledValues(0);MASTER14.gain.setValueAtTime(S.muted?0:1,AC.currentTime)}}
+function mute14(){if(MASTER14){MASTER14.gain.cancelScheduledValues(0);MASTER14.gain.value=S.muted?0:1}} // valeur directe : une automatisation posée pendant une coupure (contexte suspendu) restait bloquée à 0
 const sfx={click:()=>snd(660,.05),tick:()=>snd(1200,.03,'square',.03),hit:()=>{snd(200,.4,'sawtooth',.18,40);snd(90,.3,'square',.12,30)},win:()=>[523,659,784,1046].forEach((f,i)=>setTimeout(()=>snd(f,.18,'triangle',.1),i*110)),lose:()=>[392,330,262].forEach((f,i)=>setTimeout(()=>snd(f,.25,'triangle',.1),i*150)),round:()=>snd(330,.25,'sawtooth',.08,660)};
 
 /* ---------- rules engine ---------- */
