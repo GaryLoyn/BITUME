@@ -48,6 +48,8 @@ async function page(viewport = { width: 375, height: 812 }) {
   return { p, erreurs, ctx }
 }
 const skip = () => !playwright && 'Playwright absent : npm install dans tests/ ou PLAYWRIGHT_DIR'
+// Playwright est obligatoire : sans lui, ce test échoue (les tests visuels ne sont jamais ignorés en silence)
+test('Playwright est installé (obligatoire pour la validation navigateur)', () => assert.ok(playwright, 'Playwright absent : npm install dans tests/ (ou PLAYWRIGHT_DIR) puis npx playwright install chromium'))
 
 test('version 14c affichée (accueil et jeu) ; mode Réalisateur absent du jeu normal', { skip: skip() }, async () => {
   const { p, ctx } = await page()
