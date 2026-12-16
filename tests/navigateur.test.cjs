@@ -238,12 +238,12 @@ test('bluff : pendant le choix (adversaire déjà engagé), aucun effet, bulle, 
 })
 
 // V14c Lot 3 — Minuit : les effets de pouvoir suivent le moteur (valeurs réellement appliquées)
-test('Minuit : Sylla voit la carte adverse seulement en réponse ; la lune rouge de Pix seulement quand elle est en retard', { skip: skip() }, async () => {
+test('Minuit : Sylla voit la carte adverse seulement en réponse ; la portée « fortissimo » de Pix seulement quand elle est en retard (aucune lune)', { skip: skip() }, async () => {
   const { p, erreurs, ctx } = await page()
   const s2 = await manche(p, { atk: 8, def: NEUTRE, myV: 12, second: true }), s1 = await manche(p, { atk: 8, def: NEUTRE, myV: 12 })
   assert.match(s2.cls, /vision/); assert.doesNotMatch(s1.cls, /vision/)
   const p1 = await manche(p, { atk: 11, def: NEUTRE, myV: 12, myHp: 6 }), p0 = await manche(p, { atk: 11, def: NEUTRE, myV: 12 })
-  assert.match(p1.cls, /lune/); assert.match(p1.cls, /morsure profonde/); assert.doesNotMatch(p0.cls, /lune/)
+  assert.match(p1.cls, /portee/); assert.match(p1.cls, /morsure profonde/); assert.doesNotMatch(p0.cls, /portee/); assert.doesNotMatch(p1.cls + p0.cls, /lune/)
   assert.deepEqual(erreurs, []); await ctx.close()
 })
 test('Minuit : Soren, Sélène, Velours et Nyx affichent les PV et Flux réellement appliqués', { skip: skip() }, async () => {
@@ -270,11 +270,13 @@ test('Minuit : Velours avec soin autorisé puis neutralisé (Venin)', { skip: sk
   const b = await manche(p, { atk: 39, def: NEUTRE, myV: 12, terrain: VENIN }); assert.doesNotMatch(b.txt, /PV/); assert.doesNotMatch(b.cls, /releve/)
   assert.deepEqual(erreurs, []); await ctx.close()
 })
-test('Minuit : Nyx retire seulement le Flux que l\'adversaire possède encore (2, 1 ou 0)', { skip: skip() }, async () => {
+test('Minuit : Nyx retire seulement le Flux que l\'adversaire possède encore (2, 1 ou 0), et le double sur terrain Spectre', { skip: skip() }, async () => {
   const { p, erreurs, ctx } = await page()
   const r2 = await manche(p, { atk: 51, def: NEUTRE, myV: 12, opV: 0 }), r1 = await manche(p, { atk: 51, def: NEUTRE, myV: 12, opV: 11 }), r0 = await manche(p, { atk: 51, def: NEUTRE, myV: 12, opV: 12 })
   assert.match(r2.txt, /−2 Flux/); assert.match(r1.txt, /−1 Flux/); assert.doesNotMatch(r0.txt, /Flux/)
   ;[r2, r1, r0].forEach(r => assert.match(r.txt, /\+3 PV/))
+  const sp = await manche(p, { atk: 51, def: NEUTRE, myV: 12, opV: 0, terrain: SPECTRE }) // Spectre : effet de victoire doublé
+  assert.match(sp.txt, /\+6 PV/); assert.match(sp.txt, /−4 Flux/)
   assert.deepEqual(erreurs, []); await ctx.close()
 })
 test('Minuit : Soren contre Rox, Dalle et Fêlure — le miroir reflète la carte adverse, chaque éclat en emporte un morceau, +2 Flux', { skip: skip() }, async () => {
