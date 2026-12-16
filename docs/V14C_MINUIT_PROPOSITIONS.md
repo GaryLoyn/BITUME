@@ -1,6 +1,7 @@
 # BITUME — V14c Lot 3 : propositions artistiques du clan Minuit
 
-> **Statut : propositions à valider par le créateur. Rien n'est programmé.**
+> **Statut : intégré (V14c Lot 3, branche `feature/v14c-lot3-minuit`), selon les directives précédemment établies.** Le code fait foi : `jeu/clans/minuit.js` et `minuit.css`.
+> Après audit : les PV et Flux affichés pour Sélène, Velours, Nyx et Soren sont relevés pendant l'application des effets par le moteur (terrain Venin : aucun soin ; terrain Spectre : effet doublé ; Flux retiré limité à ce que l'adversaire possède), sans calcul dupliqué.
 > Miro est déjà animé et **reste inchangé**. Restent six personnages : Sylla, Soren, Pix, Sélène, Velours et la Mythique Nyx. Après ce lot : **26 personnages sur 57**.
 > Analyse faite sur les vraies cartes (illustrations de chaque niveau, pouvoirs, récits, raretés), branche `feature/v14c-lot2-braise` (`2e43217`).
 
