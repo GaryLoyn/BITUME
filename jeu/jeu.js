@@ -969,15 +969,16 @@ async function clash(){
  const float=(x,txt,cls='')=>$('#cz'+x).insertAdjacentHTML('beforeend',`<span class="float ${cls}">${txt}</span>`);
  float(l,'−'+r.dmg[w]);
  if(Lo.hp>0)setTimeout(()=>say14(l,Lo.pend.c,'lose'),650/S.speed)
- const poisoned=new Set(),burned=[0,0] // burned : brûlure réellement infligée par chaque camp (PV minimum respectés)
+ const poisoned=new Set(),burned=[0,0],soin=[0,0],vol=[0,0],gagne=[0,0] // effets réellement appliqués par camp : brûlure, PV rendus, Flux retiré à l'adversaire, Flux gagné
  r.post.forEach(({x,e})=>{
-  if(e.k==='heal'){P[x].hp+=e.v;float(x,'+'+e.v,'g')}
-  if(e.k==='volts')P[x].volts+=e.v;
+  if(e.k==='heal'){P[x].hp+=e.v;soin[x]+=e.v;float(x,'+'+e.v,'g')}
+  if(e.k==='volts'){P[x].volts+=e.v;gagne[x]+=e.v}
   if(e.k==='poison'&&!(poisoned.has(1-x)&&P[1-x].dot.v>=e.v)){P[1-x].dot={k:'poison',v:e.v,min:e.min??1};poisoned.add(1-x)}
   if(e.k==='regen')P[x].dot={k:'regen',v:e.v,max:e.max??12};
   if(e.k==='burn'){const y=P[1-x],min=e.min??2;if(y.hp>min){const drop=Math.min(e.v,y.hp-min);y.hp-=drop;burned[x]+=drop;float(1-x,'−'+drop,'p')}}
-  if(e.k==='drain'){if(terrain()!==7){P[x].hp+=e.v;float(x,'+'+e.v,'g')}P[1-x].volts=Math.max(0,P[1-x].volts-(e.flux??1)*(e.x2?2:1))}
+  if(e.k==='drain'){if(terrain()!==7){P[x].hp+=e.v;soin[x]+=e.v;float(x,'+'+e.v,'g')}const av=P[1-x].volts;P[1-x].volts=Math.max(0,av-(e.flux??1)*(e.x2?2:1));vol[x]+=av-P[1-x].volts}
  });
+ {const pw=PERSO14[W.pend.c.i];if(pw&&ANIM14[pw.sig]?.apres&&!calm14())ANIM14[pw.sig].apres({x:w,c:W.pend.c,r,on:ab14(r,w),round:S.round,soin:soin[w],vol:vol[w],gain:gagne[w]})} // V14c Lot 3 : effet sur la carte gagnante (valeurs réellement appliquées)
  {const pl=PERSO14[Lo.pend.c.i];if(pl&&ANIM14[pl.sig]?.perd&&!calm14())ANIM14[pl.sig].perd({x:l,c:Lo.pend.c,r,on:ab14(r,l),v:Lo.pend.v,round:S.round,brule:burned[l],gain:r.post.filter(q=>q.x===l&&q.e.k==='volts').reduce((n,q)=>n+q.e.v,0)})} // V14c : effet sur la carte qui perd (gain = Flux rendu, brule = PV retirés)
  // Application des effets continus (Poison / Soin) en fin de manche
  [0,1].forEach(x=>{
@@ -1547,6 +1548,7 @@ const KOX14={ // V14b : décor propre à chaque K.-O.
  calme(x,c) : alternative facultative pour Effets réduits / mouvements réduits (sinon rien n'est animé)
  intensite(k,o) : intensité de la signature (sinon selon le Flux misé) · perd(o) : effet sur la carte qui perd la manche
  bloque(o) : le pouvoir de ce personnage a réellement neutralisé un pouvoir adverse (Stop Pouvoir)
+ apres(o) : effet sur la carte gagnante après les effets de fin de manche (o.soin PV rendus, o.vol Flux retiré, o.gain Flux gagné)
  o = {x, k, r (résultat de resolve), on (pouvoir réellement actif), v (mise), round, gain (Flux rendu), brule (PV retirés par sa brûlure)}
  L'audio reste PERSO14[id].son(k) : son intensité dépend du Flux misé. */
 const ANIM14={
@@ -1572,7 +1574,7 @@ function ent14(x,c){ // V14b : courte entrée du personnage (0,7 s), sans masque
 const inner14=(p,c,o)=>ANIM14[p.sig]?.attaque?.(c,o)??''
 function sig14(x,c,k,r){ // effet signature ≤ 0,8 s
  const p=PERSO14[c.i],a=$('#clash .arena');if(!p||!a)return
- const o={x,k,r,on:ab14(r,x),v:[S.me,S.op][x]?.pend?.v??0,round:S.round};k=o.k=ANIM14[p.sig]?.intensite?.(k,o)??k
+ const o={x,k,r,on:ab14(r,x),v:[S.me,S.op][x]?.pend?.v??0,round:S.round,foe:[S.me,S.op][1-x]?.pend?.c};k=o.k=ANIM14[p.sig]?.intensite?.(k,o)??k
  if(!S.calm)p.son(k)
  if(calm14()){ANIM14[p.sig]?.calme?.(x,c);return}
  const fx=document.createElement('i');fx.className=`sig14 ${p.sig}14 from${x}`;fx.style.cssText=`--k14:${k};--s14:${.8/S.speed}s;animation-duration:${.8/S.speed}s`

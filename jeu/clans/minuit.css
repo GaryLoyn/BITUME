@@ -1,0 +1,132 @@
+/* ===== BITUME V14c Lot 3 — clan Minuit : Sylla, Soren, Pix, Sélène, Velours, Nyx (Miro : inchangé) =====
+   Même cadre que volt.css (dont il réutilise .vtag14 et .vcalm14). Déplacements par translate (composités).
+   À éviter : ombre/chapeau (Miro), soleil/temps arrêté (Kaïros), anneaux d'onde (Naya), masques (Fêlure). Lune rouge : Pix seulement. */
+.syl14,.sor14,.pix14,.sel14,.vel14,.nyx14{inset:0;opacity:1;animation:none;--wx:21%;--lx:79%;--wy:40%;--ly:40%;--cw:160px;--ch:200px;--dir:1;--mc:#d7a8ff}
+
+/* --- Base Minuit : petites étoiles qui scintillent --- */
+.sig14>.et{left:var(--wx);top:calc(var(--wy) - var(--ch) * .45);width:5px;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 6px 2px var(--mc);opacity:0;animation:met var(--s14,.8s) ease-in-out both}
+.sig14>.et:nth-of-type(2){margin-left:calc(var(--cw) * -.35);margin-top:calc(var(--ch) * .2);animation-delay:calc(var(--s14,.8s) * .1)}
+.sig14>.et:nth-of-type(3){margin-left:calc(var(--cw) * .32);margin-top:calc(var(--ch) * .1);animation-delay:calc(var(--s14,.8s) * .2)}
+@keyframes met{0%{opacity:0;scale:.3}30%{opacity:1;scale:1.2}60%{opacity:.3}80%{opacity:1}100%{opacity:0}}
+
+/* --- Entrées (0,7 s) --- */
+#clash .cz.sylin14>.card{--in:sylin}
+@keyframes sylin{0%{filter:blur(3px) brightness(.6)}50%{filter:blur(1px)}100%{filter:none}}
+#clash .cz.sorin14>.card{--in:sorin}
+@keyframes sorin{0%{filter:brightness(1.8) saturate(.2)}30%{filter:brightness(.8)}60%,100%{filter:none}}
+#clash .cz.pixin14>.card{--in:pixin}
+@keyframes pixin{0%{translate:0 10px;opacity:0}40%{translate:0 0;opacity:1}55%{scale:1.03}70%,100%{scale:1}}
+#clash .cz.selin14>.card{--in:selin}
+@keyframes selin{0%{filter:brightness(.5) hue-rotate(-20deg)}60%{filter:brightness(1.15)}100%{filter:none}}
+#clash .cz.velin14>.card{--in:velin}
+@keyframes velin{0%{clip-path:inset(0 0 0 100%)}60%,100%{clip-path:inset(0 0 0 0)}}
+#clash .cz.nyxin14>.card{--in:nyxin}
+@keyframes nyxin{0%{filter:brightness(.2)}35%{filter:brightness(1.6) saturate(1.3)}70%,100%{filter:none}}
+
+/* --- SYLLA · ASTRAL : vision (carte adverse en fumée si Présage s'applique), constellation --- */
+.syl14>.vision{left:var(--lx);top:var(--ly);width:var(--cw);height:var(--ch);translate:-50% -50%;border-radius:12px;background-size:cover;filter:grayscale(1) brightness(1.6) blur(2px);mix-blend-mode:screen;opacity:0;animation:sylv var(--s14,.8s) ease-out both}
+@keyframes sylv{0%{opacity:0;scale:1.15}15%,35%{opacity:.55;scale:1}50%,100%{opacity:0}}
+.syl14>.fumee{left:var(--wx);top:var(--wy);width:calc(var(--cw) * 1.3);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#d7a8ff55,#7a3cb022 50%,#0000 70%);opacity:0;will-change:transform,opacity;animation:sylf var(--s14,.8s) ease-out both}
+@keyframes sylf{0%{opacity:0;scale:.5}30%{opacity:1}100%{opacity:0;scale:1.6}}
+.syl14>.const{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#efe0ff;stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px var(--mc));animation:sylc var(--s14,.8s) ease-in-out both}
+@keyframes sylc{0%,30%{stroke-dashoffset:1;opacity:1}75%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+.syl14>.st{width:8px;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px var(--mc);will-change:transform,opacity;opacity:0;animation:sylst var(--s14,.8s) ease-out both;animation-delay:calc(var(--s14,.8s) * (.3 + var(--i) * .07))}
+@keyframes sylst{0%{opacity:0;scale:0}40%{opacity:1;scale:1.3}100%{opacity:0;scale:1}}
+
+/* --- SOREN · ECLIPSE (miroir) : le miroir se dresse, se brise, les éclats filent vers l'adversaire --- */
+.sor14>.miroir{left:var(--wx);top:var(--wy);width:calc(var(--cw) * .7);height:calc(var(--ch) * .8);translate:-50% -50%;border-radius:50% 50% 8px 8px;border:3px solid #e8e2f0;
+ background:linear-gradient(135deg,#ffffff55,#b9c2d855 40%,#ffffff22 60%,#8a92a855);opacity:0;animation:sorm var(--s14,.8s) ease-out both}
+@keyframes sorm{0%{opacity:0;scale:.8}20%,38%{opacity:1;scale:1}42%{opacity:1;filter:brightness(2)}48%,100%{opacity:0}}
+.sor14>.eclat{left:var(--wx);top:var(--wy);width:calc(var(--cw) * .12);height:calc(var(--cw) * .3);translate:-50% -50%;clip-path:polygon(50% 0,100% 60%,40% 100%,0 40%);background:linear-gradient(160deg,#fff,#b9c2d8);
+ filter:drop-shadow(0 0 4px #e8e2f0);opacity:0;will-change:transform,opacity;animation:sore var(--s14,.8s) cubic-bezier(.4,0,.6,1) both;animation-delay:calc(var(--s14,.8s) * var(--i) * .025)}
+@keyframes sore{0%,42%{opacity:0;translate:-50% -50%;rotate:0deg}48%{opacity:1}80%{opacity:1;translate:calc(-50% + var(--lx) - var(--wx) + (var(--i) - 2) * 10px) calc(-50% + var(--ly) - var(--wy) + (var(--i) - 2) * 14px);rotate:calc(var(--i) * 70deg)}100%{opacity:0;translate:calc(-50% + var(--lx) - var(--wx)) calc(-50% + var(--ly) - var(--wy))}}
+.vtag14>.souvenir{position:absolute;left:50%;top:30%;width:18%;aspect-ratio:.4;translate:-50% 0;clip-path:polygon(50% 0,100% 60%,40% 100%,0 40%);background:linear-gradient(160deg,#fff,#b9c2d8);filter:drop-shadow(0 0 6px #fff);animation:sorsv 1.3s ease-in both}
+@keyframes sorsv{0%{opacity:0;translate:-50% -60px;rotate:-90deg}40%{opacity:1;translate:-50% 0;rotate:0deg}80%{opacity:1;scale:1}100%{opacity:0;scale:.2}}
+
+/* --- PIX · NOCTURNE : notes rouges qui serpentent, morsure ; lune rouge si elle est en retard --- */
+.pix14>.lune{left:var(--wx);top:calc(var(--wy) - var(--ch) * .55);width:calc(var(--cw) * .7);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ff8a8a,#b3121b 60%,#5a0008);box-shadow:0 0 30px #ff2a3a88;opacity:0;animation:pixl var(--s14,.8s) ease-out both}
+@keyframes pixl{0%{opacity:0;translate:-50% -20%}30%,85%{opacity:.85;translate:-50% -50%}100%{opacity:0}}
+.pix14>.note{left:var(--wx);top:var(--wy);translate:-50% -50%;color:#ff4a5a;font:calc(var(--cw) * .22)/1 serif;text-shadow:0 0 6px #ff2a3a;opacity:0;will-change:transform,opacity;animation:pixn var(--s14,.8s) ease-in-out both;animation-delay:calc(var(--s14,.8s) * (.1 + var(--i) * .08))}
+@keyframes pixn{0%{opacity:0;translate:-50% -50%}15%{opacity:1}50%{translate:calc(-50% + (var(--lx) - var(--wx)) * .5) calc(-50% + (var(--ly) - var(--wy)) * .5 + (var(--i) - 1.5) * 18px)}80%{opacity:1;translate:calc(-50% + var(--lx) - var(--wx)) calc(-50% + var(--ly) - var(--wy))}100%{opacity:0;translate:calc(-50% + var(--lx) - var(--wx)) calc(-50% + var(--ly) - var(--wy))}}
+.pix14>.morsure{left:var(--lx);top:var(--ly);width:calc(var(--cw) * .4);height:calc(var(--cw) * .25);translate:-50% -50%;display:flex;justify-content:space-between;opacity:0;animation:pixm var(--s14,.8s) ease-out both}
+.pix14>.morsure>i{width:22%;height:100%;background:#2a0005;border-radius:0 0 50% 50%;box-shadow:0 0 0 2px #ff4a5a,0 6px 10px #b3121b}
+.pix14>.morsure.profonde{scale:1.35}
+@keyframes pixm{0%,70%{opacity:0;translate:-50% -90%}78%{opacity:1;translate:-50% -50%}95%{opacity:1}100%{opacity:0}}
+
+/* --- SÉLÈNE · LUNE DE SANG : croissant argenté, reflet sur la Seine, fils d'argent --- */
+.sel14>.croissant{left:var(--wx);top:calc(var(--wy) - var(--ch) * .6);width:calc(var(--cw) * .5);aspect-ratio:1;translate:-50% -50%;border-radius:50%;box-shadow:inset -14px 0 0 0 #eef2ff;filter:drop-shadow(0 0 10px #c9d4ff);opacity:0;animation:selc var(--s14,.8s) ease-out both}
+@keyframes selc{0%{opacity:0;rotate:-30deg}30%,85%{opacity:1;rotate:0deg}100%{opacity:0}}
+.sel14>.reflet{left:0;right:0;bottom:0;height:22%;background:linear-gradient(#0000,#9fb2ff22 40%,#c9d4ff44);opacity:0;animation:selr var(--s14,.8s) ease-out both}
+@keyframes selr{0%{opacity:0}30%,80%{opacity:1}100%{opacity:0}}
+.sel14>.fil{height:2px;transform-origin:0 50%;translate:0 -50%;background:linear-gradient(90deg,#eef2ff,#c9d4ff99);box-shadow:0 0 6px #c9d4ff;opacity:0;animation:self var(--s14,.8s) ease-out both}
+@keyframes self{0%,35%{opacity:0;scale:0 1}70%{opacity:1;scale:1 1}100%{opacity:0;scale:1 1}}
+.vtag14>.mpv,.vtag14>.mflux{position:absolute;left:50%;bottom:20%;translate:-50% 0;padding:2px 10px;border-radius:999px;font:18px/1.2 Bangers,sans-serif;letter-spacing:.05em;white-space:nowrap;will-change:transform,opacity;animation:vgain 1.3s ease-out both}
+.vtag14>.mpv{background:#0b2a14d9;color:#9dffb6;border:2px solid #5fe38a}
+.vtag14>.mflux{background:#1a0b2ad9;color:#e3c7ff;border:2px solid #b07aff}
+.vtag14>.mflux.plus{background:#0b1a2ad9;color:#c7e3ff;border-color:#7ab0ff}
+
+/* --- VELOURS · RIDEAU NOIR : un mur de briques qu'il traverse, un rideau qui tombe --- */
+.vel14>.mur{left:calc((var(--wx) + var(--lx)) / 2);top:calc((var(--wy) + var(--ly)) / 2);width:calc(var(--cw) * .5);height:calc(var(--ch) * 1.1);translate:-50% -50%;
+ background:repeating-linear-gradient(0deg,#5a2a22 0 14px,#2a1410 14px 16px),#5a2a22;-webkit-mask:repeating-linear-gradient(90deg,#000 0 26px,#000a 26px 28px);mask:repeating-linear-gradient(90deg,#000 0 26px,#000a 26px 28px);opacity:0;animation:velm var(--s14,.8s) ease-in-out both}
+@keyframes velm{0%{opacity:0;scale:1 .2}20%,60%{opacity:.9;scale:1 1}40%{filter:blur(0)}48%{filter:blur(3px)}56%{filter:blur(0)}75%,100%{opacity:0}}
+.vel14>.passe{left:var(--wx);top:var(--wy);width:calc(var(--cw) * .5);height:calc(var(--ch) * .9);translate:-50% -50%;border-radius:40% 40% 10% 10%;background:linear-gradient(#3a2a5acc,#1a1028cc);filter:blur(1px);opacity:0;will-change:transform,opacity;animation:velp var(--s14,.8s) ease-in-out both}
+@keyframes velp{0%,20%{opacity:0;translate:-50% -50%}30%{opacity:.8}70%{opacity:.8;translate:calc(-50% + var(--lx) - var(--wx)) calc(-50% + var(--ly) - var(--wy))}80%,100%{opacity:0;translate:calc(-50% + var(--lx) - var(--wx)) calc(-50% + var(--ly) - var(--wy))}}
+.vel14>.rideau{left:var(--lx);top:calc(var(--ly) - var(--ch) * .55);width:calc(var(--cw) * 1.2);height:calc(var(--ch) * 1.1);translate:-50% 0;transform-origin:50% 0;
+ background:repeating-linear-gradient(90deg,#140812 0 10px,#2a1024 10px 22px);box-shadow:0 8px 20px #000;opacity:0;animation:velr var(--s14,.8s) ease-in both}
+@keyframes velr{0%,70%{opacity:0;scale:1 0}82%{opacity:.95;scale:1 1}96%{opacity:.95}100%{opacity:0}}
+.vtag14>.releve{position:absolute;inset:0;border-radius:12px;background:repeating-linear-gradient(90deg,#140812 0 10px,#2a1024 10px 22px);transform-origin:50% 0;animation:velrl 1.3s ease-in-out both}
+@keyframes velrl{0%{scale:1 1;opacity:.9}50%,100%{scale:1 0;opacity:.9}}
+
+/* --- NYX · BLACK MOON (Mythique) : projecteur qui s'éteint, lune noire cerclée d'argent, billet-souvenir --- */
+.nyx14>.projecteur{left:var(--wx);top:-10%;width:calc(var(--cw) * 1.6);height:calc(var(--wy) + 20%);translate:-50% 0;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);background:linear-gradient(#fff3c288,#fff3c200);opacity:0;animation:nyxp var(--s14,.8s) steps(1) both}
+@keyframes nyxp{0%{opacity:0}5%,25%{opacity:1}26%{opacity:0}30%{opacity:.6}32%,100%{opacity:0}}
+.nyx14>.lunenoire{left:var(--lx);top:calc(var(--ly) - var(--ch) * .7);width:calc(var(--cw) * .8);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:#05030a;box-shadow:0 0 0 3px #d9dcff,0 0 24px 6px #b9c2ff99;opacity:0;will-change:transform,opacity;animation:nyxl var(--s14,.8s) ease-out both}
+@keyframes nyxl{0%,28%{opacity:0;scale:.4}45%{opacity:1;scale:1}90%{opacity:1}100%{opacity:0}}
+.nyx14>.billet{left:var(--lx);top:var(--ly);width:calc(var(--cw) * .5);height:calc(var(--cw) * .22);translate:-50% -50%;display:flex;opacity:0;animation:nyxb var(--s14,.8s) ease-out both}
+.nyx14>.billet>i{flex:1;background:repeating-linear-gradient(90deg,#f1d27a 0 6px,#e8c35a 6px 8px);border:2px dashed #7a5a10;animation:inherit;animation-name:nyxbi}
+.nyx14>.billet>i+i{animation-name:nyxbi2}
+@keyframes nyxb{0%,55%{opacity:0}62%,92%{opacity:1}100%{opacity:0}}
+@keyframes nyxbi{0%,70%{translate:0 0;rotate:0deg}100%{translate:-10px 6px;rotate:-12deg}}
+@keyframes nyxbi2{0%,70%{translate:0 0;rotate:0deg}100%{translate:10px 6px;rotate:12deg}}
+.vtag14>.dechire{position:absolute;left:50%;top:30%;width:40%;height:12%;translate:-50% 0;background:repeating-linear-gradient(90deg,#f1d27a 0 6px,#e8c35a 6px 8px);clip-path:polygon(0 0,45% 0,52% 50%,45% 100%,0 100%);animation:sorsv 1.3s ease-in both}
+
+/* ================= K.-O. (2,4 s ; Nyx, Mythique : 3,2 s ; passable) ================= */
+.sylk14,.sork14,.pixk14,.selk14,.velk14,.nyxk14{background:radial-gradient(ellipse at 50% 60%,#2a0b3acc,#000e)}
+.sylk14>.por14,.sork14>.por14,.pixk14>.por14,.selk14>.por14,.velk14>.por14,.nyxk14>.por14{animation:por14 var(--d14,2.4s) ease-out both}
+/* Sylla : elle remet les étoiles en place une à une, la dernière s'éteint */
+.sylk14>.astre{position:absolute;z-index:1;width:6px;aspect-ratio:1;border-radius:50%;background:#fff;box-shadow:0 0 8px 3px #d7a8ff;will-change:transform,opacity;opacity:0;animation:sylas var(--d14,2.4s) ease-out both;animation-delay:calc(var(--d14,2.4s) * (.1 + var(--i) * .04))}
+@keyframes sylas{0%{opacity:0;scale:0}8%,100%{opacity:1;scale:1}}
+.sylk14>.derniere{position:absolute;z-index:1;left:50%;top:12%;width:14px;aspect-ratio:1;translate:-50% 0;border-radius:50%;background:#fff;box-shadow:0 0 18px 8px #d7a8ff;animation:sylde var(--d14,2.4s) ease-out both}
+@keyframes sylde{0%,60%{opacity:0;scale:0}70%{opacity:1;scale:1.6}85%{opacity:1;scale:1}100%{opacity:0;scale:.2}}
+/* Soren : le miroir se recompose, il s'y voit couronné */
+.sork14>.cadre{position:absolute;z-index:1;left:50%;top:50%;width:min(40vw,36vh);height:min(56vw,50vh);translate:-50% -50%;border-radius:50% 50% 12px 12px;border:4px solid #e8e2f0;background:linear-gradient(135deg,#ffffff22,#b9c2d822);box-shadow:0 0 30px #c9d4ff66;opacity:0;animation:sorcd var(--d14,2.4s) ease-out both}
+@keyframes sorcd{0%,45%{opacity:0}60%,100%{opacity:1}}
+.sork14>.morceau{position:absolute;z-index:1;left:50%;top:50%;width:min(8vw,7vh);aspect-ratio:.4;clip-path:polygon(50% 0,100% 60%,40% 100%,0 40%);background:linear-gradient(160deg,#fff,#b9c2d8);opacity:0;will-change:transform,opacity;animation:sormo var(--d14,2.4s) cubic-bezier(.3,0,.3,1) both}
+@keyframes sormo{0%{opacity:0;translate:calc(-50% + (var(--i) - 2.5) * 18vw) calc(-50% + (var(--i) - 2.5) * 6vh);rotate:calc(var(--i) * 90deg)}10%{opacity:1}55%{opacity:1;translate:-50% -50%;rotate:0deg}62%,100%{opacity:0;translate:-50% -50%}}
+/* Pix : la porte du club s'ouvre sur un projecteur rouge, la lune vire au pourpre */
+.pixk14>.porte{position:absolute;z-index:1;left:50%;bottom:0;width:min(46vw,40vh);height:70%;translate:-50% 0;background:#14060a;box-shadow:inset 0 0 0 6px #3a0a14;transform-origin:0 50%;animation:pixpo var(--d14,2.4s) ease-in-out both}
+@keyframes pixpo{0%,15%{transform:perspective(600px) rotateY(0deg)}55%,100%{transform:perspective(600px) rotateY(-75deg)}}
+.pixk14>.projo{position:absolute;z-index:0;left:50%;bottom:0;width:min(60vw,52vh);height:80%;translate:-50% 0;clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);background:linear-gradient(#ff2a3a00,#ff2a3a66);opacity:0;animation:selr var(--d14,2.4s) ease-out both}
+.pixk14>.lunepourpre{position:absolute;z-index:1;right:10%;top:8%;width:min(22vw,18vh);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ff8a8a,#b3121b 60%,#5a0008);animation:pixlp var(--d14,2.4s) ease-in both}
+@keyframes pixlp{0%,30%{filter:none;opacity:.6}80%,100%{filter:hue-rotate(-40deg) saturate(1.4);opacity:1}}
+/* Sélène : grande lune d'argent sur la Seine, la marée monte doucement */
+.selk14>.grandelune{position:absolute;z-index:1;left:50%;top:10%;width:min(40vw,34vh);aspect-ratio:1;translate:-50% 0;border-radius:50%;background:radial-gradient(circle at 40% 40%,#ffffff,#c9d4ff 60%,#8a96c8);box-shadow:0 0 50px #c9d4ff88,0 0 0 2px #ff6a7a22;animation:selgl var(--d14,2.4s) ease-out both}
+@keyframes selgl{0%{opacity:0;translate:-50% 30%}35%,100%{opacity:1;translate:-50% 0}}
+.selk14>.seine{position:absolute;z-index:1;left:0;right:0;bottom:0;height:0;background:linear-gradient(#c9d4ff33,#0a1430ee);border-top:2px solid #eef2ff88;animation:selsn var(--d14,2.4s) ease-in-out both}
+@keyframes selsn{0%,30%{height:0}100%{height:38%}}
+/* Velours : le rideau tombe sur la scène de Montmartre, il salue, la salle est vide */
+.velk14>.scene{position:absolute;z-index:0;left:0;right:0;bottom:0;height:30%;background:linear-gradient(#3a2414,#1a0f08);box-shadow:0 -4px 0 #5a3a20}
+.velk14>.rideauko{position:absolute;z-index:2;top:0;bottom:0;width:51%;background:repeating-linear-gradient(90deg,#3a0a1a 0 14px,#5a1428 14px 30px);animation:velrk var(--d14,2.4s) ease-in-out both}
+.velk14>.rideauko.g{left:0;transform-origin:0 50%}.velk14>.rideauko.d{right:0;transform-origin:100% 50%}
+@keyframes velrk{0%,50%{scale:0 1}80%,100%{scale:1 1}}
+.velk14>.salut{position:absolute;z-index:1;left:50%;bottom:28%;width:min(14vw,12vh);height:min(26vw,22vh);translate:-50% 0;border-radius:40% 40% 10% 10%;background:#140812;transform-origin:50% 100%;animation:velsa var(--d14,2.4s) ease-in-out both}
+@keyframes velsa{0%,20%{rotate:0deg}35%,50%{rotate:25deg}60%,100%{rotate:0deg}}
+/* Nyx (Mythique, 3,2 s) : COMPLET, l'éclipse lunaire passe, la ville s'éteint puis se rallume */
+.nyxk14>.complet{position:absolute;z-index:2;left:50%;top:6%;translate:-50% 0;padding:4px 18px;border:3px solid #f1d27a;border-radius:6px;color:#f1d27a;background:#1a0b14d9;font:clamp(22px,4vw,40px)/1.1 Bangers,sans-serif;letter-spacing:.15em;box-shadow:0 0 20px #f1d27a66;animation:sonko var(--d14,3.2s) steps(1) both}
+.nyxk14>.eclipse{position:absolute;z-index:1;left:50%;top:18%;width:min(36vw,30vh);aspect-ratio:1;translate:-50% 0;border-radius:50%;overflow:hidden;background:radial-gradient(circle,#eef2ff 0 47%,#c9d4ff 50%,#0000 70%)}
+.nyxk14>.eclipse::after{content:'';position:absolute;inset:3%;border-radius:50%;background:#05030a;will-change:transform;animation:nyxe var(--d14,3.2s) ease-in-out both} /* disque noir qui glisse : composité, sans redessiner le dégradé */
+@keyframes nyxe{0%{transform:translateX(-110%)}50%{transform:translateX(0)}100%{transform:translateX(110%)}}
+.nyxk14>.ville{position:absolute;z-index:1;bottom:0;width:8%;height:calc(14% + (var(--i) * 7 % 5) * 4%);background:#0a0812;box-shadow:inset 0 0 0 0 #0000;animation:nyxv var(--d14,3.2s) steps(1) both}
+@keyframes nyxv{0%,30%{background:#2a2034;box-shadow:inset 0 -6px 0 #f1d27a66}31%,70%{background:#05040a;box-shadow:none}71%,100%{background:#2a2034;box-shadow:inset 0 -6px 0 #f1d27aaa}}
+
+/* Effets réduits / mouvement réduit : seule l'étiquette fixe (.vcalm14, voir volt.css) */

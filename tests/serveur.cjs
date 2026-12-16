@@ -6,12 +6,12 @@ const ROOT = process.env.BITUME_ROOT || path.join(__dirname, '..') // BITUME_ROO
 const HOOK = "S.ov={type:'menu'};render();"
 // Scènes de test : même principe que le mode Réalisateur (vraie manche du Labo, finish() n'écrit rien), réservé aux tests
 const SCENES = `
-function scene14T({atk,def,hp=12,volts=12,myV=0,opV=0,koOnly=false,round=4,prev=null}){
+function scene14T({atk,def,hp=12,volts=12,myV=0,opV=0,koOnly=false,round=4,prev=null,second=false,myHp=null}){
  clearTimeout(S.clashTimer);stopTimer();log11=[];before11={q:quests().map(q=>q[1]),pts:v10().pts,frag:m8().frag,xp:progress().xp};match='lab';finalBlow=-1;run=null;S.mode=null;labHand=[atk];labMirror=false;page='lab'
  S.me=newPlayer([atk],9);S.op=newPlayer([def],9);S.op.hand.forEach(c=>c.cpu=true);S.opName='Labo · Démo'
- S.me.volts=S.op.volts=volts;S.me.hp=S.op.hp=hp;S.me.prev=prev
+ S.me.volts=S.op.volts=volts;S.me.hp=S.op.hp=hp;S.me.prev=prev;if(myHp!=null)S.me.hp=myHp
  const bet=(p,v)=>({c:p.hand[0],v:Math.max(0,Math.min(v,p.volts)),rage:false})
- S.me.pend=bet(S.me,myV);S.op.pend=bet(S.op,opV);S.round=round;S.first='me';S.opFirst=false;S.ov=null;S.msg=null;S.sel=null
+ S.me.pend=bet(S.me,myV);S.op.pend=bet(S.op,opV);S.round=round;S.first='me';S.opFirst=second;S.ov=null;S.msg=null;S.sel=null
  if(koOnly)S.op.hp=0
 }
 window.__T={S,CARDS,PERSO14,

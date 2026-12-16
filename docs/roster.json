@@ -1,8 +1,8 @@
 {
  "stats": {
-  "commit": "b9a96de",
+  "commit": "c3d651d",
   "personnages": 57,
-  "animes": 20,
+  "animes": 26,
   "raretes": {
    "Commune": 15,
    "Rare": 12,
@@ -24,7 +24,7 @@
    {
     "clan": "Minuit",
     "personnages": 7,
-    "animes": 1
+    "animes": 7
    },
    {
     "clan": "Acide",
@@ -142,7 +142,7 @@
    "etoilesMax": 3,
    "signature": "Astral",
    "pouvoir": "Présage",
-   "anime": ""
+   "anime": "syl"
   },
   {
    "id": 9,
@@ -162,7 +162,7 @@
    "etoilesMax": 4,
    "signature": "Eclipse",
    "pouvoir": "Sang-froid",
-   "anime": ""
+   "anime": "sor"
   },
   {
    "id": 11,
@@ -172,7 +172,7 @@
    "etoilesMax": 3,
    "signature": "Nocturne",
    "pouvoir": "Morsure",
-   "anime": ""
+   "anime": "pix"
   },
   {
    "id": 12,
@@ -442,7 +442,7 @@
    "etoilesMax": 4,
    "signature": "Lune de sang",
    "pouvoir": "Dîme lunaire",
-   "anime": ""
+   "anime": "sel"
   },
   {
    "id": 39,
@@ -452,7 +452,7 @@
    "etoilesMax": 3,
    "signature": "Rideau noir",
    "pouvoir": "Passe-muraille",
-   "anime": ""
+   "anime": "vel"
   },
   {
    "id": 40,
@@ -572,7 +572,7 @@
    "etoilesMax": 5,
    "signature": "BLACK MOON",
    "pouvoir": "Reine de l’Éclipse",
-   "anime": ""
+   "anime": "nyx"
   },
   {
    "id": 52,

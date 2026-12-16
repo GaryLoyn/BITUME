@@ -22,11 +22,13 @@ const AUDIO = () => {
 
 const DIX = { HYE: 0, Rox: 4, 'Râjah': 5, 'Kaïros': 50, Miro: 9, 'Prof. Pschitt': 41, Rivet: 16, 'Fêlure': 44, Dalle: 24, Basilic: 30,
   Naya: 1, 'Récif': 2, 'B-12': 3, Sona: 34, Zip: 35, 'VYE GOLD': 32, // V14c : les six Volt
-  'Big-O': 6, Flare: 7, 'Mèche': 36, Basalte: 37 } // V14c Lot 2 : les quatre Braise
+  'Big-O': 6, Flare: 7, 'Mèche': 36, Basalte: 37, // V14c Lot 2 : les quatre Braise
+  Sylla: 8, Soren: 10, Pix: 11, 'Sélène': 38, Velours: 39, Nyx: 51 } // V14c Lot 3 : les six Minuit
 const SIG = { HYE: 'hye', Rox: 'phx', 'Râjah': 'claw', 'Kaïros': 'ecl', Miro: 'mir', 'Prof. Pschitt': 'psc', Rivet: 'riv', 'Fêlure': 'fel', Dalle: 'dal', Basilic: 'bas',
   Naya: 'nay', 'Récif': 'rec', 'B-12': 'bot', Sona: 'son', Zip: 'zip', 'VYE GOLD': 'vye',
-  'Big-O': 'big', Flare: 'flr', 'Mèche': 'mec', Basalte: 'bsl' }
-const NEUTRE = 8 // carte sans signature : adversaire neutre
+  'Big-O': 'big', Flare: 'flr', 'Mèche': 'mec', Basalte: 'bsl',
+  Sylla: 'syl', Soren: 'sor', Pix: 'pix', 'Sélène': 'sel', Velours: 'vel', Nyx: 'nyx' }
+const NEUTRE = 12 // carte sans signature : adversaire neutre (Sylla, n° 8, est animée depuis le Lot 3)
 
 let srv, browser, base
 test.before(async () => {
@@ -188,7 +190,7 @@ for (const mode of ['Effets réduits (bouton Effets)', 'animations réduites (r�
   test(`Volt en ${mode} : étiquette fixe, aucune animation de signature ni de K.-O., aucune erreur`, { skip: skip() }, async () => {
     const { p, erreurs, ctx } = await page()
     if (mode.startsWith('Effets')) { await p.click('#fxBtn'); assert.equal(await p.evaluate(() => window.__T.S.calm), true) } else await p.emulateMedia({ reducedMotion: 'reduce' })
-    for (const id of [1, 2, 3, 34, 35, 32, 6, 7, 36, 37]) {
+    for (const id of [1, 2, 3, 34, 35, 32, 6, 7, 36, 37, 8, 10, 11, 38, 39, 51]) {
       const r = await p.evaluate(async id => {
         const vu = { calm: '', sig: 0, tag: 0 }
         const o = new MutationObserver(() => { const c = document.querySelector('.vcalm14'); if (c) vu.calm = c.textContent; if (document.querySelector('#clash .sig14')) vu.sig++; if (document.querySelector('.vtag14')) vu.tag++ })
@@ -232,5 +234,23 @@ test('bluff : pendant le choix (adversaire déjà engagé), aucun effet, bulle, 
   }
   assert.ok(vu, 'situation « adversaire engagé, à moi de choisir » obtenue')
   assert.deepEqual(vu, { sig: 0, entree: 0 })
+  assert.deepEqual(erreurs, []); await ctx.close()
+})
+
+// V14c Lot 3 — Minuit : les effets de pouvoir suivent le moteur (valeurs réellement appliquées)
+test('Minuit : Sylla voit la carte adverse seulement en réponse ; la lune rouge de Pix seulement quand elle est en retard', { skip: skip() }, async () => {
+  const { p, erreurs, ctx } = await page()
+  const s2 = await manche(p, { atk: 8, def: NEUTRE, myV: 12, second: true }), s1 = await manche(p, { atk: 8, def: NEUTRE, myV: 12 })
+  assert.match(s2.cls, /vision/); assert.doesNotMatch(s1.cls, /vision/)
+  const p1 = await manche(p, { atk: 11, def: NEUTRE, myV: 12, myHp: 6 }), p0 = await manche(p, { atk: 11, def: NEUTRE, myV: 12 })
+  assert.match(p1.cls, /lune/); assert.match(p1.cls, /morsure profonde/); assert.doesNotMatch(p0.cls, /lune/)
+  assert.deepEqual(erreurs, []); await ctx.close()
+})
+test('Minuit : Soren, Sélène, Velours et Nyx affichent les PV et Flux réellement appliqués', { skip: skip() }, async () => {
+  const { p, erreurs, ctx } = await page()
+  const so = await manche(p, { atk: 10, def: NEUTRE, myV: 12 }); assert.match(so.txt, /\+2 Flux/); assert.match(so.cls, /souvenir/)
+  const se = await manche(p, { atk: 38, def: NEUTRE, myV: 12 }); assert.match(se.txt, /\+2 PV/); assert.match(se.txt, /−1 Flux/)
+  const ve = await manche(p, { atk: 39, def: NEUTRE, myV: 12 }); assert.match(ve.txt, /\+2 PV/); assert.match(ve.cls, /releve/)
+  const ny = await manche(p, { atk: 51, def: NEUTRE, myV: 12 }); assert.match(ny.txt, /\+3 PV/); assert.match(ny.txt, /−2 Flux/); assert.match(ny.cls, /dechire/)
   assert.deepEqual(erreurs, []); await ctx.close()
 })
