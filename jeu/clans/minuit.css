@@ -70,7 +70,9 @@
 .vel14>.mur{left:calc((var(--wx) + var(--lx)) / 2);top:calc((var(--wy) + var(--ly)) / 2);width:calc(var(--cw) * .5);height:calc(var(--ch) * 1.1);translate:-50% -50%;
  background:repeating-linear-gradient(0deg,#5a2a22 0 14px,#2a1410 14px 16px),#5a2a22;-webkit-mask:repeating-linear-gradient(90deg,#000 0 26px,#000a 26px 28px);mask:repeating-linear-gradient(90deg,#000 0 26px,#000a 26px 28px);opacity:0;animation:velm var(--s14,.8s) ease-in-out both}
 @keyframes velm{0%{opacity:0;scale:1 .2}20%,60%{opacity:.9;scale:1 1}40%{filter:blur(0)}48%{filter:blur(3px)}56%{filter:blur(0)}75%,100%{opacity:0}}
-.vel14>.passe{left:var(--wx);top:var(--wy);width:calc(var(--cw) * .5);height:calc(var(--ch) * .9);translate:-50% -50%;border-radius:40% 40% 10% 10%;background:linear-gradient(#3a2a5acc,#1a1028cc);filter:blur(1px);opacity:0;will-change:transform,opacity;animation:velp var(--s14,.8s) ease-in-out both}
+.vel14>.passe{left:var(--wx);top:var(--wy);width:calc(var(--cw) * .55);height:calc(var(--ch) * .95);translate:-50% -50%;filter:drop-shadow(0 0 2px #f1e2ff) drop-shadow(0 0 6px #b07aff);opacity:0;will-change:transform,opacity;animation:velp var(--s14,.8s) ease-in-out both}
+/* Finition : vraie silhouette de Velours (chapeau, épaules, manteau) bordée de violet clair, lisible sur fond clair comme sombre */
+.vel14>.passe::before{content:'';position:absolute;inset:0;background:linear-gradient(#3a2260,#120a1e 70%);clip-path:polygon(28% 16%,34% 0,66% 0,72% 16%,96% 18%,96% 22%,64% 22%,62% 34%,90% 42%,100% 100%,0 100%,10% 42%,38% 34%,36% 22%,4% 22%,4% 18%)}
 @keyframes velp{0%,20%{opacity:0;translate:-50% -50%}30%{opacity:.8}70%{opacity:.8;translate:calc(-50% + var(--lx) - var(--wx)) calc(-50% + var(--ly) - var(--wy))}80%,100%{opacity:0;translate:calc(-50% + var(--lx) - var(--wx)) calc(-50% + var(--ly) - var(--wy))}}
 .vel14>.rideau{left:var(--lx);top:calc(var(--ly) - var(--ch) * .55);width:calc(var(--cw) * 1.2);height:calc(var(--ch) * 1.1);translate:-50% 0;transform-origin:50% 0;
  background:repeating-linear-gradient(90deg,#140812 0 10px,#2a1024 10px 22px);box-shadow:0 8px 20px #000;opacity:0;animation:velr var(--s14,.8s) ease-in both}
