@@ -254,3 +254,39 @@ test('Minuit : Soren, Sélène, Velours et Nyx affichent les PV et Flux réellem
   const ny = await manche(p, { atk: 51, def: NEUTRE, myV: 12 }); assert.match(ny.txt, /\+3 PV/); assert.match(ny.txt, /−2 Flux/); assert.match(ny.cls, /dechire/)
   assert.deepEqual(erreurs, []); await ctx.close()
 })
+
+// V14c Lot 3 — complément après audit : valeurs réellement appliquées selon le terrain et le Flux disponible (aucun calcul dupliqué)
+const VENIN = 7, SPECTRE = 5 // terrain() : 7 = pas de soin ; 5 = effets de victoire doublés
+test('Minuit : Sélène sur terrain normal, Venin (soin neutralisé) et Spectre (effet doublé)', { skip: skip() }, async () => {
+  const { p, erreurs, ctx } = await page()
+  const n = await manche(p, { atk: 38, def: NEUTRE, myV: 12 }); assert.match(n.txt, /\+2 PV/); assert.match(n.txt, /−1 Flux/)
+  const v = await manche(p, { atk: 38, def: NEUTRE, myV: 12, terrain: VENIN }); assert.doesNotMatch(v.txt, /PV/); assert.match(v.txt, /−1 Flux/)
+  const s = await manche(p, { atk: 38, def: NEUTRE, myV: 12, terrain: SPECTRE }); assert.match(s.txt, /\+4 PV/); assert.match(s.txt, /−2 Flux/)
+  assert.deepEqual(erreurs, []); await ctx.close()
+})
+test('Minuit : Velours avec soin autorisé puis neutralisé (Venin)', { skip: skip() }, async () => {
+  const { p, erreurs, ctx } = await page()
+  const a = await manche(p, { atk: 39, def: NEUTRE, myV: 12 }); assert.match(a.txt, /\+2 PV/); assert.match(a.cls, /releve/)
+  const b = await manche(p, { atk: 39, def: NEUTRE, myV: 12, terrain: VENIN }); assert.doesNotMatch(b.txt, /PV/); assert.doesNotMatch(b.cls, /releve/)
+  assert.deepEqual(erreurs, []); await ctx.close()
+})
+test('Minuit : Nyx retire seulement le Flux que l\'adversaire possède encore (2, 1 ou 0)', { skip: skip() }, async () => {
+  const { p, erreurs, ctx } = await page()
+  const r2 = await manche(p, { atk: 51, def: NEUTRE, myV: 12, opV: 0 }), r1 = await manche(p, { atk: 51, def: NEUTRE, myV: 12, opV: 11 }), r0 = await manche(p, { atk: 51, def: NEUTRE, myV: 12, opV: 12 })
+  assert.match(r2.txt, /−2 Flux/); assert.match(r1.txt, /−1 Flux/); assert.doesNotMatch(r0.txt, /Flux/)
+  ;[r2, r1, r0].forEach(r => assert.match(r.txt, /\+3 PV/))
+  assert.deepEqual(erreurs, []); await ctx.close()
+})
+test('Minuit : Soren contre Rox, Dalle et Fêlure (deux signatures, +2 Flux, aucune erreur)', { skip: skip() }, async () => {
+  const { p, erreurs, ctx } = await page()
+  for (const def of [4, 24, 44]) { const r = await manche(p, { atk: 10, def, myV: 12 }); assert.match(r.cls, /miroir/); assert.match(r.txt, /\+2 Flux/) }
+  assert.deepEqual(erreurs, []); await ctx.close()
+})
+test('bluff : écran de choix avec chacun des six Minuit, adversaire engagé — aucun effet, bulle, entrée ni étiquette', { skip: skip() }, async () => {
+  const { p, erreurs, ctx } = await page()
+  for (const id of [8, 10, 11, 38, 39, 51]) {
+    const vu = await p.evaluate(async id => { window.__T.choix({ atk: id, def: 12, opV: 6 }); await new Promise(r => setTimeout(r, 900)); return { fx: document.querySelectorAll('.sig14,.vtag14,.vcalm14,.bub14,.ko14,.in14,[class*="ak-"]').length, phase: window.__T.S.phase } }, id)
+    assert.deepEqual(vu, { fx: 0, phase: 'myPick' }, 'personnage ' + id)
+  }
+  assert.deepEqual(erreurs, []); await ctx.close()
+})
