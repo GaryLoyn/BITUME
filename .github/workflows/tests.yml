@@ -26,4 +26,4 @@ jobs:
       - name: Installer Chromium
         run: npx playwright install --with-deps chromium
       - name: Tests moteur et navigateur
-        run: node --test --test-timeout=180000
+        run: node --test --test-timeout=360000 # 360 s par fichier ; chaque test navigateur a sa propre limite de 90 s (navigateur-outils.cjs)
