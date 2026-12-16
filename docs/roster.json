@@ -1,0 +1,628 @@
+{
+ "stats": {
+  "commit": "b9a96de",
+  "personnages": 57,
+  "animes": 20,
+  "raretes": {
+   "Commune": 15,
+   "Rare": 12,
+   "Épique": 12,
+   "Légendaire": 11,
+   "Mythique": 7
+  },
+  "clans": [
+   {
+    "clan": "Volt",
+    "personnages": 7,
+    "animes": 7
+   },
+   {
+    "clan": "Braise",
+    "personnages": 7,
+    "animes": 7
+   },
+   {
+    "clan": "Minuit",
+    "personnages": 7,
+    "animes": 1
+   },
+   {
+    "clan": "Acide",
+    "personnages": 7,
+    "animes": 1
+   },
+   {
+    "clan": "Chrome",
+    "personnages": 7,
+    "animes": 1
+   },
+   {
+    "clan": "Spectre",
+    "personnages": 7,
+    "animes": 1
+   },
+   {
+    "clan": "Béton",
+    "personnages": 8,
+    "animes": 1
+   },
+   {
+    "clan": "Venin",
+    "personnages": 7,
+    "animes": 1
+   }
+  ]
+ },
+ "roster": [
+  {
+   "id": 0,
+   "nom": "HYE",
+   "clan": "Volt",
+   "rarete": "Légendaire",
+   "etoilesMax": 3,
+   "signature": "Flash Parisien",
+   "pouvoir": "Départ rapide",
+   "anime": "hye"
+  },
+  {
+   "id": 1,
+   "nom": "Naya",
+   "clan": "Volt",
+   "rarete": "Commune",
+   "etoilesMax": 3,
+   "signature": "Bass Drop",
+   "pouvoir": "Seconde chance",
+   "anime": "nay"
+  },
+  {
+   "id": 2,
+   "nom": "Récif",
+   "clan": "Volt",
+   "rarete": "Épique",
+   "etoilesMax": 4,
+   "signature": "Tsunami",
+   "pouvoir": "Dernier mot",
+   "anime": "rec"
+  },
+  {
+   "id": 3,
+   "nom": "B-12",
+   "clan": "Volt",
+   "rarete": "Rare",
+   "etoilesMax": 3,
+   "signature": "Overdrive",
+   "pouvoir": "Blindage",
+   "anime": "bot"
+  },
+  {
+   "id": 4,
+   "nom": "Rox",
+   "clan": "Braise",
+   "rarete": "Commune",
+   "etoilesMax": 3,
+   "signature": "Fire Rush",
+   "pouvoir": "Plein gaz",
+   "anime": "phx"
+  },
+  {
+   "id": 5,
+   "nom": "Râjah",
+   "clan": "Braise",
+   "rarete": "Légendaire",
+   "etoilesMax": 4,
+   "signature": "Tiger Roar",
+   "pouvoir": "Venin brûlant",
+   "anime": "claw"
+  },
+  {
+   "id": 6,
+   "nom": "Big-O",
+   "clan": "Braise",
+   "rarete": "Rare",
+   "etoilesMax": 4,
+   "signature": "Magma",
+   "pouvoir": "Garde haute",
+   "anime": "big"
+  },
+  {
+   "id": 7,
+   "nom": "Flare",
+   "clan": "Braise",
+   "rarete": "Commune",
+   "etoilesMax": 3,
+   "signature": "Supernova",
+   "pouvoir": "Étincelle",
+   "anime": "flr"
+  },
+  {
+   "id": 8,
+   "nom": "Sylla",
+   "clan": "Minuit",
+   "rarete": "Rare",
+   "etoilesMax": 3,
+   "signature": "Astral",
+   "pouvoir": "Présage",
+   "anime": ""
+  },
+  {
+   "id": 9,
+   "nom": "Miro",
+   "clan": "Minuit",
+   "rarete": "Commune",
+   "etoilesMax": 3,
+   "signature": "Mirage",
+   "pouvoir": "Tour de passe",
+   "anime": "mir"
+  },
+  {
+   "id": 10,
+   "nom": "Soren",
+   "clan": "Minuit",
+   "rarete": "Légendaire",
+   "etoilesMax": 4,
+   "signature": "Eclipse",
+   "pouvoir": "Sang-froid",
+   "anime": ""
+  },
+  {
+   "id": 11,
+   "nom": "Pix",
+   "clan": "Minuit",
+   "rarete": "Épique",
+   "etoilesMax": 3,
+   "signature": "Nocturne",
+   "pouvoir": "Morsure",
+   "anime": ""
+  },
+  {
+   "id": 12,
+   "nom": "Knox",
+   "clan": "Acide",
+   "rarete": "Épique",
+   "etoilesMax": 4,
+   "signature": "Feedback",
+   "pouvoir": "Émeute",
+   "anime": ""
+  },
+  {
+   "id": 13,
+   "nom": "Zéna",
+   "clan": "Acide",
+   "rarete": "Commune",
+   "etoilesMax": 3,
+   "signature": "Ivy",
+   "pouvoir": "Racines",
+   "anime": ""
+  },
+  {
+   "id": 14,
+   "nom": "Gator",
+   "clan": "Acide",
+   "rarete": "Épique",
+   "etoilesMax": 4,
+   "signature": "Undertow",
+   "pouvoir": "Mâchoire",
+   "anime": ""
+  },
+  {
+   "id": 15,
+   "nom": "Aéro",
+   "clan": "Acide",
+   "rarete": "Rare",
+   "etoilesMax": 3,
+   "signature": "Wildstyle",
+   "pouvoir": "Pochoir",
+   "anime": ""
+  },
+  {
+   "id": 16,
+   "nom": "Rivet",
+   "clan": "Chrome",
+   "rarete": "Légendaire",
+   "etoilesMax": 4,
+   "signature": "Ailes de titane",
+   "pouvoir": "Ailes de titane",
+   "anime": "riv"
+  },
+  {
+   "id": 17,
+   "nom": "Servo",
+   "clan": "Chrome",
+   "rarete": "Commune",
+   "etoilesMax": 3,
+   "signature": "Livraison express",
+   "pouvoir": "Livraison express",
+   "anime": ""
+  },
+  {
+   "id": 18,
+   "nom": "Kobalt",
+   "clan": "Chrome",
+   "rarete": "Épique",
+   "etoilesMax": 4,
+   "signature": "Shogun zéro",
+   "pouvoir": "Shogun zéro",
+   "anime": ""
+  },
+  {
+   "id": 19,
+   "nom": "Lync",
+   "clan": "Chrome",
+   "rarete": "Rare",
+   "etoilesMax": 3,
+   "signature": "Griffe sonique",
+   "pouvoir": "Griffe sonique",
+   "anime": ""
+  },
+  {
+   "id": 20,
+   "nom": "Voile",
+   "clan": "Spectre",
+   "rarete": "Rare",
+   "etoilesMax": 3,
+   "signature": "Lune blanche",
+   "pouvoir": "Lune blanche",
+   "anime": ""
+  },
+  {
+   "id": 21,
+   "nom": "Polka",
+   "clan": "Spectre",
+   "rarete": "Commune",
+   "etoilesMax": 3,
+   "signature": "Rire fantôme",
+   "pouvoir": "Rire fantôme",
+   "anime": ""
+  },
+  {
+   "id": 22,
+   "nom": "Silex",
+   "clan": "Spectre",
+   "rarete": "Légendaire",
+   "etoilesMax": 4,
+   "signature": "Nuée funèbre",
+   "pouvoir": "Nuée funèbre",
+   "anime": ""
+  },
+  {
+   "id": 23,
+   "nom": "Kumo",
+   "clan": "Spectre",
+   "rarete": "Commune",
+   "etoilesMax": 3,
+   "signature": "Neuf vies",
+   "pouvoir": "Neuf vies",
+   "anime": ""
+  },
+  {
+   "id": 24,
+   "nom": "Dalle",
+   "clan": "Béton",
+   "rarete": "Commune",
+   "etoilesMax": 3,
+   "signature": "Faille urbaine",
+   "pouvoir": "Faille urbaine",
+   "anime": "dal"
+  },
+  {
+   "id": 25,
+   "nom": "Piston",
+   "clan": "Béton",
+   "rarete": "Commune",
+   "etoilesMax": 3,
+   "signature": "Marteau-piqueur",
+   "pouvoir": "Marteau-piqueur",
+   "anime": ""
+  },
+  {
+   "id": 26,
+   "nom": "Granit",
+   "clan": "Béton",
+   "rarete": "Épique",
+   "etoilesMax": 4,
+   "signature": "Tour de force",
+   "pouvoir": "Tour de force",
+   "anime": ""
+  },
+  {
+   "id": 27,
+   "nom": "Toro",
+   "clan": "Béton",
+   "rarete": "Rare",
+   "etoilesMax": 4,
+   "signature": "Rodéo du périph",
+   "pouvoir": "Rodéo du périph",
+   "anime": ""
+  },
+  {
+   "id": 28,
+   "nom": "Vesper",
+   "clan": "Venin",
+   "rarete": "Rare",
+   "etoilesMax": 3,
+   "signature": "Essaim royal",
+   "pouvoir": "Essaim royal",
+   "anime": ""
+  },
+  {
+   "id": 29,
+   "nom": "Spore",
+   "clan": "Venin",
+   "rarete": "Commune",
+   "etoilesMax": 3,
+   "signature": "Floraison sauvage",
+   "pouvoir": "Floraison sauvage",
+   "anime": ""
+  },
+  {
+   "id": 30,
+   "nom": "Basilic",
+   "clan": "Venin",
+   "rarete": "Légendaire",
+   "etoilesMax": 4,
+   "signature": "Regard de jade",
+   "pouvoir": "Regard de jade",
+   "anime": "bas"
+  },
+  {
+   "id": 31,
+   "nom": "Brume",
+   "clan": "Venin",
+   "rarete": "Épique",
+   "etoilesMax": 3,
+   "signature": "Brouillard rose",
+   "pouvoir": "Brouillard rose",
+   "anime": ""
+  },
+  {
+   "id": 32,
+   "nom": "VYE GOLD",
+   "clan": "Volt",
+   "rarete": "Légendaire",
+   "etoilesMax": 4,
+   "signature": "Échec et Volt",
+   "pouvoir": "Gambit doré",
+   "anime": "vye"
+  },
+  {
+   "id": 33,
+   "nom": "Reine du Périph",
+   "clan": "Béton",
+   "rarete": "Légendaire",
+   "etoilesMax": 4,
+   "signature": "Couronne de bitume",
+   "pouvoir": "À la corde",
+   "anime": ""
+  },
+  {
+   "id": 34,
+   "nom": "Sona",
+   "clan": "Volt",
+   "rarete": "Rare",
+   "etoilesMax": 3,
+   "signature": "Onde pirate",
+   "pouvoir": "Basse tension",
+   "anime": "son"
+  },
+  {
+   "id": 35,
+   "nom": "Zip",
+   "clan": "Volt",
+   "rarete": "Épique",
+   "etoilesMax": 4,
+   "signature": "Dernière livraison",
+   "pouvoir": "Course express",
+   "anime": "zip"
+  },
+  {
+   "id": 36,
+   "nom": "Mèche",
+   "clan": "Braise",
+   "rarete": "Commune",
+   "etoilesMax": 3,
+   "signature": "Retour de flamme",
+   "pouvoir": "Feu couvant",
+   "anime": "mec"
+  },
+  {
+   "id": 37,
+   "nom": "Basalte",
+   "clan": "Braise",
+   "rarete": "Légendaire",
+   "etoilesMax": 4,
+   "signature": "Faille ardente",
+   "pouvoir": "Contrecoup",
+   "anime": "bsl"
+  },
+  {
+   "id": 38,
+   "nom": "Sélène",
+   "clan": "Minuit",
+   "rarete": "Épique",
+   "etoilesMax": 4,
+   "signature": "Lune de sang",
+   "pouvoir": "Dîme lunaire",
+   "anime": ""
+  },
+  {
+   "id": 39,
+   "nom": "Velours",
+   "clan": "Minuit",
+   "rarete": "Commune",
+   "etoilesMax": 3,
+   "signature": "Rideau noir",
+   "pouvoir": "Passe-muraille",
+   "anime": ""
+  },
+  {
+   "id": 40,
+   "nom": "Tache",
+   "clan": "Acide",
+   "rarete": "Rare",
+   "etoilesMax": 3,
+   "signature": "Bombe fluo",
+   "pouvoir": "Peinture fraîche",
+   "anime": ""
+  },
+  {
+   "id": 41,
+   "nom": "Prof. Pschitt",
+   "clan": "Acide",
+   "rarete": "Épique",
+   "etoilesMax": 4,
+   "signature": "Point de rupture",
+   "pouvoir": "Solvant",
+   "anime": "psc"
+  },
+  {
+   "id": 42,
+   "nom": "Iris-9",
+   "clan": "Chrome",
+   "rarete": "Rare",
+   "etoilesMax": 3,
+   "signature": "Prisme polaire",
+   "pouvoir": "Verre blindé",
+   "anime": ""
+  },
+  {
+   "id": 43,
+   "nom": "Bunker",
+   "clan": "Chrome",
+   "rarete": "Légendaire",
+   "etoilesMax": 4,
+   "signature": "Mur de titane",
+   "pouvoir": "Rempart",
+   "anime": ""
+  },
+  {
+   "id": 44,
+   "nom": "Fêlure",
+   "clan": "Spectre",
+   "rarete": "Épique",
+   "etoilesMax": 4,
+   "signature": "Mascarade",
+   "pouvoir": "Silence radio",
+   "anime": "fel"
+  },
+  {
+   "id": 45,
+   "nom": "Vestige",
+   "clan": "Spectre",
+   "rarete": "Commune",
+   "etoilesMax": 3,
+   "signature": "Chœur fantôme",
+   "pouvoir": "Voix perdue",
+   "anime": ""
+  },
+  {
+   "id": 46,
+   "nom": "Kora",
+   "clan": "Béton",
+   "rarete": "Rare",
+   "etoilesMax": 3,
+   "signature": "Cloche finale",
+   "pouvoir": "Dernier round",
+   "anime": ""
+  },
+  {
+   "id": 47,
+   "nom": "Daron",
+   "clan": "Béton",
+   "rarete": "Épique",
+   "etoilesMax": 4,
+   "signature": "Fin de chantier",
+   "pouvoir": "Heures sup",
+   "anime": ""
+  },
+  {
+   "id": 48,
+   "nom": "Orphie",
+   "clan": "Venin",
+   "rarete": "Légendaire",
+   "etoilesMax": 4,
+   "signature": "Baiser du cobra",
+   "pouvoir": "Dose royale",
+   "anime": ""
+  },
+  {
+   "id": 49,
+   "nom": "Crête",
+   "clan": "Venin",
+   "rarete": "Commune",
+   "etoilesMax": 3,
+   "signature": "Crocs acides",
+   "pouvoir": "Mue éclair",
+   "anime": ""
+  },
+  {
+   "id": 50,
+   "nom": "Kaïros",
+   "clan": "Braise",
+   "rarete": "Mythique",
+   "etoilesMax": 5,
+   "signature": "SOLAR ERUPTION",
+   "pouvoir": "Empereur des Cendres",
+   "anime": "ecl"
+  },
+  {
+   "id": 51,
+   "nom": "Nyx",
+   "clan": "Minuit",
+   "rarete": "Mythique",
+   "etoilesMax": 5,
+   "signature": "BLACK MOON",
+   "pouvoir": "Reine de l’Éclipse",
+   "anime": ""
+  },
+  {
+   "id": 52,
+   "nom": "Omega",
+   "clan": "Acide",
+   "rarete": "Mythique",
+   "etoilesMax": 5,
+   "signature": "TOXIC GENESIS",
+   "pouvoir": "L’Incontrôlable",
+   "anime": ""
+  },
+  {
+   "id": 53,
+   "nom": "Atlas-X",
+   "clan": "Chrome",
+   "rarete": "Mythique",
+   "etoilesMax": 5,
+   "signature": "TITAN PROTOCOL",
+   "pouvoir": "Le Dernier Titan",
+   "anime": ""
+  },
+  {
+   "id": 54,
+   "nom": "Noctis",
+   "clan": "Spectre",
+   "rarete": "Mythique",
+   "etoilesMax": 5,
+   "signature": "SOUL BREAKER",
+   "pouvoir": "Roi des Âmes",
+   "anime": ""
+  },
+  {
+   "id": 55,
+   "nom": "Goliath",
+   "clan": "Béton",
+   "rarete": "Mythique",
+   "etoilesMax": 5,
+   "signature": "PARIS QUAKE",
+   "pouvoir": "Seigneur du Périph",
+   "anime": ""
+  },
+  {
+   "id": 56,
+   "nom": "Medusa",
+   "clan": "Venin",
+   "rarete": "Mythique",
+   "etoilesMax": 5,
+   "signature": "VIPER ASCENSION",
+   "pouvoir": "Impératrice du Venin",
+   "anime": ""
+  }
+ ]
+}
