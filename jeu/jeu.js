@@ -1545,7 +1545,7 @@ const KOX14={ // V14b : décor propre à chaque K.-O.
 /* V14c — registre central des animations : une entrée par signature (PERSO14[id].sig).
  entree : style V14b complet (entrée animée 0,7 s, carte de l'attaquant qui joue, effets calés sur les vraies cartes, impact propre)
  attaque(c) : éléments de la signature d'attaque · ko(c) : décor propre au K.-O. (sinon la signature d'attaque est reprise)
- calme(x,c) : alternative facultative pour Effets réduits / mouvements réduits (sinon rien n'est animé)
+ calme(x,c,o) : alternative facultative pour Effets réduits / mouvements réduits (sinon rien n'est animé)
  intensite(k,o) : intensité de la signature (sinon selon le Flux misé) · perd(o) : effet sur la carte qui perd la manche
  bloque(o) : le pouvoir de ce personnage a réellement neutralisé un pouvoir adverse (Stop Pouvoir)
  apres(o) : effet sur la carte gagnante après les effets de fin de manche (o.soin PV rendus, o.vol Flux retiré, o.gain Flux gagné)
@@ -1576,7 +1576,7 @@ function sig14(x,c,k,r){ // effet signature ≤ 0,8 s
  const p=PERSO14[c.i],a=$('#clash .arena');if(!p||!a)return
  const o={x,k,r,on:ab14(r,x),v:[S.me,S.op][x]?.pend?.v??0,round:S.round,foe:[S.me,S.op][1-x]?.pend?.c};k=o.k=ANIM14[p.sig]?.intensite?.(k,o)??k
  if(!S.calm)p.son(k)
- if(calm14()){ANIM14[p.sig]?.calme?.(x,c);return}
+ if(calm14()){ANIM14[p.sig]?.calme?.(x,c,o);return}
  const fx=document.createElement('i');fx.className=`sig14 ${p.sig}14 from${x}`;fx.style.cssText=`--k14:${k};--s14:${.8/S.speed}s;animation-duration:${.8/S.speed}s`
  const full=full14(p.sig),ar=full&&a.getBoundingClientRect(),q=i=>$('#cz'+i+'>.card')?.getBoundingClientRect(),A=full&&q(x),B=full&&q(1-x) // V14b : effets calés sur les vraies cartes (PC, mobile, 9:16)
  o.geo=A&&B?{A,B,ar}:null

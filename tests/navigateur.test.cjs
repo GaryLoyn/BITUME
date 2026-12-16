@@ -277,9 +277,29 @@ test('Minuit : Nyx retire seulement le Flux que l\'adversaire possède encore (2
   ;[r2, r1, r0].forEach(r => assert.match(r.txt, /\+3 PV/))
   assert.deepEqual(erreurs, []); await ctx.close()
 })
-test('Minuit : Soren contre Rox, Dalle et Fêlure (deux signatures, +2 Flux, aucune erreur)', { skip: skip() }, async () => {
+test('Minuit : Soren contre Rox, Dalle et Fêlure — le miroir reflète la carte adverse, chaque éclat en emporte un morceau, +2 Flux', { skip: skip() }, async () => {
   const { p, erreurs, ctx } = await page()
-  for (const def of [4, 24, 44]) { const r = await manche(p, { atk: 10, def, myV: 12 }); assert.match(r.cls, /miroir/); assert.match(r.txt, /\+2 Flux/) }
+  const reflets = []
+  for (const def of [4, 24, 44]) {
+    const r = await p.evaluate(async def => {
+      let vu = null; const o = new MutationObserver(() => { const m = document.querySelector('.sor14>.miroir>.reflet'), e = document.querySelector('.sor14>.eclat'); if (m && !vu) vu = { reflet: m.style.backgroundImage, eclat: e?.style.backgroundImage || '' } })
+      o.observe(document.body, { subtree: true, childList: true }); window.__T.S.speed = 3; await window.__T.manche({ atk: 10, def, myV: 12 }); o.disconnect(); return vu
+    }, def)
+    assert.ok(r && /url\(/.test(r.reflet), 'reflet de la carte adverse ' + def); assert.equal(r.eclat, r.reflet, 'les éclats portent le même reflet')
+    reflets.push(r.reflet)
+  }
+  assert.equal(new Set(reflets).size, 3, 'trois adversaires, trois reflets différents')
+  const g = await manche(p, { atk: 10, def: 4, myV: 12 }); assert.match(g.txt, /\+2 Flux/)
+  assert.deepEqual(erreurs, []); await ctx.close()
+})
+test('Soren en Effets réduits : miroir fixe avec le reflet central, sans animation', { skip: skip() }, async () => {
+  const { p, erreurs, ctx } = await page()
+  await p.click('#fxBtn')
+  const r = await p.evaluate(async () => {
+    let vu = null; const o = new MutationObserver(() => { const c = document.querySelector('.vcalm14.sorcalm'); if (c && !vu) vu = { reflet: c.querySelector('.reflet')?.style.backgroundImage || '', sig: document.querySelectorAll('#clash .sig14').length, anim: getComputedStyle(c).animationName } })
+    o.observe(document.body, { subtree: true, childList: true }); window.__T.S.speed = 3; await window.__T.manche({ atk: 10, def: 24, myV: 12 }); o.disconnect(); return vu
+  })
+  assert.ok(r && /url\(/.test(r.reflet)); assert.equal(r.sig, 0); assert.equal(r.anim, 'none')
   assert.deepEqual(erreurs, []); await ctx.close()
 })
 test('bluff : écran de choix avec chacun des six Minuit, adversaire engagé — aucun effet, bulle, entrée ni étiquette', { skip: skip() }, async () => {

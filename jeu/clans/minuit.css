@@ -37,8 +37,11 @@
 .sor14>.miroir{left:var(--wx);top:var(--wy);width:calc(var(--cw) * .7);height:calc(var(--ch) * .8);translate:-50% -50%;border-radius:50% 50% 8px 8px;border:3px solid #e8e2f0;
  background:linear-gradient(135deg,#ffffff55,#b9c2d855 40%,#ffffff22 60%,#8a92a855);opacity:0;animation:sorm var(--s14,.8s) ease-out both}
 @keyframes sorm{0%{opacity:0;scale:.8}20%,38%{opacity:1;scale:1}42%{opacity:1;filter:brightness(2)}48%,100%{opacity:0}}
-.sor14>.eclat{left:var(--wx);top:var(--wy);width:calc(var(--cw) * .12);height:calc(var(--cw) * .3);translate:-50% -50%;clip-path:polygon(50% 0,100% 60%,40% 100%,0 40%);background:linear-gradient(160deg,#fff,#b9c2d8);
- filter:drop-shadow(0 0 4px #e8e2f0);opacity:0;will-change:transform,opacity;animation:sore var(--s14,.8s) cubic-bezier(.4,0,.6,1) both;animation-delay:calc(var(--s14,.8s) * var(--i) * .025)}
+/* Miroir adaptatif : la carte adverse s'y reflète (inversée, argentée) avant l'éclatement */
+.sor14>.miroir>.reflet,.sorcalm>.reflet{position:absolute;inset:6%;border-radius:inherit;transform:scaleX(-1);filter:saturate(.55) brightness(1.15) contrast(1.05);opacity:.85}
+.sor14>.miroir>.reflet{border-radius:50% 50% 6px 6px;-webkit-mask:linear-gradient(160deg,#000 55%,#0008);mask:linear-gradient(160deg,#000 55%,#0008)}
+.sor14>.eclat{left:var(--wx);top:var(--wy);width:calc(var(--cw) * .12);height:calc(var(--cw) * .3);translate:-50% -50%;clip-path:polygon(50% 0,100% 60%,40% 100%,0 40%);background-color:#d8dce8;background-image:linear-gradient(160deg,#fff,#b9c2d8);
+ filter:drop-shadow(0 0 4px #e8e2f0) saturate(.6) brightness(1.1);opacity:0;will-change:transform,opacity;animation:sore var(--s14,.8s) cubic-bezier(.4,0,.6,1) both;animation-delay:calc(var(--s14,.8s) * var(--i) * .025)}
 @keyframes sore{0%,42%{opacity:0;translate:-50% -50%;rotate:0deg}48%{opacity:1}80%{opacity:1;translate:calc(-50% + var(--lx) - var(--wx) + (var(--i) - 2) * 10px) calc(-50% + var(--ly) - var(--wy) + (var(--i) - 2) * 14px);rotate:calc(var(--i) * 70deg)}100%{opacity:0;translate:calc(-50% + var(--lx) - var(--wx)) calc(-50% + var(--ly) - var(--wy))}}
 .vtag14>.souvenir{position:absolute;left:50%;top:30%;width:18%;aspect-ratio:.4;translate:-50% 0;clip-path:polygon(50% 0,100% 60%,40% 100%,0 40%);background:linear-gradient(160deg,#fff,#b9c2d8);filter:drop-shadow(0 0 6px #fff);animation:sorsv 1.3s ease-in both}
 @keyframes sorsv{0%{opacity:0;translate:-50% -60px;rotate:-90deg}40%{opacity:1;translate:-50% 0;rotate:0deg}80%{opacity:1;scale:1}100%{opacity:0;scale:.2}}
@@ -129,4 +132,6 @@
 .nyxk14>.ville{position:absolute;z-index:1;bottom:0;width:8%;height:calc(14% + (var(--i) * 7 % 5) * 4%);background:#0a0812;box-shadow:inset 0 0 0 0 #0000;animation:nyxv var(--d14,3.2s) steps(1) both}
 @keyframes nyxv{0%,30%{background:#2a2034;box-shadow:inset 0 -6px 0 #f1d27a66}31%,70%{background:#05040a;box-shadow:none}71%,100%{background:#2a2034;box-shadow:inset 0 -6px 0 #f1d27aaa}}
 
-/* Effets réduits / mouvement réduit : seule l'étiquette fixe (.vcalm14, voir volt.css) */
+/* Effets réduits / mouvement réduit : étiquette fixe (.vcalm14, voir volt.css) ; Soren : miroir fixe avec le reflet central */
+.vcalm14.sorcalm{display:grid;place-items:center;width:calc(var(--cw,140px) * .7);aspect-ratio:.75;padding:0;border-radius:50% 50% 8px 8px;border:3px solid #e8e2f0;background:#1a1626}
+.vcalm14.sorcalm>b{position:relative;z-index:1;font:16px/1 Bangers,sans-serif;color:#efe0ff;text-shadow:0 0 4px #000}

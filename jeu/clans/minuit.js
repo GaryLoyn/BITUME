@@ -46,10 +46,17 @@
     },
     ko: () => Array.from({ length: 12 }, (_, i) => `<b class="astre" style="left:${8 + (i * 37) % 84}%;top:${10 + (i * 23) % 55}%;--i:${i}"></b>`).join('') + '<b class="derniere"></b>'
   }
-  // ---------- SOREN · ECLIPSE (miroir) : le miroir se brise en lames ; en victoire, un éclat-souvenir revient ----------
+  // ---------- SOREN · ECLIPSE (miroir adaptatif) : le miroir reflète la carte adverse, se brise, chaque éclat en emporte un morceau ----------
+  const reflet = foe => foe ? `<i class="reflet" style="${skin(foe)}"></i>` : ''
+  const morceau = (foe, i) => foe ? `${skin(foe)};background-size:300% 300%;background-position:${[10, 80, 40, 95, 60][i]}% ${[20, 15, 60, 75, 95][i]}%` : ''
   ANIM14.sor = {
-    entree: true, calme: calme(() => 'ECLIPSE'),
-    attaque: () => '<b class="miroir"></b>' + [0, 1, 2, 3, 4].map(i => `<b class="eclat" style="--i:${i}"></b>`).join('') + etoiles(2),
+    entree: true,
+    calme: (x, c, o) => { // Effets réduits : un miroir fixe avec le reflet central, sans mouvement
+      const a = $('#clash .arena'); if (!a) return
+      a.insertAdjacentHTML('beforeend', `<i class="vcalm14 mcalm14 sorcalm from${x}" aria-hidden="true">${reflet(o && o.foe)}<b>ECLIPSE</b></i>`)
+      const el = a.lastElementChild; setTimeout(() => el.remove(), 800 / S.speed)
+    },
+    attaque: (c, o) => `<b class="miroir">${reflet(o.foe)}</b>` + [0, 1, 2, 3, 4].map(i => `<b class="eclat" style="--i:${i};${morceau(o.foe, i)}"></b>`).join('') + etoiles(2),
     apres: o => { if (o.gain > 0) tag(o.x, `<b class="souvenir"></b><b class="mflux plus">+${o.gain} Flux</b>`, 1300) },
     ko: () => '<b class="cadre"></b>' + [0, 1, 2, 3, 4, 5].map(i => `<b class="morceau" style="--i:${i}"></b>`).join('')
   }
