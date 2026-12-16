@@ -8,7 +8,7 @@ const { charger, duelComplet } = require('./moteur.cjs')
 const REF = path.join(__dirname, 'reference', 'duels-10000.json')
 const N = Number(process.env.BITUME_DUELS || 10000)
 
-test('catalogue, constantes et vingt-six personnages animés (dix + six Volt + quatre Braise + six Minuit)', () => {
+test('catalogue, constantes et trente-deux personnages animés (dix + six Volt + quatre Braise + six Minuit + six Acide)', () => {
   const { B } = charger()
   assert.equal(B.VERSION, '14c')
   assert.equal(B.CARDS.length, 57)
@@ -21,7 +21,8 @@ test('catalogue, constantes et vingt-six personnages animés (dix + six Volt + q
   assert.deepEqual(sigs, { HYE: 'hye', Rox: 'phx', 'Râjah': 'claw', 'Kaïros': 'ecl', Miro: 'mir', 'Prof. Pschitt': 'psc', Rivet: 'riv', 'Fêlure': 'fel', Dalle: 'dal', Basilic: 'bas',
     Naya: 'nay', 'Récif': 'rec', 'B-12': 'bot', Sona: 'son', Zip: 'zip', 'VYE GOLD': 'vye', // V14c : clan Volt (jeu/clans/volt.js)
     'Big-O': 'big', Flare: 'flr', 'Mèche': 'mec', Basalte: 'bsl', // V14c Lot 2 : clan Braise (jeu/clans/braise.js)
-    Sylla: 'syl', Soren: 'sor', Pix: 'pix', 'Sélène': 'sel', Velours: 'vel', Nyx: 'nyx' }) // V14c Lot 3 : clan Minuit (jeu/clans/minuit.js)
+    Sylla: 'syl', Soren: 'sor', Pix: 'pix', 'Sélène': 'sel', Velours: 'vel', Nyx: 'nyx', // V14c Lot 3 : clan Minuit (jeu/clans/minuit.js)
+    Knox: 'knx', 'Zéna': 'zen', Gator: 'gat', 'Aéro': 'aer', Tache: 'tac', Omega: 'omg' }) // V14c Lot 4 : clan Acide (jeu/clans/acide.js)
   Object.values(B.PERSO14).forEach(p => ['in', 'atk', 'win', 'lose'].forEach(k => assert.equal(p[k].length, 2, 'réplique fr + en')))
 })
 

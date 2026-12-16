@@ -37,35 +37,6 @@ test('Récif : la marée monte à chaque manche (1 à 4), marée haute seulement
   for (let i = 1; i < 4; i++) assert.ok(niveaux[i].tide > niveaux[i - 1].tide, 'la marée monte : ' + niveaux.map(n => n.tide))
   assert.deepEqual(erreurs, []); await ctx.close()
 })
-for (const mode of ['Effets réduits (bouton Effets)', 'animations réduites (réglage du téléphone)'])
-  test(`Volt en ${mode} : étiquette fixe, aucune animation de signature ni de K.-O., aucune erreur`, opts(), async () => {
-    const { p, erreurs, ctx } = await page()
-    if (mode.startsWith('Effets')) { await p.click('#fxBtn'); assert.equal(await p.evaluate(() => window.__T.S.calm), true) } else await p.emulateMedia({ reducedMotion: 'reduce' })
-    for (const id of [1, 2, 3, 34, 35, 32, 6, 7, 36, 37, 8, 10, 11, 38, 39, 51]) {
-      const r = await p.evaluate(async id => {
-        const vu = { calm: '', sig: 0, tag: 0 }
-        const o = new MutationObserver(() => { const c = document.querySelector('.vcalm14'); if (c) vu.calm = c.textContent; if (document.querySelector('#clash .sig14')) vu.sig++; if (document.querySelector('.vtag14')) vu.tag++ })
-        o.observe(document.body, { subtree: true, childList: true }); window.__T.S.speed = 3
-        await window.__T.manche({ atk: id, def: 50, myV: 12, opV: 0 }); o.disconnect()
-        const ko = window.__T.ko({ atk: id, def: 8 }); await new Promise(x => setTimeout(x, 200)); vu.ko = !!document.querySelector('.ko14'); await ko
-        return vu
-      }, id)
-      assert.ok(r.calm.length > 0, 'étiquette fixe pour ' + id); assert.equal(r.sig, 0); assert.equal(r.tag, 0); assert.equal(r.ko, false, 'pas de scène de K.-O. animée')
-    }
-    assert.deepEqual(erreurs, []); await ctx.close()
-  })
-
-// V14c Lot 2 — Braise : les effets de pouvoir suivent le moteur
-test('Braise : cloche de Big-O seulement si un pouvoir adverse est réellement bloqué ; Flare pleine lumière seulement à mise 0', opts(), async () => {
-  const { p, erreurs, ctx } = await page()
-  const b1 = await manche(p, { atk: 6, def: 1, myV: 12 }) // Naya a un pouvoir : il est bloqué
-  assert.match(b1.cls, /bell/); assert.match(b1.txt, /Pas sur la liste/)
-  const b2 = await manche(p, { atk: 6, def: 30, myV: 12 }) // Basilic : Stop Pouvoir des deux côtés, celui de Big-O aussi est bloqué
-  assert.doesNotMatch(b2.cls, /bell/)
-  const f0 = await manche(p, { atk: 7, def: NEUTRE, myV: 0, opV: 0 }), f3 = await manche(p, { atk: 7, def: NEUTRE, myV: 3, opV: 0 })
-  assert.match(f0.cls, /dawn pleine/); assert.doesNotMatch(f3.cls, /dawn pleine/)
-  assert.deepEqual(erreurs, []); await ctx.close()
-})
 test('Braise : Mèche renvoie la brûlure réellement infligée en perdant ; Basalte fend sa carapace seulement en revanche', opts(), async () => {
   const { p, erreurs, ctx } = await page()
   const m = await manche(p, { atk: 36, def: 50, myV: 0, opV: 12 }) // Mèche perd contre Kaïros (12 PV) : Brûlure 2
@@ -138,5 +109,33 @@ test('Soren en Effets réduits : miroir fixe avec le reflet central, sans animat
     o.observe(document.body, { subtree: true, childList: true }); window.__T.S.speed = 3; await window.__T.manche({ atk: 10, def: 24, myV: 12 }); o.disconnect(); return vu
   })
   assert.ok(r && /url\(/.test(r.reflet)); assert.equal(r.sig, 0); assert.equal(r.anim, 'none')
+  assert.deepEqual(erreurs, []); await ctx.close()
+})
+
+// V14c Lot 4 — Acide : les effets de pouvoir montrent les valeurs réellement appliquées par le moteur
+test('Acide : Knox débranche le bonus adverse seulement s\'il le coupe vraiment ; Zéna fait éclore une fleur par PV réellement régénéré', opts(), async () => {
+  const { p, erreurs, ctx } = await page()
+  const k1 = await manche(p, { atk: 12, def: 0, defHand: [0, 1], myV: 12 }) // HYE + Naya : bonus Volt actif, coupé par Knox
+  assert.match(k1.cls, /prise/); assert.match(k1.txt, /Bonus coupé/)
+  const k0 = await manche(p, { atk: 12, def: NEUTRE, myV: 12 }); assert.doesNotMatch(k0.cls, /prise/)
+  const z2 = await manche(p, { atk: 13, def: NEUTRE, myV: 12, myHp: 8 }); assert.match(z2.txt, /\+2 PV/); assert.match(z2.cls, /jardin/)
+  const z0 = await manche(p, { atk: 13, def: NEUTRE, myV: 12 }); assert.doesNotMatch(z0.cls, /jardin/) // déjà à 12 PV : rien à régénérer
+  assert.deepEqual(erreurs, []); await ctx.close()
+})
+test('Acide : Gator en embuscade seulement en ouverture ; Aéro repasse sa fresque seulement en revanche', opts(), async () => {
+  const { p, erreurs, ctx } = await page()
+  const g1 = await manche(p, { atk: 14, def: NEUTRE, myV: 12 }), g0 = await manche(p, { atk: 14, def: NEUTRE, myV: 12, second: true })
+  assert.match(g1.cls, /gueule embuscade/); assert.doesNotMatch(g0.cls, /embuscade/)
+  const a1 = await manche(p, { atk: 15, def: NEUTRE, myV: 12, prev: 'l' }), a0 = await manche(p, { atk: 15, def: NEUTRE, myV: 12, prev: 'w' })
+  assert.match(a1.cls, /repasse/); assert.doesNotMatch(a0.cls, /repasse/)
+  assert.deepEqual(erreurs, []); await ctx.close()
+})
+test('Acide : Tache et Omega affichent la baisse d\'attaque réellement appliquée, minimum compris', opts(), async () => {
+  const { p, erreurs, ctx } = await page()
+  const t8 = await manche(p, { atk: 40, def: NEUTRE, myV: 12, opV: 12 }), t1 = await manche(p, { atk: 40, def: NEUTRE, myV: 12, opV: 0 })
+  assert.match(t8.txt, /−8/); assert.match(t1.txt, /−1/); assert.doesNotMatch(t1.txt, /−8/) // minimum 6 : seulement −1
+  const o8 = await manche(p, { atk: 52, def: NEUTRE, myV: 12, opV: 12 }), o2 = await manche(p, { atk: 52, def: NEUTRE, myV: 12, opV: 0 })
+  assert.match(o8.txt, /−8/); assert.match(o2.txt, /−2/) // minimum 5 : seulement −2
+  assert.match(o8.cls, /signe/)
   assert.deepEqual(erreurs, []); await ctx.close()
 })

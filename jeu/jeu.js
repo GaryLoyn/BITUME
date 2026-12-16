@@ -704,6 +704,7 @@ function resolve(A,B){
  [0,1].forEach(x=>on(x).forEach(({e})=>{if(e.k==='pow')st[x].p+=e.v;if(e.k==='dmg')st[x].d+=e.v;if(e.k==='att')st[x].a+=e.v}));
  [0,1].forEach(x=>on(x).forEach(({e})=>{const y=st[1-x];if(e.k==='opPow')y.p=red(y.p,e.v,e.min);if(e.k==='opDmg')y.d=red(y.d,e.v,e.min??1)}));
  const att=[0,1].map(x=>st[x].p*(sd[x].s.volts+1)+st[x].a);
+ const attBrut=[...att]; // attaque avant les réductions adverses : sert seulement à l'affichage (baisse réellement appliquée)
  [0,1].forEach(x=>on(x).forEach(({e})=>{if(e.k==='opAtt')att[1-x]=red(att[1-x],e.v,e.min)}));
  const dmg=[0,1].map(x=>{const d=st[x].d+(sd[x].s.rage?2:0);return terrain()===4?Math.max(1,d-1):d});
  const w=att[0]!==att[1]?(att[0]>att[1]?0:1):A.card.p!==B.card.p?(A.card.p<B.card.p?0:1):(A.first?0:1);
@@ -713,7 +714,7 @@ function resolve(A,B){
   if(f.on&&['heal','volts','poison','regen','burn','drain'].includes(f.e.k)&&!(terrain()===7&&['heal','regen'].includes(f.e.k)))
    post.push({x,e:terrain()===5&&f.e.c==='win'?{...f.e,v:f.e.v*2,x2:true}:f.e});
  }));
- return {att,dmg,p:st.map(s=>s.p),w,fx:sd.map(x=>x.fx),post};
+ return {att,attBrut,dmg,p:st.map(s=>s.p),w,fx:sd.map(x=>x.fx),post};
 }
 
 { // Auto-vérification du moteur de règles (évite les régressions)
@@ -954,7 +955,8 @@ async function clash(){
  el.classList.add('show');render();
  if(S.me.pend.c.delta)await deltaEntrance();else if(S.me.pend.c.myth)await mythEntrance(S.me.pend.c);
  const P14=[S.me.pend.c,S.op.pend.c],who14=P14.findIndex(c=>PERSO14[c.i]);if(who14>=0)say14(who14,P14[who14],'in');P14.forEach((c,x)=>ent14(x,c)) // V14b.1 : les deux entrées en même temps, une seule bulle
- P14.forEach((c,x)=>{const p=PERSO14[c.i];if(p&&ANIM14[p.sig]?.bloque&&!calm14()&&ab14(r,x)&&r.fx[1-x].some(f=>f.src==='ab'&&f.stopped))setTimeout(()=>ANIM14[p.sig].bloque({x,c,r}),700/S.speed)}) // V14c : Stop Pouvoir réellement appliqué
+ P14.forEach((c,x)=>{const p=PERSO14[c.i];if(p&&ANIM14[p.sig]?.bloque&&!calm14()&&ab14(r,x)&&r.fx[1-x].some(f=>f.stopped&&f.src===(c.ab?.k==='stopBo'?'bo':'ab')))setTimeout(()=>ANIM14[p.sig].bloque({x,c,r}),700/S.speed)}) // V14c : Stop Pouvoir / Stop Bonus réellement appliqué
+ P14.forEach((c,x)=>{const p=PERSO14[c.i];if(p&&ANIM14[p.sig]?.debut&&!calm14())setTimeout(()=>ANIM14[p.sig].debut({x,c,r,on:ab14(r,x),retire:r.attBrut[1-x]-r.att[1-x]}),700/S.speed)}) // V14c Lot 4 : effet dès l'affichage des attaques (baisse d'attaque adverse réellement appliquée)
  await wait(700);
  const nums=[...el.querySelectorAll('[data-to]')],t0=performance.now(),dur=1000/S.speed;
  await new Promise(done=>{const id=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/dur);nums.forEach(n=>n.textContent=Math.round(n.dataset.to*k));if(Math.random()<.4)sfx.tick();if(k>=1){clearInterval(id);done()}},30)});
@@ -974,7 +976,7 @@ async function clash(){
   if(e.k==='heal'){P[x].hp+=e.v;soin[x]+=e.v;float(x,'+'+e.v,'g')}
   if(e.k==='volts'){P[x].volts+=e.v;gagne[x]+=e.v}
   if(e.k==='poison'&&!(poisoned.has(1-x)&&P[1-x].dot.v>=e.v)){P[1-x].dot={k:'poison',v:e.v,min:e.min??1};poisoned.add(1-x)}
-  if(e.k==='regen')P[x].dot={k:'regen',v:e.v,max:e.max??12};
+  if(e.k==='regen')P[x].dot={k:'regen',v:e.v,max:e.max??12,src:P[x].pend.c.i}; // src : personnage d'origine (affichage seulement)
   if(e.k==='burn'){const y=P[1-x],min=e.min??2;if(y.hp>min){const drop=Math.min(e.v,y.hp-min);y.hp-=drop;burned[x]+=drop;float(1-x,'−'+drop,'p')}}
   if(e.k==='drain'){if(terrain()!==7){P[x].hp+=e.v;soin[x]+=e.v;float(x,'+'+e.v,'g')}const av=P[1-x].volts;P[1-x].volts=Math.max(0,av-(e.flux??1)*(e.x2?2:1));vol[x]+=av-P[1-x].volts}
  });
@@ -984,7 +986,7 @@ async function clash(){
  [0,1].forEach(x=>{
   const d=P[x].dot;if(!d)return;
   if(d.k==='poison'&&P[x].hp>d.min){const drop=Math.min(d.v,P[x].hp-d.min);P[x].hp-=drop;float(x,'−'+drop,'p')}
-  if(d.k==='regen'&&P[x].hp<d.max){const add=Math.min(d.v,d.max-P[x].hp);P[x].hp+=add;float(x,'+'+add,'g')}
+  if(d.k==='regen'&&P[x].hp<d.max){const add=Math.min(d.v,d.max-P[x].hp);P[x].hp+=add;float(x,'+'+add,'g');const ps=PERSO14[d.src];if(ps&&ANIM14[ps.sig]?.regen&&!calm14())ANIM14[ps.sig].regen({x,add})} // V14c Lot 4 : PV réellement régénérés
  });
  if(terrain()===3)P.forEach((p,x)=>{if(p.hp>0){p.hp--;float(x,'−1 ☂','p')}})
  log11.push({id:P[0].pend.c.i,a:P[0].pend.c.n,b:P[1].pend.c.n,x:r.att[0],y:r.att[1],w,hp:P.map(p=>p.hp).join(' / ')})
@@ -1549,6 +1551,7 @@ const KOX14={ // V14b : décor propre à chaque K.-O.
  intensite(k,o) : intensité de la signature (sinon selon le Flux misé) · perd(o) : effet sur la carte qui perd la manche
  bloque(o) : le pouvoir de ce personnage a réellement neutralisé un pouvoir adverse (Stop Pouvoir)
  apres(o) : effet sur la carte gagnante après les effets de fin de manche (o.soin PV rendus, o.vol Flux retiré, o.gain Flux gagné)
+ debut(o) : effet dès l'affichage des attaques, gagnant ou perdant (o.retire = attaque adverse réellement retirée) · regen({x,add}) : PV réellement régénérés à chaque manche
  o = {x, k, r (résultat de resolve), on (pouvoir réellement actif), v (mise), round, gain (Flux rendu), brule (PV retirés par sa brûlure)}
  L'audio reste PERSO14[id].son(k) : son intensité dépend du Flux misé. */
 const ANIM14={

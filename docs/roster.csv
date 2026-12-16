@@ -11,10 +11,10 @@
 9;Miro;Minuit;Commune;3;Mirage;Tour de passe;oui
 10;Soren;Minuit;Légendaire;4;Eclipse;Sang-froid;oui
 11;Pix;Minuit;Épique;3;Nocturne;Morsure;oui
-12;Knox;Acide;Épique;4;Feedback;Émeute;non
-13;Zéna;Acide;Commune;3;Ivy;Racines;non
-14;Gator;Acide;Épique;4;Undertow;Mâchoire;non
-15;Aéro;Acide;Rare;3;Wildstyle;Pochoir;non
+12;Knox;Acide;Épique;4;Feedback;Émeute;oui
+13;Zéna;Acide;Commune;3;Ivy;Racines;oui
+14;Gator;Acide;Épique;4;Undertow;Mâchoire;oui
+15;Aéro;Acide;Rare;3;Wildstyle;Pochoir;oui
 16;Rivet;Chrome;Légendaire;4;Ailes de titane;Ailes de titane;oui
 17;Servo;Chrome;Commune;3;Livraison express;Livraison express;non
 18;Kobalt;Chrome;Épique;4;Shogun zéro;Shogun zéro;non
@@ -39,7 +39,7 @@
 37;Basalte;Braise;Légendaire;4;Faille ardente;Contrecoup;oui
 38;Sélène;Minuit;Épique;4;Lune de sang;Dîme lunaire;oui
 39;Velours;Minuit;Commune;3;Rideau noir;Passe-muraille;oui
-40;Tache;Acide;Rare;3;Bombe fluo;Peinture fraîche;non
+40;Tache;Acide;Rare;3;Bombe fluo;Peinture fraîche;oui
 41;Prof. Pschitt;Acide;Épique;4;Point de rupture;Solvant;oui
 42;Iris-9;Chrome;Rare;3;Prisme polaire;Verre blindé;non
 43;Bunker;Chrome;Légendaire;4;Mur de titane;Rempart;non
@@ -51,7 +51,7 @@
 49;Crête;Venin;Commune;3;Crocs acides;Mue éclair;non
 50;Kaïros;Braise;Mythique;5;SOLAR ERUPTION;Empereur des Cendres;oui
 51;Nyx;Minuit;Mythique;5;BLACK MOON;Reine de l’Éclipse;oui
-52;Omega;Acide;Mythique;5;TOXIC GENESIS;L’Incontrôlable;non
+52;Omega;Acide;Mythique;5;TOXIC GENESIS;L’Incontrôlable;oui
 53;Atlas-X;Chrome;Mythique;5;TITAN PROTOCOL;Le Dernier Titan;non
 54;Noctis;Spectre;Mythique;5;SOUL BREAKER;Roi des Âmes;non
 55;Goliath;Béton;Mythique;5;PARIS QUAKE;Seigneur du Périph;non

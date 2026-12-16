@@ -1,8 +1,8 @@
 {
  "stats": {
-  "commit": "0a72ce8",
+  "commit": "624a300",
   "personnages": 57,
-  "animes": 26,
+  "animes": 32,
   "raretes": {
    "Commune": 15,
    "Rare": 12,
@@ -29,7 +29,7 @@
    {
     "clan": "Acide",
     "personnages": 7,
-    "animes": 1
+    "animes": 7
    },
    {
     "clan": "Chrome",
@@ -182,7 +182,7 @@
    "etoilesMax": 4,
    "signature": "Feedback",
    "pouvoir": "Émeute",
-   "anime": ""
+   "anime": "knx"
   },
   {
    "id": 13,
@@ -192,7 +192,7 @@
    "etoilesMax": 3,
    "signature": "Ivy",
    "pouvoir": "Racines",
-   "anime": ""
+   "anime": "zen"
   },
   {
    "id": 14,
@@ -202,7 +202,7 @@
    "etoilesMax": 4,
    "signature": "Undertow",
    "pouvoir": "Mâchoire",
-   "anime": ""
+   "anime": "gat"
   },
   {
    "id": 15,
@@ -212,7 +212,7 @@
    "etoilesMax": 3,
    "signature": "Wildstyle",
    "pouvoir": "Pochoir",
-   "anime": ""
+   "anime": "aer"
   },
   {
    "id": 16,
@@ -462,7 +462,7 @@
    "etoilesMax": 3,
    "signature": "Bombe fluo",
    "pouvoir": "Peinture fraîche",
-   "anime": ""
+   "anime": "tac"
   },
   {
    "id": 41,
@@ -582,7 +582,7 @@
    "etoilesMax": 5,
    "signature": "TOXIC GENESIS",
    "pouvoir": "L’Incontrôlable",
-   "anime": ""
+   "anime": "omg"
   },
   {
    "id": 53,

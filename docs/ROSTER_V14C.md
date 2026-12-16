@@ -1,16 +1,16 @@
 # BITUME — Roster V14c (extrait automatiquement du moteur)
 
-> Généré par `node scripts/roster.cjs` au commit `0a72ce8`. **Ne pas modifier à la main** : relancer le script.
+> Généré par `node scripts/roster.cjs` au commit `624a300`. **Ne pas modifier à la main** : relancer le script.
 > HYE DELTA est une forme Mythique de HYE (même identifiant 0) : il n'est pas compté comme un personnage de plus.
 
-**57 personnages · 26 animés · 31 restants**
+**57 personnages · 32 animés · 25 restants**
 
 | Clan | Personnages | Animés | Restants |
 |---|---:|---:|---:|
 | Volt | 7 | 7 | 0 |
 | Braise | 7 | 7 | 0 |
 | Minuit | 7 | 7 | 0 |
-| Acide | 7 | 1 | 6 |
+| Acide | 7 | 7 | 0 |
 | Chrome | 7 | 1 | 6 |
 | Spectre | 7 | 1 | 6 |
 | Béton | 8 | 1 | 7 |
@@ -38,10 +38,10 @@
 | 9 | Miro | Minuit | Commune | 3 | Mirage | Tour de passe | ✅ `mir` |
 | 10 | Soren | Minuit | Légendaire | 4 | Eclipse | Sang-froid | ✅ `sor` |
 | 11 | Pix | Minuit | Épique | 3 | Nocturne | Morsure | ✅ `pix` |
-| 12 | Knox | Acide | Épique | 4 | Feedback | Émeute | — |
-| 13 | Zéna | Acide | Commune | 3 | Ivy | Racines | — |
-| 14 | Gator | Acide | Épique | 4 | Undertow | Mâchoire | — |
-| 15 | Aéro | Acide | Rare | 3 | Wildstyle | Pochoir | — |
+| 12 | Knox | Acide | Épique | 4 | Feedback | Émeute | ✅ `knx` |
+| 13 | Zéna | Acide | Commune | 3 | Ivy | Racines | ✅ `zen` |
+| 14 | Gator | Acide | Épique | 4 | Undertow | Mâchoire | ✅ `gat` |
+| 15 | Aéro | Acide | Rare | 3 | Wildstyle | Pochoir | ✅ `aer` |
 | 16 | Rivet | Chrome | Légendaire | 4 | Ailes de titane | Ailes de titane | ✅ `riv` |
 | 17 | Servo | Chrome | Commune | 3 | Livraison express | Livraison express | — |
 | 18 | Kobalt | Chrome | Épique | 4 | Shogun zéro | Shogun zéro | — |
@@ -66,7 +66,7 @@
 | 37 | Basalte | Braise | Légendaire | 4 | Faille ardente | Contrecoup | ✅ `bsl` |
 | 38 | Sélène | Minuit | Épique | 4 | Lune de sang | Dîme lunaire | ✅ `sel` |
 | 39 | Velours | Minuit | Commune | 3 | Rideau noir | Passe-muraille | ✅ `vel` |
-| 40 | Tache | Acide | Rare | 3 | Bombe fluo | Peinture fraîche | — |
+| 40 | Tache | Acide | Rare | 3 | Bombe fluo | Peinture fraîche | ✅ `tac` |
 | 41 | Prof. Pschitt | Acide | Épique | 4 | Point de rupture | Solvant | ✅ `psc` |
 | 42 | Iris-9 | Chrome | Rare | 3 | Prisme polaire | Verre blindé | — |
 | 43 | Bunker | Chrome | Légendaire | 4 | Mur de titane | Rempart | — |
@@ -78,7 +78,7 @@
 | 49 | Crête | Venin | Commune | 3 | Crocs acides | Mue éclair | — |
 | 50 | Kaïros | Braise | Mythique | 5 | SOLAR ERUPTION | Empereur des Cendres | ✅ `ecl` |
 | 51 | Nyx | Minuit | Mythique | 5 | BLACK MOON | Reine de l’Éclipse | ✅ `nyx` |
-| 52 | Omega | Acide | Mythique | 5 | TOXIC GENESIS | L’Incontrôlable | — |
+| 52 | Omega | Acide | Mythique | 5 | TOXIC GENESIS | L’Incontrôlable | ✅ `omg` |
 | 53 | Atlas-X | Chrome | Mythique | 5 | TITAN PROTOCOL | Le Dernier Titan | — |
 | 54 | Noctis | Spectre | Mythique | 5 | SOUL BREAKER | Roi des Âmes | — |
 | 55 | Goliath | Béton | Mythique | 5 | PARIS QUAKE | Seigneur du Périph | — |

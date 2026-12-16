@@ -24,12 +24,14 @@ const AUDIO = () => {
 const DIX = { HYE: 0, Rox: 4, 'Râjah': 5, 'Kaïros': 50, Miro: 9, 'Prof. Pschitt': 41, Rivet: 16, 'Fêlure': 44, Dalle: 24, Basilic: 30,
   Naya: 1, 'Récif': 2, 'B-12': 3, Sona: 34, Zip: 35, 'VYE GOLD': 32, // V14c : les six Volt
   'Big-O': 6, Flare: 7, 'Mèche': 36, Basalte: 37, // V14c Lot 2 : les quatre Braise
-  Sylla: 8, Soren: 10, Pix: 11, 'Sélène': 38, Velours: 39, Nyx: 51 } // V14c Lot 3 : les six Minuit
+  Sylla: 8, Soren: 10, Pix: 11, 'Sélène': 38, Velours: 39, Nyx: 51, // V14c Lot 3 : les six Minuit
+  Knox: 12, 'Zéna': 13, Gator: 14, 'Aéro': 15, Tache: 40, Omega: 52 } // V14c Lot 4 : les six Acide
 const SIG = { HYE: 'hye', Rox: 'phx', 'Râjah': 'claw', 'Kaïros': 'ecl', Miro: 'mir', 'Prof. Pschitt': 'psc', Rivet: 'riv', 'Fêlure': 'fel', Dalle: 'dal', Basilic: 'bas',
   Naya: 'nay', 'Récif': 'rec', 'B-12': 'bot', Sona: 'son', Zip: 'zip', 'VYE GOLD': 'vye',
   'Big-O': 'big', Flare: 'flr', 'Mèche': 'mec', Basalte: 'bsl',
-  Sylla: 'syl', Soren: 'sor', Pix: 'pix', 'Sélène': 'sel', Velours: 'vel', Nyx: 'nyx' }
-const NEUTRE = 12 // carte sans signature : adversaire neutre (Sylla, n° 8, est animée depuis le Lot 3)
+  Sylla: 'syl', Soren: 'sor', Pix: 'pix', 'Sélène': 'sel', Velours: 'vel', Nyx: 'nyx',
+  Knox: 'knx', 'Zéna': 'zen', Gator: 'gat', 'Aéro': 'aer', Tache: 'tac', Omega: 'omg' }
+const NEUTRE = 19 // Lync : sans signature, pouvoir de revanche inactif dans les scènes (Sylla puis Knox sont animés)
 
 let srv, browser, base
 function installer(test) {
