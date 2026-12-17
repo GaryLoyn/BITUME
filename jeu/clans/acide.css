@@ -80,11 +80,11 @@
 @keyframes tacg{0%,55%{opacity:0;translate:0 0}62%{opacity:1}100%{opacity:0;translate:calc(cos(calc(var(--i) * 60deg)) * var(--cw) * .7) calc(sin(calc(var(--i) * 60deg)) * var(--cw) * .7)}}
 .tac14>.coulure{left:calc(var(--lx) + (var(--i) - 1) * var(--cw) * .25);top:calc(var(--ly) - var(--ch) * .2);width:8px;height:0;border-radius:0 0 4px 4px;background:linear-gradient(#ff3ad8,#b0f039);animation:tacc var(--s14,.8s) ease-in both}
 @keyframes tacc{0%,65%{height:0;opacity:1}95%{height:calc(var(--ch) * .45);opacity:1}100%{height:calc(var(--ch) * .45);opacity:0}}
-.vtag14>.splat{position:absolute;left:50%;bottom:-6%;translate:-50% 0;padding:4px 12px;border-radius:47% 53% 41% 59%/55% 44% 56% 45%;background:#ff3ad8;color:#fff;font:clamp(20px,4vw,30px)/1 Bangers,sans-serif;-webkit-text-stroke:2px #3a0a2a;paint-order:stroke fill;box-shadow:0 6px 0 -2px #b0f039;animation:zipst 1.4s cubic-bezier(.2,1.6,.4,1) both}
+.vtag14>.splat{position:absolute;left:50%;bottom:-6%;translate:-50% 0;padding:4px 12px;border-radius:47% 53% 41% 59%/55% 44% 56% 45%;background:#ff3ad8;color:#fff;font:clamp(20px,4vw,30px)/1 Bangers,sans-serif;-webkit-text-stroke:2px #3a0a2a;paint-order:stroke fill;box-shadow:0 6px 0 -2px #b0f039;will-change:transform,opacity;animation:zipst 1.4s cubic-bezier(.2,1.6,.4,1) both}
 .vtag14>.splat.omega{background:#3a7a18;box-shadow:0 6px 0 -2px #b0f039}
 
 /* --- OMEGA · TOXIC GENESIS : la peinture vivante rampe seule et signe « Ω » ; Omega rit --- */
-.omg14>.vivante{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#7cff2a;stroke-width:calc(5px + 5px * var(--k14,1));stroke-linecap:round;filter:drop-shadow(0 0 6px #7cff2a);stroke-dasharray:1;stroke-dashoffset:1;animation:omgv var(--s14,.8s) ease-in-out both}
+.omg14>.vivante{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:#7cff2a;stroke-width:calc(5px + 5px * var(--k14,1));stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;animation:omgv var(--s14,.8s) ease-in-out both}
 @keyframes omgv{0%,12%{stroke-dashoffset:1}60%{stroke-dashoffset:0}90%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}} /* la peinture part avant le geste d'Omega */
 .omg14>.signe{left:var(--lx);top:var(--ly);translate:-50% -50%;font:900 calc(var(--cw) * .7)/1 Georgia,serif;color:#7cff2a;-webkit-text-stroke:3px #0a2a04;paint-order:stroke fill;text-shadow:0 0 18px #7cff2a;opacity:0;will-change:transform,opacity;animation:omgs var(--s14,.8s) cubic-bezier(.2,1.6,.4,1) both}
 .omg14>.signe.v1{color:#c8ff3a}.omg14>.signe.v2{color:#3affb0}
@@ -133,5 +133,5 @@
 .omgk14>.entrepot{position:absolute;z-index:1;bottom:0;width:16%;height:30%;background:#1a1a14;clip-path:polygon(0 20%,50% 0,100% 20%,100% 100%,0 100%);display:grid;place-items:center}
 .omgk14>.entrepot>i{font:900 min(8vw,6vh)/1 Georgia,serif;font-style:normal;color:#7cff2a;opacity:0;text-shadow:0 0 10px #7cff2a;animation:omge var(--d14,3.2s) steps(1) both;animation-delay:calc(var(--d14,3.2s) * (.15 + var(--i) * .08))}
 @keyframes omge{0%{opacity:0}1%,100%{opacity:1}}
-.omgk14>.grandomega{position:absolute;z-index:2;left:50%;top:12%;translate:-50% 0;font:900 min(48vw,38vh)/1 Georgia,serif;color:#7cff2a;-webkit-text-stroke:4px #0a2a04;paint-order:stroke fill;text-shadow:0 0 40px #7cff2a,0 0 80px #3aff8a88;opacity:0;will-change:transform,opacity;animation:omgg var(--d14,3.2s) cubic-bezier(.2,1.4,.4,1) both}
+.omgk14>.grandomega{position:absolute;z-index:2;left:50%;top:12%;translate:-50% 0;font:900 min(48vw,38vh)/1 Georgia,serif;color:#7cff2a;-webkit-text-stroke:4px #0a2a04;paint-order:stroke fill;text-shadow:0 0 24px #7cff2a;opacity:0;will-change:transform,opacity;animation:omgg var(--d14,3.2s) cubic-bezier(.2,1.4,.4,1) both}
 @keyframes omgg{0%,62%{opacity:0;scale:.3}75%{opacity:1;scale:1.12}85%,100%{opacity:1;scale:1}}
