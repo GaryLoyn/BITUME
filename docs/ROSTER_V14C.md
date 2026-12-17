@@ -1,6 +1,6 @@
 # BITUME — Roster V14c (extrait automatiquement du moteur)
 
-> Généré par `node scripts/roster.cjs` au commit `624a300`. **Ne pas modifier à la main** : relancer le script.
+> Généré par `node scripts/roster.cjs` au commit `83074a3`. **Ne pas modifier à la main** : relancer le script.
 > HYE DELTA est une forme Mythique de HYE (même identifiant 0) : il n'est pas compté comme un personnage de plus.
 
 **57 personnages · 32 animés · 25 restants**
