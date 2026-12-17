@@ -1,6 +1,6 @@
 # BITUME — V14c Lot 4 : propositions artistiques du clan Acide
 
-> **Statut : propositions à valider par le créateur. Rien n'est programmé.**
+> **Statut : propositions validées par le créateur, puis intégrées (V14c Lot 4, branche `feature/v14c-lot4-acide`). Le rendu final attend son jugement artistique.** Le code fait foi : `jeu/clans/acide.js` et `acide.css`. Avancement : `docs/AVANCEMENT.md`.
 > Prof. Pschitt est déjà animé et **reste inchangé**, comme les 26 personnages déjà animés. Restent six personnages : Knox, Zéna, Gator, Aéro, Tache et la Mythique Omega. Après ce lot : **32 personnages sur 57 (56,1 %)**.
 > Analyse faite sur les vraies cartes (illustrations de chaque niveau, pouvoirs, récits, raretés), branche `feature/v14c-lot3-minuit` (`45f9419`).
 
