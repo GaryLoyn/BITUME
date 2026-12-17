@@ -175,3 +175,6 @@
 .phx14>b:nth-child(5){left:-36%;top:28%;height:14%;width:40%;animation-delay:calc(var(--s14,.8s)*.36)}
 @keyframes lick14{0%{opacity:0;transform:scaleX(.1) scaleY(.6)}30%{opacity:1;transform:scaleX(1) scaleY(1.15)}55%{transform:scaleX(1.05) scaleY(.85)}100%{opacity:0;transform:scaleX(1.2) scaleY(.5) translateY(-20%)}}
 #clash .float{top:8%}
+
+/* V14c Lot 4.1 : informations secondaires plus lisibles sur téléphone */
+@media (max-width:600px){.pv14 small,#clash .zi small{font-size:12px}#clash li{font-size:13px}#clash li.off{opacity:.62}}

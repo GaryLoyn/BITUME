@@ -63,8 +63,14 @@
 .gat14>.gueule.embuscade{animation-delay:calc(var(--s14,.8s) * -.15)} /* l'embuscade part avant */
 
 /* --- AÉRO · WILDSTYLE : pochoir, lettres géométriques qui filent comme un train ; fresque repassée en grand en revanche --- */
-.aer14>.pochoir{left:var(--wx);top:var(--wy);width:calc(var(--cw) * .7);height:calc(var(--cw) * .35);translate:-50% -50%;background:#d8d0c0;-webkit-mask:linear-gradient(#000,#000),radial-gradient(circle,#000 30%,#0000 32%) 50% 50%/30% 60% no-repeat;-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;animation:aerp var(--s14,.8s) ease-out both}
-@keyframes aerp{0%{opacity:0;translate:-50% -80%}20%,35%{opacity:.9;translate:-50% -50%}50%,100%{opacity:0}}
+.aer14>.pochoir{left:var(--wx);top:var(--wy);width:calc(var(--cw) * .5);aspect-ratio:1;translate:-50% -50%;display:grid;place-items:center;border-radius:4px;background:#d8d0c0;box-shadow:inset 0 0 0 3px #a89f8c,0 4px 10px #0008;opacity:0;animation:aerp var(--s14,.8s) ease-out both}
+.aer14>.pochoir>i{font:900 calc(var(--cw) * .42)/1 Bangers,sans-serif;font-style:normal;color:#2a2520;animation:aerpl var(--s14,.8s) steps(1) both} /* lettre découpée : le mur apparaît, puis la peinture passe */
+@keyframes aerp{0%{opacity:0;translate:-50% -80%}15%,45%{opacity:1;translate:-50% -50%}60%,100%{opacity:0}}
+@keyframes aerpl{0%,25%{color:#2a2520}26%,100%{color:#b0f039}}
+.aer14>.jet{height:calc(var(--cw) * .32);translate:0 -50%;transform-origin:0 50%;rotate:var(--ang);clip-path:polygon(0 44%,100% 0,100% 100%,0 56%);background:linear-gradient(90deg,#f4ffe0f0,#b0f039bb 30%,#3ae0ff55 75%,#0000);opacity:0;will-change:transform,opacity;animation:aerj var(--s14,.8s) ease-out both} /* jet directionnel, sans coulure */
+@keyframes aerj{0%,10%{opacity:0;scale:0 .5}18%{opacity:1}42%{opacity:1;scale:1 1}55%,100%{opacity:0;scale:1 1}}
+.aer14>.pschitt{width:calc(var(--cw) * .28);aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#f4ffe0cc,#b0f03955 45%,#0000 70%);opacity:0;will-change:transform,opacity;animation:aerps var(--s14,.8s) ease-out both}
+@keyframes aerps{0%,8%{opacity:0;scale:.3}16%{opacity:1;scale:1}40%{opacity:0;scale:1.8}100%{opacity:0}}
 .aer14>.lettres{left:var(--wx);top:var(--wy);translate:-50% -50%;display:flex;gap:2px;font:900 calc(var(--cw) * .28)/1 Bangers,sans-serif;opacity:0;will-change:transform,opacity;animation:aerl var(--s14,.8s) cubic-bezier(.5,0,.3,1) both}
 .aer14>.lettres>i{font-style:normal;color:#b0f039;-webkit-text-stroke:3px #0a0a0a;paint-order:stroke fill;skew:-12deg;text-shadow:4px 4px 0 #ff3ad8;rotate:calc((var(--i) - 1.5) * 6deg)}
 .aer14>.lettres.v1>i{color:#3ae0ff}.aer14>.lettres.v2>i{color:#ffe14a}
@@ -133,5 +139,11 @@
 .omgk14>.entrepot{position:absolute;z-index:1;bottom:0;width:16%;height:30%;background:#1a1a14;clip-path:polygon(0 20%,50% 0,100% 20%,100% 100%,0 100%);display:grid;place-items:center}
 .omgk14>.entrepot>i{font:900 min(8vw,6vh)/1 Georgia,serif;font-style:normal;color:#7cff2a;opacity:0;text-shadow:0 0 10px #7cff2a;animation:omge var(--d14,3.2s) steps(1) both;animation-delay:calc(var(--d14,3.2s) * (.15 + var(--i) * .08))}
 @keyframes omge{0%{opacity:0}1%,100%{opacity:1}}
-.omgk14>.grandomega{position:absolute;z-index:2;left:50%;top:12%;translate:-50% 0;font:900 min(48vw,38vh)/1 Georgia,serif;color:#7cff2a;-webkit-text-stroke:4px #0a2a04;paint-order:stroke fill;text-shadow:0 0 24px #7cff2a;opacity:0;will-change:transform,opacity;animation:omgg var(--d14,3.2s) cubic-bezier(.2,1.4,.4,1) both}
-@keyframes omgg{0%,62%{opacity:0;scale:.3}75%{opacity:1;scale:1.12}85%,100%{opacity:1;scale:1}}
+.omgk14{align-content:end;padding-bottom:25vh;gap:6px} /* le texte passe entre le portrait et les entrepôts : visage et silhouettes dégagés */
+.omgk14>b{font-size:clamp(56px,10vh,110px)}
+.omgk14>.por14{top:34%}
+.omgk14>.entrepot{height:24%}
+.omgk14>.grandomega{position:absolute;z-index:-1;left:50%;top:34%;translate:-50% -54%;font:900 min(86vw,74vh)/1 Georgia,serif;color:#7cff2a;-webkit-text-stroke:4px #0a2a04;paint-order:stroke fill;text-shadow:0 0 24px #7cff2a;opacity:0;will-change:transform,opacity;animation:omgg var(--d14,3.2s) cubic-bezier(.2,1.4,.4,1) both}
+@keyframes omgg{0%,62%{opacity:0;scale:.3}75%{opacity:1;scale:1.12}85%,100%{opacity:1;scale:1}} /* derrière le portrait : Omega pose dans le creux du Ω */
+.omgk14>.corrode{position:absolute;z-index:-1;top:calc(34% + min(86vw,74vh) * .2);left:calc(50% + var(--x) * min(86vw,74vh));width:min(1.6vw,10px);height:min(16vw,12vh);border-radius:0 0 8px 8px;background:linear-gradient(#7cff2a,#3a7a1800);transform-origin:50% 0;scale:1 0;will-change:transform;animation:omgc var(--d14,3.2s) ease-in both;animation-delay:calc(var(--d14,3.2s) * var(--i) * .03)}
+@keyframes omgc{0%,74%{scale:1 0}100%{scale:1 1}} /* corrosion : la peinture du Ω coule */

@@ -55,10 +55,12 @@
     attaque: (c, o) => `<b class="grille"><i></i><i></i></b><b class="eauv"></b><b class="gueule${o.on ? ' embuscade' : ''}"><i></i><i></i></b>` + bulles(2),
     ko: () => '<b class="seinek"></b><b class="ile"></b><b class="gueuleko"><i></i><i></i></b>'
   }
+  const jet = o => { if (!o.geo) return ''; const v = vers(o.geo), d = o.geo.A.width * .42, c = Math.cos(v.ang * Math.PI / 180), s = Math.sin(v.ang * Math.PI / 180), x = v.ax + c * d, y = v.ay + s * d // buse au bord de la carte d'Aéro
+    return `<b class="jet" style="left:${f(x)}px;top:${f(y)}px;width:${f(v.dist - 2 * d)}px;--ang:${f(v.ang)}deg"></b><b class="pschitt" style="left:${f(x)}px;top:${f(y)}px"></b>` }
   // ---------- AÉRO · WILDSTYLE : pochoir, lettres géométriques qui filent comme un train ; en revanche, la fresque est repassée en grand ----------
   ANIM14.aer = {
     entree: true, calme: calme(() => 'WILDSTYLE'),
-    attaque: (c, o) => `<b class="pochoir"></b><b class="lettres v${alea(3)}">${'AÉRO'.split('').map((l, i) => `<i style="--i:${i}">${l}</i>`).join('')}</b>${o.on ? '<b class="repasse">AÉRO</b>' : ''}`,
+    attaque: (c, o) => `${jet(o)}<b class="pochoir"><i>A</i></b><b class="lettres v${alea(3)}">${'AÉRO'.split('').map((l, i) => `<i style="--i:${i}">${l}</i>`).join('')}</b>${o.on ? '<b class="repasse">AÉRO</b>' : ''}`,
     ko: () => '<b class="murk"></b><b class="fresque">AÉRO</b><b class="train"></b>'
   }
   // ---------- TACHE · BOMBE FLUO : éclaboussures et coulures ; l'attaque adverse est recouverte de la baisse réellement appliquée ----------
@@ -76,7 +78,8 @@
       const vivante = o.geo ? (v => { let d = `M${f(v.ax)} ${f(v.ay + o.geo.A.height * .3)}`; for (let i = 1; i <= 6; i++) { const t = i / 6, s = Math.sin(i * 1.7) * o.geo.A.width * .25; d += ` Q${f(v.ax + (v.bx - v.ax) * (t - .08) + s)} ${f(v.ay + (v.by - v.ay) * (t - .08) - s)} ${f(v.ax + (v.bx - v.ax) * t)} ${f(v.ay + (v.by - v.ay) * t)}` } return svg(o.geo, d, 'vivante') })(vers(o.geo)) : ''
       return `${vivante}<b class="signe v${alea(3)}">Ω</b><b class="rire">HA HA</b>` + bulles(3)
     },
-    ko: () => Array.from({ length: 5 }, (_, i) => `<b class="entrepot" style="left:${4 + i * 19}%;--i:${i}"><i>Ω</i></b>`).join('') + '<b class="grandomega">Ω</b>'
+    koSon: { son: 'omegako', t: .64 }, // le grand Ω : impact après le silence d'anticipation
+    ko: () => Array.from({ length: 5 }, (_, i) => `<b class="entrepot" style="left:${4 + i * 19}%;--i:${i}"><i>Ω</i></b>`).join('') + '<b class="grandomega">Ω</b>' + [-.33, -.24, .24, .33].map((x, i) => `<b class="corrode" style="--x:${x};--i:${i}"></b>`).join('')
   }
 
   // ---------- Sons (synthèse, muets si Son coupé ou Effets réduits, via sfx14) ----------
@@ -87,5 +90,9 @@
   SONS14.gueule = ({ noise, tone }) => { tone('sine', 1500, 1400, .03, 0, .05, .004); tone('sine', 45, 38, .22, .1, .5, .1); fizz(noise, .4); noise('lowpass', 1200, 150, 1, .38, .64, .1, .002); tone('sine', 110, 50, .3, .64, .2, .003) }
   SONS14.pochoir = ({ noise, tone }) => { for (const at of [0, .07]) noise('bandpass', 3000, 3000, 6, .15, at, .03, .002); noise('highpass', 3000, 5000, .7, .2, .12, .22, .01); noise('lowpass', 500, 300, .8, .14, .35, .45, .1, 8); fizz(noise, .6); tone('sine', 80, 50, .18, .66, .25, .005) }
   SONS14.bombe = ({ noise, tone }) => { for (const at of [0, .06, .12]) noise('bandpass', 3200, 3200, 6, .14, at, .03, .002); noise('highpass', 2500, 4500, .7, .22, .2, .3, .01); noise('lowpass', 900, 200, .9, .34, .62, .12, .002); fizz(noise, .66) }
+  SONS14.omegako = ({ noise, tone }) => { const v = 1 / S.speed // grand Ω : impact grave et métallique, crépitement corrosif, extinction toxique
+    tone('sine', 62, 30, .34, 0, .55 * v, .003); noise('lowpass', 900, 80, .9, .3, 0, .3 * v, .002); tone('triangle', 523, 515, .05, 0, .7 * v, .002); tone('sine', 1397, 1380, .03, 0, .5 * v, .002)
+    for (const at of [.14, .21, .27, .36, .42, .5]) noise('bandpass', 4200, 3000, 4, .09, at * v, .035 * v, .002)
+    tone('sawtooth', 170, 38, .045, .45 * v, .55 * v, .05, 0, 0, 700); noise('lowpass', 900, 120, .8, .08, .45 * v, .55 * v, .05) }
   SONS14.genese = ({ noise, tone }) => { noise('lowpass', 300, 800, .7, .22, 0, .55, .2, 7); for (const [at, fq] of [[.42, 300], [.5, 360], [.58, 300]]) tone('sawtooth', fq, fq * .7, .045, at, .07, .01, 0, 0, 1500); fizz(noise, .55); tone('sine', 55, 35, .28, .66, .35, .005) }
 })
