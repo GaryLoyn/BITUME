@@ -176,5 +176,5 @@
 @keyframes lick14{0%{opacity:0;transform:scaleX(.1) scaleY(.6)}30%{opacity:1;transform:scaleX(1) scaleY(1.15)}55%{transform:scaleX(1.05) scaleY(.85)}100%{opacity:0;transform:scaleX(1.2) scaleY(.5) translateY(-20%)}}
 #clash .float{top:8%}
 
-/* V14c Lot 4.1 : informations secondaires plus lisibles sur téléphone */
-@media (max-width:600px){.pv14 small,#clash .zi small{font-size:12px}#clash li{font-size:13px}#clash li.off{opacity:.62}}
+/* V14c Lot 4.1 : informations secondaires lisibles à toutes les largeurs (pas de saut à 601 px) */
+.pv14 small,#clash .zi small{font-size:12px}#clash li{font-size:13px}#clash li.off{opacity:.62}
