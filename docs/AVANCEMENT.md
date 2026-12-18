@@ -10,7 +10,7 @@ Le code fait foi ; le roster se régénère avec `node scripts/roster.cjs`.
 | `main` | V12, en ligne | — |
 | `develop` | V14a.2 | — |
 | `feature/v14c-lot3-minuit` | Lot 3 Minuit, clôture validée par le créateur | non fusionnée |
-| `feature/v14c-lot4-acide` | Lot 4 Acide, livré, **en attente du jugement artistique du créateur** | non fusionnée |
+| `feature/v14c-lot4-acide` | Lot 4 + 4.1 Acide, livrés, **en attente du jugement artistique du créateur** | non fusionnée |
 
 Aucune fusion, aucune publication Netlify. Lot 5 (Chrome) : non lancé, attend la validation d'Acide.
 
@@ -39,7 +39,7 @@ Aucune règle, statistique, pouvoir, économie, sauvegarde, Supabase ou SEO modi
 
 | Mesure | Résultat |
 |---|---|
-| Tests automatisés | 66/66 (moteur, navigateur, pouvoirs, modes réduits) |
+| Tests automatisés | 69/69 (moteur, navigateur, pouvoirs, modes réduits, audio) |
 | 10 000 duels de référence | empreinte identique |
 | Poids Acide | JS 10,1 Ko (3,9 Ko gzip), CSS 19,5 Ko (5,3 Ko gzip) |
 | Chargement du menu | 334 ms avant, 310 ms après (bruit de mesure) |
@@ -58,6 +58,17 @@ Images lentes (> 50 ms), processeur ralenti ×4, moyenne de 6 passages :
 
 Omega a été allégé (halos sans filtre). Il reste un peu plus lourd que le témoin ; c'est attendu pour une Mythique.
 La machine était chargée par d'autres programmes : les chiffres sont comparatifs, pas absolus.
+
+## Lot 4.1 Acide — finitions (autorisées par le créateur)
+
+Commits `4a87bc3` et `8b79307`.
+- **Omega** : visage dégagé (le grand Ω passe derrière le portrait) ; signature sonore au grand Ω, synchronisée en ×1 et ×2 et annulée si le K.-O. est passé ; corrosion.
+- **Aéro** : jet directionnel, pochoir, pschitt ; ni coulure ni éclaboussure.
+- **Lisibilité** : informations secondaires à 12–13 px à toutes les largeurs.
+- **Tests** : 69/69, dont 3 tests audio ; ces tests audio échouent sur la version d'avant.
+- **10 000 duels** : identiques à la référence, non régénérée.
+- **Performances** : aucune dégradation reproductible (mesure alternée avant/après).
+- **Erreurs audio muettes** : `sfx14` ignore volontairement les erreurs Web Audio (commentaire dans `jeu/jeu.js`). La fonction globale n'a pas été refondue.
 
 ## Minuit — contrôles
 
