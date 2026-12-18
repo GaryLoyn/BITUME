@@ -85,13 +85,15 @@ Le code Minuit est inchangé depuis `45f9419` (CI verte, exécution nº 11 confi
 - GLM : poids des clans (Volt 32 Ko, Braise 22 Ko, Minuit 33 Ko, Acide 29 Ko).
 - Revue 001 (Hermes) : **à revoir plus tard, marché non modifié.** Dans `sellPlan`, la réserve est complétée par la carte de plus bas niveau sans essayer les suivantes. Exemple : deck [50,51,3,4], collection [0,50,51,3,4,5], DELTA actif, HYE niveau 1 ; vendre Rox (4) échoue, car HYE ferait trois Mythiques. Attendu : essayer les réserves dans l'ordre jusqu'au premier deck valide, soit [50,51,3,5]. Le comportement décrit est confirmé par **lecture** du code (`jeu/jeu.js`, `sellPlan`), sans exécution ni modification.
 
-## Enquête K.-O. fantômes (P2) — rapport, aucune correction
+## Enquête K.-O. fantômes (P2) — enquête terminée, plan de correction à valider
 
-Reproduit dans le vrai jeu :
-- Polka (Soin en défaite) et une Régénération de Zéna peuvent relever un joueur tombé à 0. `finalBlow` reste fixé : en cas de victoire ultérieure, un K.-O. fantôme est crédité (statistique de la carte, mission Râjah).
-- Sous la pluie acide, un 0-0 donne un nul accompagné du bandeau « K.-O. ! ».
+Règles arbitrées par le créateur : soin et régénération à 0 PV conservés, pluie acide jusqu'à la résolution complète, 0-0 = égalité. Un survivant ne donne aucun crédit de K.-O. Un K.-O. de terrain est identifié comme tel. Un K.-O. n'est définitif qu'en fin de manche.
 
-Pistes en attente d'arbitrage du créateur (règles comprises). Détail : `RAPPORT-KO-FANTOMES.md` (dossier du créateur).
+- **Reproduit en duels complets, fin naturelle** : Polka et Zéna relèvent l'adversaire ; le K.-O. est crédité quand même (statistique de carte, mission Râjah : +80 B, +150 points de Pass). C'est le même cas en Ligue, Survie et Draft.
+- **Pluie acide** (boss Toxik) : les crédits sont justes, mais l'affichage est faux. La scène K.-O. est attribuée à un personnage pour un K.-O. de terrain ou pour un 0-0.
+- **Soins au-delà de 12 PV** : ils sont réels (jusqu'à 18) et fréquents (15 % des duels). C'est une question de règle ouverte.
+- **Tests préparés** : `tests/ko-fantomes.test.cjs`, avec 3 garde-fous et 9 tests « à faire ». La suite compte 81 tests, 0 échec.
+- **Aucune correction du moteur** avant la validation du plan (`PLAN-KO-FANTOMES.md`, dossier du créateur).
 
 ## Idées à étudier plus tard (non programmées)
 
