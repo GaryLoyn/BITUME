@@ -85,6 +85,14 @@ Le code Minuit est inchangé depuis `45f9419` (CI verte, exécution nº 11 confi
 - GLM : poids des clans (Volt 32 Ko, Braise 22 Ko, Minuit 33 Ko, Acide 29 Ko).
 - Revue 001 (Hermes) : **à revoir plus tard, marché non modifié.** Dans `sellPlan`, la réserve est complétée par la carte de plus bas niveau sans essayer les suivantes. Exemple : deck [50,51,3,4], collection [0,50,51,3,4,5], DELTA actif, HYE niveau 1 ; vendre Rox (4) échoue, car HYE ferait trois Mythiques. Attendu : essayer les réserves dans l'ordre jusqu'au premier deck valide, soit [50,51,3,5]. Le comportement décrit est confirmé par **lecture** du code (`jeu/jeu.js`, `sellPlan`), sans exécution ni modification.
 
+## Enquête K.-O. fantômes (P2) — rapport, aucune correction
+
+Reproduit dans le vrai jeu :
+- Polka (Soin en défaite) et une Régénération de Zéna peuvent relever un joueur tombé à 0. `finalBlow` reste fixé : en cas de victoire ultérieure, un K.-O. fantôme est crédité (statistique de la carte, mission Râjah).
+- Sous la pluie acide, un 0-0 donne un nul accompagné du bandeau « K.-O. ! ».
+
+Pistes en attente d'arbitrage du créateur (règles comprises). Détail : `RAPPORT-KO-FANTOMES.md` (dossier du créateur).
+
 ## Idées à étudier plus tard (non programmées)
 
 Terrains urbains cosmétiques · traces personnelles après chaque duel · fragments des Archives de Paris · synergies interclans.
