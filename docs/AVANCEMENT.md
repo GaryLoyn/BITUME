@@ -39,7 +39,7 @@ Aucune règle, statistique, pouvoir, économie, sauvegarde, Supabase ou SEO modi
 
 | Mesure | Résultat |
 |---|---|
-| Tests automatisés | 69/69 (moteur, navigateur, pouvoirs, modes réduits, audio) |
+| Tests automatisés | 83/83 (moteur, navigateur, pouvoirs, modes réduits, audio, K.-O. fantômes) |
 | 10 000 duels de référence | empreinte identique |
 | Poids Acide | JS 10,1 Ko (3,9 Ko gzip), CSS 19,5 Ko (5,3 Ko gzip) |
 | Chargement du menu | 334 ms avant, 310 ms après (bruit de mesure) |
@@ -85,15 +85,17 @@ Le code Minuit est inchangé depuis `45f9419` (CI verte, exécution nº 11 confi
 - GLM : poids des clans (Volt 32 Ko, Braise 22 Ko, Minuit 33 Ko, Acide 29 Ko).
 - Revue 001 (Hermes) : **à revoir plus tard, marché non modifié.** Dans `sellPlan`, la réserve est complétée par la carte de plus bas niveau sans essayer les suivantes. Exemple : deck [50,51,3,4], collection [0,50,51,3,4,5], DELTA actif, HYE niveau 1 ; vendre Rox (4) échoue, car HYE ferait trois Mythiques. Attendu : essayer les réserves dans l'ordre jusqu'au premier deck valide, soit [50,51,3,5]. Le comportement décrit est confirmé par **lecture** du code (`jeu/jeu.js`, `sellPlan`), sans exécution ni modification.
 
-## Enquête K.-O. fantômes (P2) — enquête terminée, plan de correction à valider
+## K.-O. fantômes (P2) — corrigé (commit `ac18204`), en attente de validation du créateur
 
-Règles arbitrées par le créateur : soin et régénération à 0 PV conservés, pluie acide jusqu'à la résolution complète, 0-0 = égalité. Un survivant ne donne aucun crédit de K.-O. Un K.-O. de terrain est identifié comme tel. Un K.-O. n'est définitif qu'en fin de manche.
+Décisions du créateur : bandeaux « ÉGALITÉ · DOUBLE K.-O. » et « K.-O. · PLUIE ACIDE » ; soins au-delà de 12 PV et régénération à 0 PV conservés ; sauvegardes existantes non modifiées.
 
-- **Reproduit en duels complets, fin naturelle** : Polka et Zéna relèvent l'adversaire ; le K.-O. est crédité quand même (statistique de carte, mission Râjah : +80 B, +150 points de Pass). C'est le même cas en Ligue, Survie et Draft.
-- **Pluie acide** (boss Toxik) : les crédits sont justes, mais l'affichage est faux. La scène K.-O. est attribuée à un personnage pour un K.-O. de terrain ou pour un 0-0.
-- **Soins au-delà de 12 PV** : ils sont réels (jusqu'à 18) et fréquents (15 % des duels). C'est une question de règle ouverte.
-- **Tests préparés** : `tests/ko-fantomes.test.cjs`, avec 3 garde-fous et 9 tests « à faire ». La suite compte 81 tests, 0 échec.
-- **Aucune correction du moteur** avant la validation du plan (`PLAN-KO-FANTOMES.md`, dossier du créateur).
+- Le K.-O. ne devient définitif qu'en fin de manche, tous effets résolus.
+- Un joueur relevé n'a pas été mis K.-O. : aucun crédit, aucun `finalBlow` restant.
+- Un joueur achevé par la pluie, même relevé juste avant, compte comme K.-O. du terrain, sans carte créditée.
+- Un 0-0 affiche le bandeau d'égalité, sans scène de personnage.
+- Seuls le crédit et l'affichage changent ; les PV et les résultats sont identiques.
+- Tests : 83/83, dont 14 tests K.-O. fantômes (les 9 « à faire » sont devenus exécutoires) ; 10 000 duels identiques (référence non régénérée).
+- À valider : les textes anglais des bandeaux (« DRAW · DOUBLE K.O. », « K.O. · ACID RAIN »).
 
 ## Idées à étudier plus tard (non programmées)
 
