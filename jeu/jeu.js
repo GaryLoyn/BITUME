@@ -144,7 +144,7 @@ let save=loadSave();
 
 // Ascension · V6
 const VERSION='14c' // seul endroit où changer le numéro affiché dans le jeu
-let page='home',lastResult='',match='solo',finalBlow=-1,enemyRating=0,labHand=[],labMirror=false
+let page='home',lastResult='',match='solo',finalBlow=-1,enemyRating=0,labHand=[],labMirror=false,koCause14=[null,null] // koCause14 : 'coup' ou 'terrain' par camp, fixé en fin de manche
 const fresh=()=>({elo:350,high:350,claims:[],xp:0,volt:0,ko:0,avatar:0,nick:'',wins:0,losses:0,draws:0,packs:[1,0,0],draft:null,opening:null,prizes:[],opened:0})
 save.v6={...fresh(),...save.v6}
 save.v6.nick=String(save.v6.nick).replace(/[^\p{L}\d _-]/gu,'').trim().slice(0,16)
@@ -903,7 +903,7 @@ function survival(){
 function start(boss=null,inRun=false,kind='solo'){
  if(kind!=='draft'&&kind!=='lab'&&!legal11(save.deck)){page='cards';S.ov={type:'menu'};render();return}
  log11=[];before11={q:quests().map(q=>q[1]),pts:v10().pts,frag:m8().frag,xp:progress().xp}
- match=kind;finalBlow=-1;lastResult='';page='home';$('#ov').scrollTop=0
+ match=kind;finalBlow=-1;koCause14=[null,null];lastResult='';page='home';$('#ov').scrollTop=0
  if(!inRun)run=null
  S.mode=boss;
  const mine=match==="lab"?[...labHand]:shuffle(match==="draft"?progress().draft.team:save.deck).slice(0,4);
@@ -967,7 +967,7 @@ async function clash(){
  await impact(W.pend.c,w,r.dmg[w])
  $('#cz'+w).classList.add('win');$('#cz'+l).classList.add('lose');sfx.hit();
  $('#cz'+l).style.setProperty('--k14',k14);$('#cz'+l).classList.add('hit14')
- Lo.hp=Math.max(0,Lo.hp-r.dmg[w]);setTimeout(()=>pv14(P),0);if(Lo.hp===0&&w===0)finalBlow=W.pend.c.i;W.prev='w';Lo.prev='l';
+ Lo.hp=Math.max(0,Lo.hp-r.dmg[w]);setTimeout(()=>pv14(P),0);const coup0=Lo.hp===0;W.prev='w';Lo.prev='l';
  const float=(x,txt,cls='')=>$('#cz'+x).insertAdjacentHTML('beforeend',`<span class="float ${cls}">${txt}</span>`);
  float(l,'−'+r.dmg[w]);
  if(Lo.hp>0)setTimeout(()=>say14(l,Lo.pend.c,'lose'),650/S.speed)
@@ -988,7 +988,12 @@ async function clash(){
   if(d.k==='poison'&&P[x].hp>d.min){const drop=Math.min(d.v,P[x].hp-d.min);P[x].hp-=drop;float(x,'−'+drop,'p')}
   if(d.k==='regen'&&P[x].hp<d.max){const add=Math.min(d.v,d.max-P[x].hp);P[x].hp+=add;float(x,'+'+add,'g');const ps=PERSO14[d.src];if(ps&&ANIM14[ps.sig]?.regen&&!calm14())ANIM14[ps.sig].regen({x,add})} // V14c Lot 4 : PV réellement régénérés
  });
+ const avantPluie=P.map(p=>p.hp)
  if(terrain()===3)P.forEach((p,x)=>{if(p.hp>0){p.hp--;float(x,'−1 ☂','p')}})
+ // V14c P2 : le K.-O. ne devient définitif qu'en fin de manche, tous effets résolus. Un joueur relevé (Soin, Régénération) n'a pas été mis K.-O. ;
+ // un joueur achevé par la pluie (même relevé avant) est un K.-O. du terrain, crédité à aucune carte. Seul le crédit change : PV et résultats identiques.
+ koCause14=P.map((p,x)=>p.hp>0?null:x===l&&coup0&&avantPluie[x]===0?'coup':'terrain')
+ if(w===0&&koCause14[l]==='coup')finalBlow=W.pend.c.i
  log11.push({id:P[0].pend.c.i,a:P[0].pend.c.n,b:P[1].pend.c.n,x:r.att[0],y:r.att[1],w,hp:P.map(p=>p.hp).join(' / ')})
  W.pend.c.res='w';Lo.pend.c.res='l';
  pv14(P);S.msg=[w===0?'rwin':'rlose'];render();tension14()
@@ -1597,6 +1602,8 @@ function tension14(){ // monte avec les manches et les PV perdus (vignette du d�
  document.documentElement.style.setProperty('--t14',Math.max(0,v).toFixed(2))
 }
 async function ko14(){ // K.-O. V14a.2 : coup final figé + flash, puis scène du personnage (2,4 s ; 3,2 s Mythique), passable
+ if(S.me.hp<=0&&S.op.hp<=0){banner(dual('ÉGALITÉ · DOUBLE K.-O.','DRAW · DOUBLE K.O.'));await wait(1300);return} // V14c P2 : 0-0 = égalité, aucune scène de personnage
+ if(koCause14[S.me.hp<=0?0:1]==='terrain'){banner(dual('K.-O. · PLUIE ACIDE','K.O. · ACID RAIN'));await wait(1300);return} // K.-O. du terrain, identifié comme tel
  const W=S.me.hp>S.op.hp?S.me:S.op,c=W.pend?.c,p=c&&PERSO14[c.i]
  if(!p||calm14()){banner(t('ko'));await wait(1300);return}
  const hye=p.sig==='hye',T=[]

@@ -10,7 +10,7 @@ globalThis.__b={S,CARDS,POOL,PERSO14,makeCardInstance,newPlayer,aiPick,resolve,s
  XP_REQ,TRAIN_COSTS,REWARD,START_OWNED,DEFAULT_XP,VERSION,MAX_STARS,skin,skin7,rarity,sigText,CLANS,deckStars,legal11,start,fight,endRound,
  get save(){return save},get match(){return match},get log11(){return log11},get finalBlow(){return finalBlow},
  survival,progress,quests,v10,BOSSES,terrain,get run(){return run},set run(v){run=v},get enemyRating(){return enemyRating},
- imposerIA(f){aiPick=f}};` // imposerIA : enquête K.-O. fantômes, choix adverses imposés (tests seulement)
+ get koCause14(){return typeof koCause14==='undefined'?null:koCause14},imposerIA(f){aiPick=f}};` // imposerIA : enquête K.-O. fantômes, choix adverses imposés (tests seulement)
 
 // Générateur pseudo-aléatoire déterministe (mulberry32) : mêmes duels à chaque exécution
 function rng(seed) {

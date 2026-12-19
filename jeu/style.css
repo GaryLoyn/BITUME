@@ -130,7 +130,7 @@ button:disabled{opacity:.35;cursor:default}
 .float.g{color:var(--win)}.float.p{color:var(--psn)}
 .next{grid-column:2;grid-row:2;align-self:end;justify-self:end;background:var(--volt);color:#111}
 #banner{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none;z-index:30}
-#banner b{font:clamp(60px,12vw,130px)/1 Bangers,sans-serif;color:var(--volt);-webkit-text-stroke:3px #000;text-shadow:6px 6px 0 #000;animation:pop 1.2s forwards;text-align:center}
+#banner b{font:clamp(60px,12vw,130px)/1 Bangers,sans-serif;color:var(--volt);-webkit-text-stroke:3px #000;text-shadow:6px 6px 0 #000;animation:pop 1.2s forwards;text-align:center;max-width:92vw}
 @keyframes inR{from{transform:translateX(120%) rotate(8deg);opacity:0}}
 @keyframes inL{from{transform:translateX(-120%) rotate(-8deg);opacity:0}}
 @keyframes lunge{50%{transform:scale(1.12) rotate(-3deg)}}
