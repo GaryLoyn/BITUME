@@ -178,3 +178,5 @@
 
 /* V14c Lot 4.1 : informations secondaires lisibles à toutes les largeurs (pas de saut à 601 px) */
 .pv14 small,#clash .zi small{font-size:12px}#clash li{font-size:13px}#clash li.off{opacity:.62}
+/* V14c P2 : bandeaux ÉGALITÉ / PLUIE ACIDE — manche et terrain masqués le temps du bandeau (PV, Flux et cartes restent visibles) */
+.bandeau14 #rnd,.bandeau14 #msg{visibility:hidden}

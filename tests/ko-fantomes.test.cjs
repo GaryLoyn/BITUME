@@ -72,8 +72,8 @@ for (const mode of ['league', 'draft', 'survie']) test(`Même cas Polka en mode 
 
 // --- Affichage (navigateur) : un K.-O. dû seulement au terrain est identifié comme tel, jamais attribué à un personnage ---
 const koVu = (p, o) => p.evaluate(async o => {
-  let scene = null, bandeau = null; const mo = new MutationObserver(() => { const k = document.querySelector('.ko14'); if (k && !scene) scene = k.className; const b = document.querySelector('#banner b'); if (b && /K\.-O\./.test(b.textContent)) bandeau = b.textContent }); mo.observe(document.body, { subtree: true, childList: true })
-  const m = window.__T.manche(o); await new Promise(r => setTimeout(r, 200)); while (!window.__T.S.ov) { document.querySelector('.ko14')?.click(); await new Promise(r => setTimeout(r, 100)) } await m; mo.disconnect(); return { scene, bandeau }
+  let scene = null, bandeau = null, masque = null; const mo = new MutationObserver(() => { const k = document.querySelector('.ko14'); if (k && !scene) scene = k.className; const b = document.querySelector('#banner b'); if (b && /K\.-O\./.test(b.textContent) && !bandeau) { bandeau = b.textContent; masque = ['rnd', 'msg'].map(id => getComputedStyle(document.getElementById(id)).visibility).join('/') } }); mo.observe(document.body, { subtree: true, childList: true })
+  const m = window.__T.manche(o); await new Promise(r => setTimeout(r, 200)); while (!window.__T.S.ov) { document.querySelector('.ko14')?.click(); await new Promise(r => setTimeout(r, 100)) } await m; mo.disconnect(); return { scene, bandeau, masque, retabli: ['rnd', 'msg'].map(id => getComputedStyle(document.getElementById(id)).visibility).join('/') }
 }, o)
 test('K.-O. réel de Râjah (sans terrain) : sa scène de K.-O. est jouée', nav.opts(), async () => {
   const { p, ctx } = await nav.page()
@@ -81,7 +81,9 @@ test('K.-O. réel de Râjah (sans terrain) : sa scène de K.-O. est jouée', nav
 })
 test('Pluie acide : l\'adversaire achevé par la pluie, bandeau « K.-O. · PLUIE ACIDE », pas de scène de Râjah', nav.opts(), async () => {
   const { p, ctx } = await nav.page()
-  const v = await koVu(p, { atk: 5, def: 19, hp: 6, myHp: 12, myV: 12, terrain: 3 }); assert.equal(v.scene, null); assert.equal(v.bandeau, 'K.-O. · PLUIE ACIDE'); await ctx.close()
+  const v = await koVu(p, { atk: 5, def: 19, hp: 6, myHp: 12, myV: 12, terrain: 3 }); assert.equal(v.scene, null); assert.equal(v.bandeau, 'K.-O. · PLUIE ACIDE')
+  assert.equal(v.masque, 'hidden/hidden'); assert.equal(v.retabli, 'visible/visible') // manche et terrain masqués le temps du bandeau, puis rétablis
+  await ctx.close()
 })
 test('Pluie acide : je gagne la manche mais la pluie m\'achève, bandeau terrain, pas de scène de Knox (perdant)', nav.opts(), async () => {
   const { p, ctx } = await nav.page()
@@ -89,5 +91,6 @@ test('Pluie acide : je gagne la manche mais la pluie m\'achève, bandeau terrain
 })
 test('0-0 sous la pluie : égalité, bandeau « ÉGALITÉ · DOUBLE K.-O. », aucune scène de personnage', nav.opts(), async () => {
   const { p, ctx } = await nav.page()
-  const v = await koVu(p, { atk: 5, def: 12, hp: 5, myHp: 1, myV: 12, terrain: 3 }); assert.equal(v.scene, null); assert.equal(v.bandeau, 'ÉGALITÉ · DOUBLE K.-O.'); await ctx.close()
+  const v = await koVu(p, { atk: 5, def: 12, hp: 5, myHp: 1, myV: 12, terrain: 3 }); assert.equal(v.scene, null); assert.equal(v.bandeau, 'ÉGALITÉ · DOUBLE K.-O.')
+  assert.equal(v.masque, 'hidden/hidden'); assert.equal(v.retabli, 'visible/visible'); await ctx.close()
 })

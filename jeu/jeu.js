@@ -1602,8 +1602,9 @@ function tension14(){ // monte avec les manches et les PV perdus (vignette du d�
  document.documentElement.style.setProperty('--t14',Math.max(0,v).toFixed(2))
 }
 async function ko14(){ // K.-O. V14a.2 : coup final figé + flash, puis scène du personnage (2,4 s ; 3,2 s Mythique), passable
- if(S.me.hp<=0&&S.op.hp<=0){banner(dual('ÉGALITÉ · DOUBLE K.-O.','DRAW · DOUBLE K.O.'));await wait(1300);return} // V14c P2 : 0-0 = égalité, aucune scène de personnage
- if(koCause14[S.me.hp<=0?0:1]==='terrain'){banner(dual('K.-O. · PLUIE ACIDE','K.O. · ACID RAIN'));await wait(1300);return} // K.-O. du terrain, identifié comme tel
+ const bandeau14=async txt=>{document.body.classList.add('bandeau14');try{banner(txt);await wait(1300)}finally{document.body.classList.remove('bandeau14')}} // manche et terrain masqués le temps du bandeau, toujours rétablis
+ if(S.me.hp<=0&&S.op.hp<=0)return bandeau14(dual('ÉGALITÉ · DOUBLE K.-O.','DRAW · DOUBLE K.O.')) // V14c P2 : 0-0 = égalité, aucune scène de personnage
+ if(koCause14[S.me.hp<=0?0:1]==='terrain')return bandeau14(dual('K.-O. · PLUIE ACIDE','K.O. · ACID RAIN')) // K.-O. du terrain, identifié comme tel
  const W=S.me.hp>S.op.hp?S.me:S.op,c=W.pend?.c,p=c&&PERSO14[c.i]
  if(!p||calm14()){banner(t('ko'));await wait(1300);return}
  const hye=p.sig==='hye',T=[]
